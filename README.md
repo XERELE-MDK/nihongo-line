@@ -62,6 +62,8 @@ The Flashcards tab holds the expressions and all 2,211 kanji, N5 to N1, in serie
 
 About 460 rare N1 kanji have no example word, so the card asks for their readings instead. Studied kanji join the reviews and turn up in a different form each time.
 
+**All kanji** shows a whole level on one page, with the kanji already studied in green. Tap one for its strokes, readings and words.
+
 ### Furigana and romaji
 
 Two buttons above the cards hide or show the furigana and the romaji. The choice applies to the whole app and is also in Profile, where furigana can follow your level or appear on tap. Hidden furigana stay hidden on the back of the cards. Mock exams keep the furigana expected at their level.

@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import { canSay, play } from '../lib/audio.ts';
 import {
   ALL_STEPS,
@@ -95,7 +96,45 @@ export function NextKanji() {
   );
 }
 
-export function Kanjis({ id }: { id: string }) {
+/** Where the grid was left, so that closing a kanji's page comes back to the same row. */
+const left = new Map<LineId, number>();
+/** Every kanji of a level on one page, in the order of the series. */
+function AllKanji({ line, ks }: { line: LineId; ks: KanjiInfo[] }) {
+  useLayoutEffect(() => {
+    scrollTo(0, left.get(line) ?? 0);
+    left.delete(line);
+  }, [line]);
+  return (
+    <>
+      <h2 className="mt-1 text-[22px] leading-tight font-bold">
+        Les {ks.length.toLocaleString('fr')} kanji {line}
+      </h2>
+      <p className="-mt-2 text-base text-muted">Touchez un kanji pour sa fiche. En vert, ceux que vous avez appris.</p>
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(74px,1fr))] gap-2">
+        {ks.map((k) => (
+          <li key={k.c}>
+            <button
+              className={`flex w-full flex-col items-center gap-0.5 rounded-2xl border-2 px-1 pt-1.5 pb-2 ${cards.has(k.key) ? 'border-good bg-goodbg' : 'border-rule bg-surface'}`}
+              onClick={() => {
+                left.set(line, scrollY);
+                go('#/kanji/' + k.c);
+              }}
+            >
+              <b className="font-jp text-[38px] leading-[1.2] font-bold" lang="ja">
+                {k.c}
+              </b>
+              <small className="w-full truncate text-center text-[13px] leading-tight text-muted">
+                {k.fr.split(', ')[0]}
+              </small>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+export function Kanjis({ id, all: whole }: { id: string; all?: boolean }) {
   useStore();
   const d = deckById(id);
   if (d) return <Deck d={d} />;
@@ -115,54 +154,74 @@ export function Kanjis({ id }: { id: string }) {
       <Kinds at="kanjis" />
       <nav className="seg" aria-label="Niveau">
         {KANJI_LINES.map((l) => (
-          <button key={l} role="radio" aria-checked={l === line} onClick={() => location.replace('#/kanjis/' + l)}>
+          <button
+            key={l}
+            role="radio"
+            aria-checked={l === line}
+            onClick={() => location.replace(`#/kanjis/${l}${whole ? '/tous' : ''}`)}
+          >
             {l}
           </button>
         ))}
       </nav>
-      {nx ? (
-        <CardPile
-          style={tint(nx.d)}
-          seal="漢"
-          title={deckName(nx.d)}
-          done={(s) => deckDone(nx.d, s)}
-          step={nx.step}
-          to={`#/serie-kanji/${nx.d.id}/${nx.step}`}
-          cta={`${KANJI_STEPS[nx.step].name} ${pl(nx.d.ks.length, 'carte')}`}
-        >
-          <span className="font-jp text-[88px] leading-[1.2] font-bold" lang="ja">
-            {(nx.d.ks.find((x) => !cards.has(x.key)) ?? nx.d.ks[0]).c}
-          </span>
-          <span className="px-14 font-hd text-lg leading-tight text-muted">{KANJI_STEPS[nx.step].how}</span>
-        </CardPile>
+      <nav className="seg" aria-label="Affichage">
+        <button role="radio" aria-checked={!whole} onClick={() => location.replace('#/kanjis/' + line)}>
+          Séries de cartes
+        </button>
+        <button role="radio" aria-checked={!!whole} onClick={() => location.replace(`#/kanjis/${line}/tous`)}>
+          Tous les kanji
+        </button>
+      </nav>
+      {whole ? (
+        <AllKanji line={line} ks={all} />
       ) : (
-        <Bubble mood="happy">
-          <h2>Tous les kanji {line} sont vus</h2>
-          <p>Ils reviennent maintenant dans vos révisions.</p>
-        </Bubble>
-      )}
-      <h2 className="mt-3 text-[22px] leading-tight font-bold">Les séries {line}</h2>
-      <ul className="grid grid-cols-2 gap-2.5 min-[960px]:grid-cols-3">
-        {decks.map((x) => (
-          <li key={x.id} style={tint(x)}>
-            <button
-              className="panel flex size-full min-h-[112px] flex-col gap-1 p-3.5 transition-transform duration-75 active:translate-y-[3px]"
-              onClick={() => go('#/kanjis/' + x.id)}
+        <>
+          {' '}
+          {nx ? (
+            <CardPile
+              style={tint(nx.d)}
+              seal="漢"
+              title={deckName(nx.d)}
+              done={(s) => deckDone(nx.d, s)}
+              step={nx.step}
+              to={`#/serie-kanji/${nx.d.id}/${nx.step}`}
+              cta={`${KANJI_STEPS[nx.step].name} ${pl(nx.d.ks.length, 'carte')}`}
             >
-              <span className="flex w-full items-center">
-                <b className="font-jp text-[34px] leading-none font-bold text-[var(--k)] dark:text-gold" lang="ja">
-                  {x.ks[0].c}
-                </b>
-                <Rings done={(s) => deckDone(x, s)} />
+              <span className="font-jp text-[88px] leading-[1.2] font-bold" lang="ja">
+                {(nx.d.ks.find((x) => !cards.has(x.key)) ?? nx.d.ks[0]).c}
               </span>
-              <b className="mt-auto pt-2 font-hd text-lg leading-tight font-bold">{deckName(x)}</b>
-              <span className="w-full truncate font-jp text-base leading-snug text-muted" lang="ja">
-                {chars(x.ks.slice(1, 7)).join(' ')}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
+              <span className="px-14 font-hd text-lg leading-tight text-muted">{KANJI_STEPS[nx.step].how}</span>
+            </CardPile>
+          ) : (
+            <Bubble mood="happy">
+              <h2>Tous les kanji {line} sont vus</h2>
+              <p>Ils reviennent maintenant dans vos révisions.</p>
+            </Bubble>
+          )}
+          <h2 className="mt-3 text-[22px] leading-tight font-bold">Les séries {line}</h2>
+          <ul className="grid grid-cols-2 gap-2.5 min-[960px]:grid-cols-3">
+            {decks.map((x) => (
+              <li key={x.id} style={tint(x)}>
+                <button
+                  className="panel flex size-full min-h-[112px] flex-col gap-1 p-3.5 transition-transform duration-75 active:translate-y-[3px]"
+                  onClick={() => go('#/kanjis/' + x.id)}
+                >
+                  <span className="flex w-full items-center">
+                    <b className="font-jp text-[34px] leading-none font-bold text-[var(--k)] dark:text-gold" lang="ja">
+                      {x.ks[0].c}
+                    </b>
+                    <Rings done={(s) => deckDone(x, s)} />
+                  </span>
+                  <b className="mt-auto pt-2 font-hd text-lg leading-tight font-bold">{deckName(x)}</b>
+                  <span className="w-full truncate font-jp text-base leading-snug text-muted" lang="ja">
+                    {chars(x.ks.slice(1, 7)).join(' ')}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }

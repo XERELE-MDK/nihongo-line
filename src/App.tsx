@@ -23,7 +23,7 @@ const TABS = [
 const SCREENS: Record<string, (b: string, c: string) => ReactNode> = {
   '': () => <Home />,
   expressions: (b) => (b ? <Theme key={b} id={b} /> : <Expressions />),
-  kanjis: (b = '') => <Kanjis key={b} id={b} />,
+  kanjis: (b = '', c) => <Kanjis key={b + c} id={b} all={c === 'tous'} />,
   'serie-kanji': (b, c) => <KanjiSeries key={b + c} id={b} step={c} />,
   reviser: () => <ReviewHome />,
   examen: () => <ExamHome />,
