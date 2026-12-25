@@ -18,6 +18,9 @@ export const audioBlob = async (a: string) => {
   if (!r.ok) throw new Error('Voix absente');
   return r.blob();
 };
+const systemVoice = () => window.speechSynthesis?.getVoices().find((x) => x.lang.replace('_', '-').startsWith('ja'));
+/** Whether a voice can be started without being asked for: nobody wants an error at each card. */
+export const canSay = (a?: string) => hasAudio(a) || !!native || !!systemVoice();
 /** Plays the recorded voice, or the phone's Japanese voice when there is no recording. Resolves when finished. */
 export async function play(a: string | undefined, text: string, rate = S.rate): Promise<void> {
   stopAudio();
@@ -44,7 +47,7 @@ export async function play(a: string | undefined, text: string, rate = S.rate): 
     await nativeCall('speak', text, rate).catch((e: Error) => toast(e.message));
     return;
   }
-  const v = window.speechSynthesis?.getVoices().find((x) => x.lang.replace('_', '-').startsWith('ja'));
+  const v = systemVoice();
   if (!v) return toast('Aucune voix japonaise sur cet appareil.');
   const u = new SpeechSynthesisUtterance(text);
   u.voice = v;

@@ -78,7 +78,7 @@ function find(t: string) {
   );
   return { exprs, words: found, kanji: [] };
 }
-const KanjiTiles = ({ ks }: { ks: string[] }) => (
+export const KanjiTiles = ({ ks }: { ks: string[] }) => (
   <div className="kjs">
     {ks.map((c) => (
       <button key={c} onClick={() => go('#/kanji/' + c)}>
@@ -174,7 +174,7 @@ export function Word({ id }: { id: number }) {
         <Badge line={line} />
         <Fav k={w.key} />
       </Bar>
-      <Sign line={line} jp={w.jp} kana={w.jp !== w.kana && w.kana} ro={w.ro} fr={w.fr}>
+      <Sign line={line} jp={w.jp} kana={w.jp !== w.kana && w.kana} ro={S.romaji && w.ro} fr={w.fr}>
         <Voices a={w.a} t={w.kana} />
       </Sign>
       {!!w.en && <English />}

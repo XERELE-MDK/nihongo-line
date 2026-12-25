@@ -5,7 +5,7 @@ import { S } from '../lib/store.ts';
 export type RubyMode = 'exam' | 'all' | 'smart' | 'tap' | 'none';
 interface Props {
   t: string;
-  /** 'exam' shows furigana only above `level`; otherwise the reader's own setting applies. */
+  /** 'exam' shows furigana only above `level`; otherwise the reader's own setting applies. Hidden furigana stay hidden. */
   mode?: RubyMode;
   level?: number;
   /** Hides the *target*, or fills the gap with the given answer. */
@@ -18,7 +18,7 @@ interface Props {
 /** Japanese text with furigana: 漢字[かんじ], *target*, <u>underlined</u>, 【1】 numbered gap. */
 export function J({ t, mode, level = 9, blank, mix, className = '' }: Props) {
   const exam = mode === 'exam',
-    pref = exam ? 'smart' : (mode ?? S.furi);
+    pref = exam ? 'smart' : S.furi === 'none' ? 'none' : (mode ?? S.furi);
   const limit = exam ? level : LV[S.level] === 9 ? 6 : LV[S.level];
   const ruby = (str: string, key: string) => {
     const out: ReactNode[] = [];

@@ -52,6 +52,20 @@ Tap a card to turn it over, then slide it right if you knew it, left to see it a
 
 The expressions were written for this app and checked by script for readings and romaji. No native speaker has proofread them.
 
+### Kanji flashcards
+
+The Flashcards tab holds the expressions and all 2,211 kanji, N5 to N1, in series of twelve. Each series has three passes:
+
+1. **Understand**: from the kanji to its meaning.
+2. **Read**: the kanji inside a word, without furigana.
+3. **Write**: from the meaning, draw it in the box; the back shows the stroke order.
+
+About 460 rare N1 kanji have no example word, so the card asks for their readings instead. Studied kanji join the reviews and turn up in a different form each time.
+
+### Furigana and romaji
+
+Two buttons above the cards hide or show the furigana and the romaji. The choice applies to the whole app and is also in Profile, where furigana can follow your level or appear on tap. Hidden furigana stay hidden on the back of the cards. Mock exams keep the furigana expected at their level.
+
 ## How it works
 
 - `server/`: plain Node, SQLite through `node:sqlite`, HTTP on 5858, HTTPS on 5859, and UDP discovery on 5858. `PORT` and `DATA_DIR` can be overridden.

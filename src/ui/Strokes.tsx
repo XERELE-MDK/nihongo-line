@@ -135,3 +135,60 @@ export function Strokes({ paths, trace = false }: { paths: string[]; trace?: boo
     </div>
   );
 }
+
+/** Blank square to write a character from memory. Nothing is checked: the card's back shows the model. */
+export function Pad() {
+  const [lines, setLines] = useState<string[]>([]),
+    svg = useRef<SVGSVGElement>(null),
+    drawing = useRef(false);
+  const at = (e: PointerEvent) => {
+    const r = svg.current!.getBoundingClientRect();
+    return `${(((e.clientX - r.left) / r.width) * 109).toFixed(1)} ${(((e.clientY - r.top) / r.height) * 109).toFixed(1)}`;
+  };
+  const stop = () => {
+    drawing.current = false;
+  };
+  return (
+    <div
+      className="strokes relative self-stretch [&>svg]:w-[min(100%,180px,22dvh)]"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <svg
+        ref={svg}
+        viewBox="0 0 109 109"
+        className="trace"
+        role="img"
+        aria-label="Zone pour écrire le kanji"
+        onPointerDown={(e) => {
+          e.preventDefault();
+          svg.current!.setPointerCapture(e.pointerId);
+          drawing.current = true;
+          const p = at(e);
+          setLines((l) => [...l, `M${p}L${p}`]);
+        }}
+        onPointerMove={(e) => {
+          if (!drawing.current) return;
+          const p = at(e);
+          setLines((l) => [...l.slice(0, -1), `${l.at(-1)}L${p}`]);
+        }}
+        onPointerUp={stop}
+        onPointerCancel={stop}
+      >
+        <path className="grid" d="M54.500 2v105M2 54.500h105" />
+        <rect className="grid" x="2" y="2" width="105" height="105" rx="3" />
+        {lines.map((d, i) => (
+          <path key={i} d={d} className="ink" />
+        ))}
+      </svg>
+      {lines.length > 0 && (
+        <button
+          className="absolute right-0 bottom-0 grid size-12 place-items-center rounded-full bg-soft"
+          aria-label="Effacer"
+          onClick={() => setLines([])}
+        >
+          <Icon n="undo" s={20} />
+        </button>
+      )}
+    </div>
+  );
+}

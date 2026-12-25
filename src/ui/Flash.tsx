@@ -1,5 +1,5 @@
 import { animate, motion, useMotionValue, useTransform } from 'motion/react';
-import { useEffect, useImperativeHandle, useRef, type ReactNode, type Ref } from 'react';
+import { useEffect, useImperativeHandle, useRef, type CSSProperties, type ReactNode, type Ref } from 'react';
 import { POLITENESS, tint } from '../lib/series.ts';
 import { S } from '../lib/store.ts';
 import type { Expr, Step } from '../lib/types.ts';
@@ -67,14 +67,14 @@ export const Use = ({ x, sit = true }: { x: Expr; sit?: boolean }) =>
 const FACE =
   'absolute inset-0 flex flex-col overflow-x-hidden overflow-y-auto rounded-3xl border-2 border-rule bg-surface px-[18px] pt-[30px] pb-3.5 text-center shadow-[0_5px_0_var(--edge)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] max-[350px]:px-3.5';
 const Face = ({
-  x,
+  seal,
   turned,
   off,
   corner,
   foot,
   children,
 }: {
-  x: Expr;
+  seal: string;
   turned?: boolean;
   off: boolean;
   corner: ReactNode;
@@ -84,14 +84,14 @@ const Face = ({
   <section className={`${FACE} ${turned ? '[transform:rotateY(180deg)]' : ''}`} inert={off}>
     <Noren />
     <header className="flex items-center justify-between gap-2.5 text-base font-bold text-muted">
-      <Seal c={x.th.c} />
+      <Seal c={seal} />
       {corner}
     </header>
     <div className="flex flex-1 flex-col items-center justify-center gap-3 py-2.5">{children}</div>
     {foot && <footer className="text-[15px] text-muted">{foot}</footer>}
   </section>
 );
-const Ask = ({ children }: { children: ReactNode }) => (
+export const Ask = ({ children }: { children: ReactNode }) => (
   <p className="font-hd text-[19px] font-bold text-[var(--k)] dark:text-gold">{children}</p>
 );
 const MARK =
@@ -101,17 +101,37 @@ const MARK =
 export interface FlashHandle {
   send: (known: boolean) => void;
 }
-interface Props {
-  x: Expr;
-  step: Step;
+/** What a series or a review hands to any kind of card. */
+export interface FaceProps {
   open: boolean;
   onFlip: () => void;
   onGrade: (known: boolean) => void;
   ref?: Ref<FlashHandle>;
 }
+interface CardProps extends FaceProps {
+  style: CSSProperties;
+  seal: string;
+  corner: ReactNode;
+  backCorner: ReactNode;
+  foot?: string;
+  front: ReactNode;
+  back: ReactNode;
+}
 
 /** One flashcard. Tap to turn it over; once turned, slide right when known, left to see it again. */
-export function Flash({ x, step, open, onFlip, onGrade, ref }: Props) {
+export function FlashCard({
+  style,
+  seal,
+  corner,
+  backCorner,
+  foot = 'Touchez la carte pour la retourner',
+  front,
+  back,
+  open,
+  onFlip,
+  onGrade,
+  ref,
+}: CardProps) {
   const dx = useMotionValue(0),
     rotate = useTransform(dx, (v) => v / 26),
     fade = useTransform(dx, [-420, -240, 240, 420], [0, 1, 1, 0]);
@@ -142,7 +162,7 @@ export function Flash({ x, step, open, onFlip, onGrade, ref }: Props) {
   return (
     <motion.div
       className="relative min-h-[330px] flex-1 select-none"
-      style={tint(x.th)}
+      style={style}
       initial={{ y: 18, scale: 0.97, opacity: 0 }}
       animate={{ y: 0, scale: 1, opacity: 1 }}
       transition={{ duration: 0.24, ease: 'easeOut' }}
@@ -175,38 +195,11 @@ export function Flash({ x, step, open, onFlip, onGrade, ref }: Props) {
           animate={{ rotateY: open ? 180 : 0 }}
           transition={{ type: 'spring', stiffness: 190, damping: 23 }}
         >
-          <Face x={x} off={open} corner={x.th.fr} foot="Touchez la carte pour la retourner">
-            {step === 1 && (
-              <>
-                <Big x={x} />
-                {S.romaji && <Romaji>{x.ro}</Romaji>}
-              </>
-            )}
-            {step === 2 && (
-              <>
-                <Say big a={x.a} t={x.j} />
-                <Ask>Qu’avez-vous entendu ?</Ask>
-              </>
-            )}
-            {step === 3 && (
-              <>
-                <Kippu s={92} />
-                <p className="text-[22px] leading-snug font-bold text-balance">
-                  <J t={x.sit} mode="all" mix />
-                </p>
-                <p className="text-[19px] leading-tight font-bold text-balance text-muted">
-                  « {x.fr.replace(/[.]$/, '')} »
-                </p>
-                <Ask>Que dites-vous ?</Ask>
-              </>
-            )}
+          <Face seal={seal} off={open} corner={corner} foot={foot}>
+            {front}
           </Face>
-          <Face x={x} off={!open} turned corner={<Politeness p={x.pol} />}>
-            <Big x={x} all />
-            {S.romaji && <Romaji>{x.ro}</Romaji>}
-            <p className="text-[25px] leading-tight font-bold text-balance">{x.fr}</p>
-            <Voices a={x.a} t={x.j} />
-            <Use x={x} sit={step !== 3} />
+          <Face seal={seal} off={!open} turned corner={backCorner}>
+            {back}
           </Face>
         </motion.div>
         <motion.i className={`${MARK} left-[18px] -rotate-9 text-good not-italic`} style={{ opacity: yes }} aria-hidden>
@@ -217,5 +210,52 @@ export function Flash({ x, step, open, onFlip, onGrade, ref }: Props) {
         </motion.i>
       </motion.div>
     </motion.div>
+  );
+}
+
+/** An expression: read, heard, or to be said in a situation. */
+export function Flash({ x, step, ...card }: { x: Expr; step: Step } & FaceProps) {
+  const front = {
+    1: (
+      <>
+        <Big x={x} />
+        {S.romaji && <Romaji>{x.ro}</Romaji>}
+      </>
+    ),
+    2: (
+      <>
+        <Say big a={x.a} t={x.j} />
+        <Ask>Qu’avez-vous entendu ?</Ask>
+      </>
+    ),
+    3: (
+      <>
+        <Kippu s={92} />
+        <p className="text-[22px] leading-snug font-bold text-balance">
+          <J t={x.sit} mode="all" mix />
+        </p>
+        <p className="text-[19px] leading-tight font-bold text-balance text-muted">« {x.fr.replace(/[.]$/, '')} »</p>
+        <Ask>Que dites-vous ?</Ask>
+      </>
+    ),
+  }[step];
+  return (
+    <FlashCard
+      {...card}
+      style={tint(x.th)}
+      seal={x.th.c}
+      corner={x.th.fr}
+      backCorner={<Politeness p={x.pol} />}
+      front={front}
+      back={
+        <>
+          <Big x={x} all />
+          {S.romaji && <Romaji>{x.ro}</Romaji>}
+          <p className="text-[25px] leading-tight font-bold text-balance">{x.fr}</p>
+          <Voices a={x.a} t={x.j} />
+          <Use x={x} sit={step !== 3} />
+        </>
+      }
+    />
   );
 }

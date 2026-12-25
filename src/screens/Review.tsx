@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
-import { play, stopAudio } from '../lib/audio.ts';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { canSay, play, stopAudio } from '../lib/audio.ts';
 import { D, isExpr, isGrammar, isKana, isKanji, isWord, lineOf } from '../lib/data.ts';
 import { dayOf, ivLabel, next } from '../lib/fsrs.ts';
-import { STEPS } from '../lib/series.ts';
+import { KANJI_STEPS, STEPS } from '../lib/series.ts';
 import { cards, due, favs, misses, review, S, useStore } from '../lib/store.ts';
 import type { Step } from '../lib/types.ts';
 import { go, pl } from '../lib/util.ts';
 import { Flash, type FlashHandle } from '../ui/Flash.tsx';
+import { KanjiFlash, wordFor } from '../ui/KanjiFlash.tsx';
 import { Bubble, Fav, Icon, J, Kippu, RunBar, Say, Seal, Sign, Top } from '../ui/parts.tsx';
+import { Aids } from '../ui/Show.tsx';
 
 const dueNow = () => due().filter((k) => D.byKey.has(k));
 
@@ -136,17 +138,25 @@ export function Cards() {
     x = D.byKey.get(k),
     c = cards.get(k),
     visits = c?.n ?? 0;
-  // An expression turns up in a new form at each visit: read, heard, then to be said.
+  // An expression or a kanji turns up in a new form at each visit. A kanji has no voice of its own to listen to.
   const expr = x && isExpr(x) ? x : null,
-    step: Step = S.cards === 'listen' ? 2 : S.cards === 'read' ? 1 : ((1 + (visits % 3)) as Step);
+    kanji = x && isKanji(x) ? x : null,
+    flash = expr ?? kanji,
+    turn = (1 + (visits % 3)) as Step,
+    step: Step = kanji ? turn : S.cards === 'listen' ? 2 : S.cards === 'read' ? 1 : turn;
   const listen = expr
     ? step === 2
     : !!x && isWord(x) && (S.cards === 'listen' || (S.cards === 'mix' && visits % 3 === 2));
   const example = x && isGrammar(x) ? x.e[visits % x.e.length] : null;
+  const word = kanji && step === 2 ? wordFor(kanji) : null; // only the reading step says it aloud
   const voice =
-    !x || isKanji(x) ? null : isGrammar(x) ? { a: example!.a, t: example!.j } : { a: x.a, t: isKana(x) ? x.c : x.kana };
+    !x || isKanji(x)
+      ? word && { a: word.a, t: word.kana }
+      : isGrammar(x)
+        ? { a: example!.a, t: example!.j }
+        : { a: x.a, t: isKana(x) ? x.c : x.kana };
   const hear = () => {
-    if (voice) play(voice.a, voice.t);
+    if (voice && canSay(voice.a)) play(voice.a, voice.t);
   };
   useEffect(() => {
     setOpen(false);
@@ -185,7 +195,7 @@ export function Cards() {
       </div>
     );
   const flip = () => {
-    if (open) return setOpen(!expr);
+    if (open) return setOpen(!flash);
     setOpen(true);
     if (!listen) hear();
   };
@@ -195,23 +205,21 @@ export function Cards() {
     if (g === 1) setQ([...q, k]);
     setI(i + 1);
   };
+  const face = { open, onFlip: flip, onGrade: (ok: boolean) => grade(ok ? 3 : 1), ref: card };
   return (
     <div className="page lesson max-w-[560px]">
       <RunBar v={i / q.length} quit="Quitter la révision">
         <Fav k={k} />
       </RunBar>
-      {expr ? (
+      {flash ? (
         <>
-          <h1 className="ask">{STEPS[step].ask}</h1>
-          <Flash
-            key={i}
-            ref={card}
-            x={expr}
-            step={step}
-            open={open}
-            onFlip={flip}
-            onGrade={(ok) => grade(ok ? 3 : 1)}
-          />
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h1 className="ask">{(kanji ? KANJI_STEPS : STEPS)[step].ask}</h1>
+            {(expr || step !== 3) && <Aids />}
+          </div>
+          <Fragment key={i}>
+            {expr ? <Flash x={expr} step={step} {...face} /> : <KanjiFlash x={kanji!} step={step} {...face} />}
+          </Fragment>
         </>
       ) : (
         <div
@@ -237,8 +245,6 @@ export function Cards() {
                 <Say big {...voice} />
               </div>
             </>
-          ) : isKanji(x) ? (
-            <Sign line={lineOf(x)} jp={x.c} hide={!open} kana={[...x.on, ...x.kun].slice(0, 4).join('、')} fr={x.fr} />
           ) : isKana(x) ? (
             <Sign line="K" jp={x.c} hide={!open} ro={x.ro}>
               {open && voice && (

@@ -6,6 +6,7 @@ import { go } from './lib/util.ts';
 import { Exam, ExamHome } from './screens/Exam.tsx';
 import { Expression, Expressions, Series, Theme } from './screens/Expressions.tsx';
 import { Home, Welcome } from './screens/Home.tsx';
+import { Kanjis, KanjiSeries } from './screens/Kanjis.tsx';
 import { Deck, Lesson, Practice, Station } from './screens/Lesson.tsx';
 import { Profile, SignIn } from './screens/Profile.tsx';
 import { Cards, ReviewHome } from './screens/Review.tsx';
@@ -13,7 +14,7 @@ import { Kanji, Search, Word } from './screens/Search.tsx';
 
 const TABS = [
   ['', '家', 'Accueil'],
-  ['expressions', '話', 'Expressions'],
+  ['expressions', '札', 'Flashcards'],
   ['reviser', '復', 'Réviser'],
   ['examen', '試', 'Examen'],
   ['chercher', '辞', 'Chercher'],
@@ -22,6 +23,8 @@ const TABS = [
 const SCREENS: Record<string, (b: string, c: string) => ReactNode> = {
   '': () => <Home />,
   expressions: (b) => (b ? <Theme key={b} id={b} /> : <Expressions />),
+  kanjis: (b = '') => <Kanjis key={b} id={b} />,
+  'serie-kanji': (b, c) => <KanjiSeries key={b + c} id={b} step={c} />,
   reviser: () => <ReviewHome />,
   examen: () => <ExamHome />,
   chercher: () => <Search />,
@@ -84,7 +87,8 @@ export function App() {
     return () => removeEventListener('hashchange', move);
   }, []);
   const known = a in SCREENS ? a : '',
-    tab = TABS.some(([p]) => p === known);
+    at = known === 'kanjis' ? 'expressions' : known, // one tab for both kinds of cards
+    tab = TABS.some(([p]) => p === at);
   return (
     <MotionConfig reducedMotion="user">
       {!S.welcomed && a !== 'connexion' ? (
@@ -94,7 +98,7 @@ export function App() {
       ) : (
         <>
           <main>{SCREENS[known](b, c)}</main>
-          {tab && <Tabs at={known} />}
+          {tab && <Tabs at={at} />}
         </>
       )}
     </MotionConfig>

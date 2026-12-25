@@ -7,6 +7,8 @@ import type { JournalEvent, LineId, Memory } from './types.ts';
 export interface Settings {
   level: LineId;
   furi: 'all' | 'smart' | 'tap' | 'none';
+  /** What furigana goes back to when they are shown again. */
+  furiWas: 'all' | 'smart' | 'tap' | 'none';
   romaji: boolean;
   theme: 'auto' | 'light' | 'dark';
   cards: 'read' | 'mix' | 'listen';
@@ -23,6 +25,7 @@ export interface Settings {
 const DEF: Settings = {
   level: 'N5',
   furi: 'smart',
+  furiWas: 'smart',
   romaji: true,
   theme: 'auto',
   cards: 'mix',

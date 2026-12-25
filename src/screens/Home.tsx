@@ -7,6 +7,7 @@ import type { LineId, Part, StationInfo } from '../lib/types.ts';
 import { go, pl } from '../lib/util.ts';
 import { Badge, Bubble, Icon, Kippu, Noren, Scene, Seal } from '../ui/parts.tsx';
 import { Pile } from './Expressions.tsx';
+import { NextKanji } from './Kanjis.tsx';
 
 const BLURB: Record<LineId, string> = {
   K: 'Lire les deux alphabets',
@@ -120,7 +121,7 @@ function Stop({ s, here }: { s: StationInfo; here: boolean }) {
         onClick={() => go('#/station/' + s.id)}
       >
         <b className="text-lg leading-tight font-bold">{s.fr}</b>
-        <small className="font-hd text-[15px] leading-tight font-medium text-muted">{s.ro}</small>
+        <small className="font-hd text-[15px] leading-tight font-medium text-muted">{S.romaji ? s.ro : s.kana}</small>
         <em
           className={`col-start-2 row-span-2 row-start-1 max-w-[5.5em] text-right font-jp leading-tight font-bold not-italic ${s.jp.length > 3 ? 'text-lg' : 'text-[25px]'}`}
           lang="ja"
@@ -188,6 +189,7 @@ export function Home() {
               <Pile />
             </>
           )}
+          <NextKanji />
           {n > 0 && (
             <button
               className="flex w-full items-center gap-3.5 rounded-[18px] bg-[#33244F] px-4 py-2.5 text-lg leading-tight font-bold text-[#FFF3DC] shadow-[0_5px_0_#1C1230]"
@@ -225,7 +227,7 @@ export function Home() {
           <button className="panel block w-full px-4 pt-3.5 pb-4" onClick={() => go('#/station/' + st.id)}>
             <span className="flex items-baseline justify-between gap-2.5">
               <b className="font-hd text-[19px] leading-tight font-bold">
-                {over ? 'Terminus' : 'Prochain arrêt'} : {st.ro}
+                {over ? 'Terminus' : 'Prochain arrêt'} : {S.romaji ? st.ro : st.kana}
               </b>
               <small className="text-[15px] text-muted">
                 {gone} sur {line.length}

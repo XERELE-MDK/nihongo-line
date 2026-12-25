@@ -266,4 +266,4 @@ export const Stamp = ({ jp, children }: { jp: string; children: ReactNode }) => 
 export { Icon } from './Icon.tsx';
 export { J } from './Japanese.tsx';
 export { Bubble, Kippu, Noren, Scene, Seal, Top } from './Scene.tsx';
-export { Strokes } from './Strokes.tsx';
+export { Pad, Strokes } from './Strokes.tsx';

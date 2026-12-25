@@ -164,7 +164,7 @@ export function Profile() {
           <input type="date" value={S.examDate} onChange={(e) => set({ examDate: e.target.value })} />
         </label>
         <div>
-          <span>Lecture au-dessus des kanji</span>
+          <span>Furigana, la lecture au-dessus des kanji</span>
           <Seg
             k="furi"
             o={[

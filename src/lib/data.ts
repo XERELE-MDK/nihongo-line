@@ -77,6 +77,12 @@ export async function loadData() {
   for (const [c, k] of Object.entries(kanji)) {
     k.c = c;
     k.key = 'k:' + c;
+    // KANJIDIC lists radical numbers among the meanings: « deux, radical deux (no. 2) ».
+    k.fr =
+      k.fr
+        .split(', ')
+        .filter((m) => !/\bradical\b.*\(no\.? ?\d+\)$/i.test(m))
+        .join(', ') || k.fr;
     D.byKey.set(k.key, k);
   }
 }

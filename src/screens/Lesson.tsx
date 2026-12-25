@@ -72,7 +72,14 @@ export function Station({ id }: { id: string }) {
       <Bar title={st.fr}>
         <Badge line={line} n={st.i + 1} />
       </Bar>
-      <Sign line={line} jp={st.jp} kana={st.kana} ro={st.ro} prev={L[st.i - 1]?.ro} next={L[st.i + 1]?.ro} />
+      <Sign
+        line={line}
+        jp={st.jp}
+        kana={st.kana}
+        ro={S.romaji && st.ro}
+        prev={L[st.i - 1]?.[S.romaji ? 'ro' : 'kana']}
+        next={L[st.i + 1]?.[S.romaji ? 'ro' : 'kana']}
+      />
       <ul className="parts">
         {ps.map((p) => {
           const ok = done.has(`${id}/${p}`);
@@ -464,7 +471,7 @@ function Arrived({ st, part, miss }: { st: StationInfo; part: Part; miss: Misses
   return (
     <div className={`page lesson l-${st.line}`}>
       <div className="stage arrive">
-        <Stamp jp="到着">{st.ro}</Stamp>
+        <Stamp jp="到着">{S.romaji ? st.ro : st.kana}</Stamp>
         <Bubble mood="happy">
           <h2>{bad.length ? 'Vous êtes arrivé !' : 'Trajet parfait !'}</h2>
           <p>

@@ -48,3 +48,9 @@ test('expressions: twenty themes of fifteen, each with its situation and its own
   assert.equal(new Set(ps.map(key)).size, ps.length);
   for (const p of ps) { assert.ok(p.r && p.f && p.sit && 'FPTN'.includes(p.pol), p.j); if (p.rep) assert.equal(p.rep.length, 2, p.j); }
 });
+test('every kanji is in exactly one station, so the flashcard series cover them all once', () => {
+  const core = JSON.parse(readFileSync(new URL('../public/data/core.json', import.meta.url), 'utf8')), kanji = JSON.parse(readFileSync(new URL('../public/data/kanji.json', import.meta.url), 'utf8'));
+  for (const [line, stations] of Object.entries(core.lines)) for (const c of stations.flatMap(s => s.k ?? [])) assert.equal(`N${kanji[c].l}`, line, c);
+  const all = Object.values(core.lines).flatMap(l => l.flatMap(s => s.k ?? []));
+  assert.equal(new Set(all).size, all.length); assert.equal(all.length, Object.keys(kanji).length);
+});

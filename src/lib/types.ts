@@ -72,6 +72,14 @@ export interface Theme {
   n: number;
   p: Expr[];
 }
+/** A dozen kanji of one level, in the order of the stations. */
+export interface KanjiDeck {
+  id: string;
+  l: LineId;
+  n: number;
+  from: number;
+  ks: KanjiInfo[];
+}
 export interface StationInfo {
   id: string;
   line: LineId;
