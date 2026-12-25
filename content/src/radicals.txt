@@ -1,0 +1,214 @@
+1|一||un, trait horizontal|いち
+2|丨||trait vertical|ぼう
+3|丶||point|てん
+4|丿||trait oblique|の
+5|乙|乚|deuxième, crochet|おつ
+6|亅||crochet|はねぼう
+7|二||deux|に
+8|亠||couvercle|なべぶた
+9|人|亻|personne|にんべん
+10|儿||jambes|ひとあし
+11|入||entrer|いる
+12|八||huit, partager|はち
+13|冂||enceinte ouverte|どうがまえ
+14|冖||couverture|わかんむり
+15|冫||glace|にすい
+16|几||petite table|つくえ
+17|凵||récipient ouvert|うけばこ
+18|刀|刂|couteau, sabre|りっとう
+19|力||force|ちから
+20|勹||envelopper|つつみがまえ
+21|匕||cuillère|さじ
+22|匚||boîte|はこがまえ
+23|匸||cachette|かくしがまえ
+24|十||dix|じゅう
+25|卜||divination|ぼく
+26|卩|㔾|sceau|ふしづくり
+27|厂||falaise|がんだれ
+28|厶||privé|む
+29|又||main droite, encore|また
+30|口||bouche|くちへん
+31|囗||enclos|くにがまえ
+32|土||terre|つちへん
+33|士||lettré, guerrier|さむらい
+34|夂||pas en arrière|ふゆがしら
+35|夊||marche lente|すいにょう
+36|夕||soir|ゆうべ
+37|大||grand|だい
+38|女||femme|おんなへん
+39|子||enfant|こへん
+40|宀||toit|うかんむり
+41|寸||pouce, mesure|すん
+42|小|⺌|petit|しょう
+43|尢|尣|jambe tordue|だいのまげあし
+44|尸||corps étendu|しかばね
+45|屮||jeune pousse|てつ
+46|山||montagne|やまへん
+47|川|巛|rivière|かわ
+48|工||travail, outil|たくみへん
+49|己|已巳|soi-même|おのれ
+50|巾||tissu|はばへん
+51|干||sec, bouclier|かん
+52|幺||fil fin|いとがしら
+53|广||bâtiment|まだれ
+54|廴||longue marche|えんにょう
+55|廾||deux mains|にじゅうあし
+56|弋||pieu|しきがまえ
+57|弓||arc|ゆみへん
+58|彐|彑⺕|groin, main|けいがしら
+59|彡||ornement, poils|さんづくり
+60|彳||pas, aller|ぎょうにんべん
+61|心|忄⺗|cœur, sentiment|りっしんべん
+62|戈||hallebarde|ほこづくり
+63|戸|戶|porte|とだれ
+64|手|扌|main|てへん
+65|支||branche, soutien|しにょう
+66|攴|攵|frapper, agir|ぼくづくり
+67|文||écriture|ぶん
+68|斗||louche, mesure|とます
+69|斤||hache|おのづくり
+70|方||direction|ほうへん
+71|无|旡|absence|むにょう
+72|日||soleil, jour|ひへん
+73|曰|日|dire|ひらび
+74|月||lune, mois|つきへん
+75|木||arbre, bois|きへん
+76|欠||bouche ouverte, manquer|あくび
+77|止||s’arrêter|とめる
+78|歹|歺|mort, ossements|がつへん
+79|殳||frapper, arme|るまた
+80|毋|母|mère, interdiction|なかれ
+81|比||comparer|ひ
+82|毛||poil|け
+83|氏||clan|うじ
+84|气||vapeur|きがまえ
+85|水|氵氺|eau|さんずい
+86|火|灬|feu|れっか
+87|爪|爫|griffe|つめかんむり
+88|父||père|ちち
+89|爻||croisement|こう
+90|爿|丬|planche, lit|しょうへん
+91|片||morceau|かたへん
+92|牙||croc|きば
+93|牛|牜|bœuf|うしへん
+94|犬|犭|chien, animal|けものへん
+95|玄||sombre, profond|げん
+96|玉|王⺩|jade, bijou|たまへん
+97|瓜||melon|うり
+98|瓦||tuile|かわら
+99|甘||doux, sucré|あまい
+100|生||vie, naître|うまれる
+101|用||utiliser|もちいる
+102|田||rizière|たへん
+103|疋|⺪|pied|ひきへん
+104|疒||maladie|やまいだれ
+105|癶||départ, pas|はつがしら
+106|白||blanc|しろ
+107|皮||peau|けがわ
+108|皿||assiette|さら
+109|目|罒|œil|めへん
+110|矛||lance|ほこへん
+111|矢||flèche|やへん
+112|石||pierre|いしへん
+113|示|礻|autel, sacré|しめすへん
+114|禸||trace d’animal|ぐうのあし
+115|禾||céréale|のぎへん
+116|穴||trou|あなかんむり
+117|立||debout|たつへん
+118|竹|⺮|bambou|たけかんむり
+119|米||riz|こめへん
+120|糸|糹|fil|いとへん
+121|缶||poterie|ほとぎへん
+122|网|罒⺲|filet|あみがしら
+123|羊|⺶⺷|mouton|ひつじ
+124|羽||plume, aile|はね
+125|老|耂|vieillesse|おいかんむり
+126|而||et, barbe|しこうして
+127|耒||charrue|すきへん
+128|耳||oreille|みみへん
+129|聿||pinceau|ふでづくり
+130|肉|月⺼|chair, corps|にくづき
+131|臣||ministre|しん
+132|自||soi, nez|みずから
+133|至||arriver à|いたる
+134|臼||mortier|うす
+135|舌||langue|した
+136|舛||pas opposés|まいあし
+137|舟||bateau|ふねへん
+138|艮||s’arrêter net|こんづくり
+139|色||couleur|いろ
+140|艸|艹⺾|herbe, plante|くさかんむり
+141|虍||tigre|とらがしら
+142|虫||insecte|むしへん
+143|血||sang|ち
+144|行||aller, carrefour|ぎょうがまえ
+145|衣|衤|vêtement|ころもへん
+146|襾|西覀|couvrir|にし
+147|見||voir|みる
+148|角||corne|つのへん
+149|言|訁|parole|ごんべん
+150|谷||vallée|たに
+151|豆||haricot, vase|まめ
+152|豕||cochon|いのこ
+153|豸||fauve|むじなへん
+154|貝||coquillage, argent|かいへん
+155|赤||rouge|あか
+156|走||courir|そうにょう
+157|足|⻊|pied, jambe|あしへん
+158|身||corps|みへん
+159|車||véhicule, roue|くるまへん
+160|辛||piquant, pénible|からい
+161|辰||dragon, signe du ciel|しんのたつ
+162|辵|辶⻌⻍|avancer, chemin|しんにょう
+163|邑|阝⻏|village, ville|おおざと
+164|酉||alcool, jarre|とりへん
+165|釆||trier|のごめへん
+166|里||village, distance|さとへん
+167|金|釒|métal, or|かねへん
+168|長|镸|long|ながい
+169|門||portail|もんがまえ
+170|阜|阝⻖|colline|こざとへん
+171|隶||atteindre|れいづくり
+172|隹||oiseau à queue courte|ふるとり
+173|雨|⻗|pluie, météo|あめかんむり
+174|青|靑|bleu-vert|あお
+175|非||négation|あらず
+176|面||visage, surface|めん
+177|革||cuir|かわへん
+178|韋||cuir tanné|なめしがわ
+179|韭||poireau|にら
+180|音||son|おと
+181|頁||tête, page|おおがい
+182|風||vent|かぜ
+183|飛||voler|とぶ
+184|食|飠𩙿|manger, nourriture|しょくへん
+185|首||tête, cou|くび
+186|香||parfum|かおり
+187|馬||cheval|うまへん
+188|骨||os|ほねへん
+189|高|髙|haut|たかい
+190|髟||cheveux|かみがしら
+191|鬥||combat|とうがまえ
+192|鬯||vin sacré|ちょう
+193|鬲||chaudron|かなえ
+194|鬼||démon|きにょう
+195|魚||poisson|うおへん
+196|鳥||oiseau|とりへん
+197|鹵||sel|ろ
+198|鹿||cerf|しか
+199|麥|麦|blé|ばくにょう
+200|麻||chanvre|あさ
+201|黃|黄|jaune|き
+202|黍||millet|きび
+203|黑|黒|noir|くろ
+204|黹||broderie|ち
+205|黽||grenouille|べん
+206|鼎||chaudron à pieds|てい
+207|鼓||tambour|つづみ
+208|鼠||souris|ねずみ
+209|鼻||nez|はな
+210|齊|斉|égal|せい
+211|齒|歯|dent|は
+212|龍|竜|dragon|りゅう
+213|龜|亀|tortue|かめ
+214|龠||flûte|やく

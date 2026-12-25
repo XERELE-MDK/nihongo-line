@@ -6,6 +6,7 @@ import { askAny, plan, type LessonStep, type Question } from '../lib/lesson.ts';
 import { cards, done, favs, log, misses, practise, review, S, useStore } from '../lib/store.ts';
 import type { Expr, Grammar, Item, KanjiInfo, LineId, Part, StationInfo, Word } from '../lib/types.ts';
 import { go, pl, shuffle, toast } from '../lib/util.ts';
+import { Anatomy } from '../ui/Build.tsx';
 import {
   Badge,
   Bar,
@@ -436,6 +437,7 @@ export const KanjiCard = ({ k }: { k: KanjiInfo }) => (
         </>
       )}
     </dl>
+    <Anatomy k={k} />
     {k.w.length > 0 && (
       <ul className="wl">
         {k.w.slice(0, 5).map((i) => (

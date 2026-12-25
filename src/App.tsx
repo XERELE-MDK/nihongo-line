@@ -11,6 +11,8 @@ import { Deck, Lesson, Practice, Station } from './screens/Lesson.tsx';
 import { Profile, SignIn } from './screens/Profile.tsx';
 import { Cards, ReviewHome } from './screens/Review.tsx';
 import { Kanji, Search, Word } from './screens/Search.tsx';
+import { RadicalPage, Structure } from './screens/Structure.tsx';
+import { Drill, FormPage, Topic, VerbPage, Verbs } from './screens/Verbs.tsx';
 
 const TABS = [
   ['', '家', 'Accueil'],
@@ -25,6 +27,12 @@ const SCREENS: Record<string, (b: string, c: string) => ReactNode> = {
   expressions: (b) => (b ? <Theme key={b} id={b} /> : <Expressions />),
   kanjis: (b = '', c) => <Kanjis key={b + c} id={b} all={c === 'tous'} />,
   'serie-kanji': (b, c) => <KanjiSeries key={b + c} id={b} step={c} />,
+  structure: () => <Structure />,
+  radical: (b) => <RadicalPage key={b} n={+b} />,
+  verbes: (b) => (b ? <Topic key={b} id={b} /> : <Verbs />),
+  verbe: (b) => <VerbPage key={b} jp={b} />,
+  forme: (b) => <FormPage key={b} id={b} />,
+  exercice: (b) => <Drill key={b} id={b} />,
   reviser: () => <ReviewHome />,
   examen: () => <ExamHome />,
   chercher: () => <Search />,
@@ -87,7 +95,7 @@ export function App() {
     return () => removeEventListener('hashchange', move);
   }, []);
   const known = a in SCREENS ? a : '',
-    at = known === 'kanjis' ? 'expressions' : known, // one tab for both kinds of cards
+    at = known === 'kanjis' || known === 'verbes' ? 'expressions' : known, // one tab for all kinds of cards
     tab = TABS.some(([p]) => p === at);
   return (
     <MotionConfig reducedMotion="user">

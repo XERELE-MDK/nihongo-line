@@ -3,6 +3,7 @@ import { D } from '../lib/data.ts';
 import { deckOf, tint } from '../lib/series.ts';
 import { S } from '../lib/store.ts';
 import type { KanjiInfo, Step, Word } from '../lib/types.ts';
+import { PartsLine } from './Build.tsx';
 import { Ask, FlashCard, Romaji, type FaceProps } from './Flash.tsx';
 import { Badge, Pad, Say, Strokes, Voices } from './parts.tsx';
 
@@ -153,6 +154,7 @@ export function KanjiFlash({ x: k, step, ...card }: { x: KanjiInfo; step: Step }
       <>
         <Glyph c={k.c} />
         <Meaning>{k.fr}</Meaning>
+        <PartsLine c={k.c} />
         <Readings k={k} />
         <Examples k={k} />
       </>

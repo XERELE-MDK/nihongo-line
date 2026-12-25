@@ -160,3 +160,19 @@ export function sameReading(typed: string, kana: string, ro = '') {
     (!!ro && letters(typed) !== '' && letters(typed) === letters(ro))
   );
 }
+
+const LATIN: Record<string, string> = {};
+for (const [ro, k] of Object.entries(T)) if (!/^(x|si|ti|tu|hu|zi|di|du|sy|ty|cy|zy|jy|dy)/.test(ro)) LATIN[k] ??= ro;
+Object.assign(LATIN, { ん: 'n', を: 'o', づ: 'zu', ぢ: 'ji' });
+/** Hiragana as romaji, long vowels with a macron: いこう gives ikō. */
+export function toRomaji(kana: string) {
+  let out = '';
+  for (let i = 0; i < kana.length; i++) {
+    if (kana[i] === 'っ') {
+      const next = LATIN[kana.slice(i + 1, i + 3)] ?? LATIN[kana[i + 1]] ?? '';
+      out += next.startsWith('ch') ? 't' : (next[0] ?? '');
+    } else if (LATIN[kana.slice(i, i + 2)] && kana.length > i + 1) out += LATIN[kana.slice(i, ++i + 1)];
+    else out += LATIN[kana[i]] ?? kana[i];
+  }
+  return out.replace(/ou|oo/g, 'ō').replace(/uu/g, 'ū');
+}

@@ -1,3 +1,5 @@
+import type { FormId, Verb } from './verbs.ts';
+
 export type LineId = 'K' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 /** Parts of a station: kana, words, kanji, grammar. */
 export type Part = 'a' | 'w' | 'k' | 'g';
@@ -43,6 +45,8 @@ export interface KanjiInfo {
   s: string[];
   on: string[];
   kun: string[];
+  /** 1 when the meaning is only known in English. */
+  en?: number;
   w: number[];
   key: string;
 }
@@ -79,6 +83,38 @@ export interface KanjiDeck {
   n: number;
   from: number;
   ks: KanjiInfo[];
+}
+export interface Radical {
+  n: number;
+  c: string;
+  v: string;
+  fr: string;
+  jp: string;
+}
+/** Shape, place, strokes ('0-3,7') and, when it has the same Chinese reading as the kanji, that reading. */
+export type KanjiPart = [el: string, place: string, strokes: string, sound: string];
+/** Number of the radical, the shape it takes, its strokes, then the parts of the kanji. */
+export type KanjiBuild = [radical: number, shape: string, strokes: string, parts: KanjiPart[]];
+export interface VerbForm {
+  id: FormId;
+  fr: string;
+  jp: string;
+  l: number;
+  /** When to use it, how each group builds it, a warning, a related grammar point. */
+  u: string;
+  r: Record<'5' | '1' | '0', string>;
+  n?: string;
+  g?: string;
+  e: { j: string; f: string; a: string }[];
+}
+export interface Guide {
+  rad: Radical[];
+  kanji: Record<string, KanjiBuild>;
+  forms: VerbForm[];
+  verbs: Verb[];
+  pairs: [string, string, string, string, string, string][];
+  polite: [string, string, string, string][];
+  oral: [string, string, string, string, string][];
 }
 export interface StationInfo {
   id: string;

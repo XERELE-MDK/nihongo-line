@@ -1,0 +1,61 @@
+# japonais|groupe (5 godan, 1 ichidan, 0 irrégulier)|sens|complément|traduction|formes inusitées|remarque
+する|0|faire|宿題[しゅくだい]を する|faire ses devoirs||S’ajoute à un nom pour créer un verbe : 電話[でんわ]する, téléphoner.
+ある|5|se trouver, y avoir (choses)|机[つくえ]の 上[うえ]に 本[ほん]が ある|il y a un livre sur la table|teiru tai pot vol pass caus cpas imp proh|Pour une chose ou une plante. Son négatif est ない, tout court.
+いる|1|être là, y avoir (êtres vivants)|家[いえ]に いる|être à la maison|teiru pass cpas|Pour une personne ou un animal.
+行[い]く|5|aller|学校[がっこう]に 行[い]く|aller à l’école||Seul verbe en く qui donne って : 行[い]って.
+来[く]る|0|venir|友[とも]だちが 来[く]る|un ami vient||La lecture du kanji change : く, き ou こ.
+見[み]る|1|voir, regarder|映画[えいが]を 見[み]る|regarder un film||
+言[い]う|5|dire|名前[なまえ]を 言[い]う|dire son nom||Se prononce souvent « yū ».
+なる|5|devenir|先生[せんせい]に なる|devenir professeur|pass cpas|
+食[た]べる|1|manger|パンを 食[た]べる|manger du pain||
+飲[の]む|5|boire|水[みず]を 飲[の]む|boire de l’eau||On dit aussi 薬[くすり]を 飲[の]む, prendre un médicament.
+話[はな]す|5|parler|日本語[にほんご]を 話[はな]す|parler japonais||
+聞[き]く|5|écouter, demander|音楽[おんがく]を 聞[き]く|écouter de la musique||
+読[よ]む|5|lire|新聞[しんぶん]を 読[よ]む|lire le journal||
+書[か]く|5|écrire|手紙[てがみ]を 書[か]く|écrire une lettre||
+買[か]う|5|acheter|切符[きっぷ]を 買[か]う|acheter un billet||
+分[わ]かる|5|comprendre|日本語[にほんご]が 分[わ]かる|comprendre le japonais|pot pass cpas imp proh|Ce que l’on comprend prend が.
+思[おも]う|5|penser|いいと 思[おも]う|trouver ça bien||
+使[つか]う|5|utiliser|はしを 使[つか]う|utiliser des baguettes||
+会[あ]う|5|rencontrer|友[とも]だちに 会[あ]う|voir un ami||La personne prend に, pas を.
+できる|1|pouvoir, savoir faire|料理[りょうり]が できる|savoir cuisiner|tai pot vol pass caus cpas imp proh|Sert de potentiel à する.
+帰[かえ]る|5|rentrer|家[いえ]に 帰[かえ]る|rentrer à la maison||Finit par « eru », mais c’est un godan.
+出[で]る|1|sortir|家[いえ]を 出[で]る|sortir de chez soi||
+入[はい]る|5|entrer|部屋[へや]に 入[はい]る|entrer dans la chambre||Finit par « iru », mais c’est un godan.
+待[ま]つ|5|attendre|電車[でんしゃ]を 待[ま]つ|attendre le train||
+持[も]つ|5|tenir, avoir|かばんを 持[も]つ|tenir un sac||持[も]っている veut dire « posséder ».
+知[し]る|5|apprendre, savoir|名前[なまえ]を 知[し]る|apprendre un nom|pot|« Je sais » : 知[し]っている. « Je ne sais pas » : 知[し]らない.
+作[つく]る|5|fabriquer, préparer|ご飯[はん]を 作[つく]る|préparer le repas||
+寝[ね]る|1|dormir, se coucher|十時[じゅうじ]に 寝[ね]る|se coucher à dix heures||
+起[お]きる|1|se lever, se réveiller|六時[ろくじ]に 起[お]きる|se lever à six heures||
+乗[の]る|5|monter (véhicule)|バスに 乗[の]る|prendre le bus||Le véhicule prend に.
+取[と]る|5|prendre|塩[しお]を 取[と]る|prendre le sel||
+あげる|1|donner|花[はな]を あげる|offrir des fleurs||Donner à quelqu’un d’autre. Vers soi : くれる.
+もらう|5|recevoir|プレゼントを もらう|recevoir un cadeau|pass cpas|
+くれる|1|me donner|友[とも]だちが 本[ほん]を くれる|un ami me donne un livre|tai pot vol pass caus cpas proh|Le cadeau vient vers moi. L’ordre est くれ, sans ろ.
+働[はたら]く|5|travailler|会社[かいしゃ]で 働[はたら]く|travailler dans une entreprise||
+休[やす]む|5|se reposer, être absent|学校[がっこう]を 休[やす]む|manquer l’école||
+住[す]む|5|habiter|東京[とうきょう]に 住[す]む|habiter à Tokyo||« J’habite à… » : …に 住[す]んでいる.
+教[おし]える|1|enseigner, indiquer|道[みち]を 教[おし]える|indiquer le chemin||
+覚[おぼ]える|1|mémoriser|漢字[かんじ]を 覚[おぼ]える|mémoriser des kanji||« Je m’en souviens » : 覚[おぼ]えている.
+忘[わす]れる|1|oublier|かさを 忘[わす]れる|oublier son parapluie||
+考[かんが]える|1|réfléchir|答[こた]えを 考[かんが]える|réfléchir à la réponse||
+開[あ]ける|1|ouvrir|窓[まど]を 開[あ]ける|ouvrir la fenêtre||
+閉[し]める|1|fermer|ドアを 閉[し]める|fermer la porte||
+入[い]れる|1|mettre dans|お茶[ちゃ]に 砂糖[さとう]を 入[い]れる|mettre du sucre dans le thé||
+出[だ]す|5|sortir, remettre|宿題[しゅくだい]を 出[だ]す|rendre ses devoirs||
+置[お]く|5|poser|本[ほん]を 机[つくえ]に 置[お]く|poser un livre sur la table||
+着[き]る|1|porter, mettre (haut du corps)|シャツを 着[き]る|mettre une chemise||Pour un pantalon ou des chaussures : はく.
+切[き]る|5|couper|紙[かみ]を 切[き]る|couper du papier||Un godan : 切[き]って. Ne pas confondre avec 着[き]て.
+走[はし]る|5|courir|公園[こうえん]を 走[はし]る|courir dans le parc||Finit par « iru », mais c’est un godan.
+歩[ある]く|5|marcher|駅[えき]まで 歩[ある]く|marcher jusqu’à la gare||
+泳[およ]ぐ|5|nager|海[うみ]で 泳[およ]ぐ|nager dans la mer||
+急[いそ]ぐ|5|se dépêcher|駅[えき]へ 急[いそ]ぐ|se presser vers la gare||
+遊[あそ]ぶ|5|jouer, s’amuser|公園[こうえん]で 遊[あそ]ぶ|jouer au parc||
+呼[よ]ぶ|5|appeler|タクシーを 呼[よ]ぶ|appeler un taxi||
+死[し]ぬ|5|mourir|犬[いぬ]が 死[し]ぬ|un chien meurt||Le seul verbe en ぬ.
+借[か]りる|1|emprunter|本[ほん]を 借[か]りる|emprunter un livre||
+貸[か]す|5|prêter|お金[かね]を 貸[か]す|prêter de l’argent||
+始[はじ]める|1|commencer|仕事[しごと]を 始[はじ]める|commencer le travail||
+終[お]わる|5|finir|授業[じゅぎょう]が 終[お]わる|le cours se termine||
+勉強[べんきょう]する|0|étudier|日本語[にほんご]を 勉強[べんきょう]する|étudier le japonais||Se conjugue comme する.

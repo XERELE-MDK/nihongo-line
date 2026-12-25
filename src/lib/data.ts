@@ -1,4 +1,4 @@
-import type { Expr, Grammar, Item, Kana, KanjiInfo, LineId, Part, StationInfo, Theme, Word } from './types.ts';
+import type { Expr, Grammar, Guide, Item, Kana, KanjiInfo, LineId, Part, StationInfo, Theme, Word } from './types.ts';
 
 type Core = {
   words: [number, string, string, string, string, number, string, number?][];
@@ -22,6 +22,7 @@ export const D = {
   exams: {} as Record<string, Bank>,
   audio: new Set<string>(),
   byKey: new Map<string, Item>(),
+  guide: {} as Guide,
 };
 
 /** Furigana notation: 漢字[かんじ]. */
@@ -34,11 +35,12 @@ export async function loadData() {
     if (!r.ok) throw new Error('Contenu introuvable : ' + n);
     return r.json();
   };
-  const [core, kanji, exams, audio] = await Promise.all([
+  const [core, kanji, exams, audio, guide] = await Promise.all([
     get<Core>('core'),
     get<Record<string, KanjiInfo>>('kanji'),
     get<Record<string, Bank>>('exams'),
     get<string[]>('audio'),
+    get<Guide>('guide'),
   ]);
   D.words = core.words.map(([id, jp, kana, ro, fr, l, a, en]) => ({
     id,
@@ -56,6 +58,7 @@ export async function loadData() {
   D.kanji = kanji;
   D.exams = exams;
   D.audio = new Set(audio);
+  D.guide = guide;
   for (const [k, st] of Object.entries(core.lines) as [LineId, Core['lines'][LineId]][])
     D.lines[k] = st.map((s, i) => ({ ...s, id: `${k}-${i + 1}`, line: k, i }));
   D.themes = core.themes.map((t, n) => {

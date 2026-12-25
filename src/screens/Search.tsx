@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { play } from '../lib/audio.ts';
 import { D, plain } from '../lib/data.ts';
 import { ivLabel } from '../lib/fsrs.ts';
+import { verbByName } from '../lib/guide.ts';
 import { cards, review, S, useStore } from '../lib/store.ts';
 import type { Expr, LineId, Word as WordInfo } from '../lib/types.ts';
 import { fold, go, toast } from '../lib/util.ts';
@@ -179,6 +180,11 @@ export function Word({ id }: { id: number }) {
       </Sign>
       {!!w.en && <English />}
       <Add k={w.key} />
+      {verbByName(w.jp) && (
+        <button className="ghostb" onClick={() => go('#/verbe/' + w.jp)}>
+          Voir sa conjugaison
+        </button>
+      )}
       {ks.length > 0 && (
         <>
           <h2>Ses kanji</h2>

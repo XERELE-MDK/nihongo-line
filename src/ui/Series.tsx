@@ -58,6 +58,8 @@ interface RunProps<X> {
   aids?: boolean;
   /** Journal entry written once every card has been known. */
   mark: string;
+  /** Drill cards: they are not items to remember, so they stay out of the reviews and favourites. */
+  free?: boolean;
   /** Voice played when a card arrives, or when it is turned over. */
   hearFront?: (x: X) => void;
   hearBack?: (x: X) => void;
@@ -71,6 +73,7 @@ export function CardRun<X extends { key: string }>({
   style,
   mark,
   aids = true,
+  free,
   hearFront,
   hearBack,
   card,
@@ -98,8 +101,10 @@ export function CardRun<X extends { key: string }>({
   };
   const grade = (ok: boolean) => {
     if (!first.has(x.key)) first.set(x.key, ok);
-    if (cards.has(x.key)) practise(x.key, ok);
-    else review(x.key, ok ? 3 : 1);
+    if (!free) {
+      if (cards.has(x.key)) practise(x.key, ok);
+      else review(x.key, ok ? 3 : 1);
+    }
     if (!ok) setQueue([...queue, x]);
     setOpen(false);
     setI(i + 1);
@@ -110,7 +115,7 @@ export function CardRun<X extends { key: string }>({
         <small className="font-hd text-[15px] font-bold whitespace-nowrap text-muted">
           {i + 1} / {queue.length}
         </small>
-        <Fav k={x.key} />
+        {!free && <Fav k={x.key} />}
       </RunBar>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <h1 className="ask">{ask}</h1>
@@ -143,10 +148,12 @@ interface EndProps {
   missed: number;
   /** Said when nothing was missed. */
   praise: string;
+  /** Said when some were. */
+  later?: string;
   next?: { label: string; to: string };
   children: ReactNode;
 }
-export const RunEnd = ({ style, name, total, missed, praise, next, children }: EndProps) => (
+export const RunEnd = ({ style, name, total, missed, praise, later, next, children }: EndProps) => (
   <div className="page lesson" style={style}>
     <div className="stage arrive">
       <Stamp jp={missed ? '到着' : '満点'}>{name}</Stamp>
@@ -154,7 +161,7 @@ export const RunEnd = ({ style, name, total, missed, praise, next, children }: E
         <h2>
           {total - missed} sur {total} du premier coup
         </h2>
-        <p>{missed ? 'Les autres reviendront vite dans vos révisions.' : praise}</p>
+        <p>{missed ? (later ?? 'Les autres reviendront vite dans vos révisions.') : praise}</p>
       </Bubble>
       {missed > 0 && (
         <>
@@ -180,8 +187,9 @@ interface PileProps {
   style: CSSProperties;
   seal: string;
   title: string;
-  done: IsDone;
-  step: Step;
+  /** The three passes, when the series has them. */
+  done?: IsDone;
+  step?: Step;
   cta: string;
   to: string;
   children: ReactNode;
@@ -214,7 +222,7 @@ export function CardPile({ style, seal, title, done, step, cta, to, children }: 
           <span className="flex w-full items-center gap-3">
             <Seal c={seal} />
             <b className="flex-1 text-left font-hd text-xl leading-tight font-bold">{title}</b>
-            <Rings done={done} current={step} />
+            {done && <Rings done={done} current={step} />}
           </span>
           <span className="my-auto flex flex-col items-center gap-0.5">{children}</span>
           <span className="absolute right-1 -bottom-2.5">
@@ -228,13 +236,14 @@ export function CardPile({ style, seal, title, done, step, cta, to, children }: 
     </section>
   );
 }
-/** Both kinds of flashcards share one tab. */
-export const Kinds = ({ at }: { at: 'expressions' | 'kanjis' }) => (
+/** The three kinds of flashcards share one tab. */
+export const Kinds = ({ at }: { at: 'expressions' | 'kanjis' | 'verbes' }) => (
   <nav className="seg" aria-label="Type de cartes">
     {(
       [
         ['expressions', 'Expressions'],
         ['kanjis', 'Kanji'],
+        ['verbes', 'Verbes'],
       ] as const
     ).map(([k, label]) => (
       <button key={k} role="radio" aria-checked={at === k} onClick={() => location.replace('#/' + k)}>

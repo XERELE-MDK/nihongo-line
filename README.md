@@ -64,6 +64,14 @@ About 460 rare N1 kanji have no example word, so the card asks for their reading
 
 **All kanji** shows a whole level on one page, with the kanji already studied in green. Tap one for its strokes, readings and words.
 
+**Kanji structure** explains how kanji are put together: the place of the radical, the four ways kanji were made, and the 194 radicals in use, ranked by how many of the app's kanji they appear in. Every kanji page shows its parts, with the radical in red. A part is marked in blue only when it still has the same Chinese reading as the kanji, which is the case for about 800 of them.
+
+### Verbs
+
+The Verbs section covers 60 common verbs and 20 forms, from ます to the causative passive. It explains the three groups, transitive and intransitive pairs, respectful and humble verbs, and spoken contractions. Each form has its rule for each group, examples and a flashcard drill with one verb of every kind. Drills stay out of the review schedule.
+
+The choice and order of the verbs are the author's, not an official ranking. Verb groups are checked against JMdict, and the conjugations against a hand-written table in the tests.
+
 ### Furigana and romaji
 
 Two buttons above the cards hide or show the furigana and the romaji. The choice applies to the whole app and is also in Profile, where furigana can follow your level or appear on tap. Hidden furigana stay hidden on the back of the cards. Mock exams keep the furigana expected at their level.
@@ -112,7 +120,7 @@ The Android build needs the SDK (platform 36, build-tools) and a JDK, not Gradle
 
 ### Rebuilding the content
 
-For expressions, edit `content/src/expressions.txt`, then run `tools/build_expressions.py` and `tools/build_audio.py`. For everything else, edit `content/src/*.txt`, then run `tools/build_content.py <raw-dir>`, `tools/build_audio.py` (needs `edge-tts` and `ffmpeg`) and `tools/build_fonts.sh`. The raw directory must contain `n1.csv` to `n5.csv` from open-anki-jlpt-decks, `kanji.json` from kanji-data, the KanjiVG XML, and the jmdict-simplified archives extracted to `x_jmdict-fre`, `x_jmdict-examples-eng` and `x_kanjidic2-all`.
+For expressions, edit `content/src/expressions.txt`, then run `tools/build_expressions.py` and `tools/build_audio.py`. For the kanji structure and the verbs, edit `radicals.txt`, `verbs.txt`, `forms.txt` or `variants.txt` in the same folder, then run `tools/build_guide.py <raw-dir>` and `tools/build_audio.py`. For everything else, edit `content/src/*.txt`, then run `tools/build_content.py <raw-dir>`, `tools/build_audio.py` (needs `edge-tts` and `ffmpeg`) and `tools/build_fonts.sh`. The raw directory must contain `n1.csv` to `n5.csv` from open-anki-jlpt-decks, `kanji.json` from kanji-data, the KanjiVG XML, and the jmdict-simplified archives extracted to `x_jmdict-fre`, `x_jmdict-examples-eng` and `x_kanjidic2-all`.
 
 Voices are synthesized with Microsoft's online voices through `edge-tts`, an unofficial client. Check the terms before redistributing the audio files.
 

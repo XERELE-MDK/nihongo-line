@@ -1,0 +1,156 @@
+# masu|Présent poli|ます形[けい]|5|
+u: Poli, au présent comme au futur. C’est la forme à employer avec quelqu’un que vous connaissez peu.
+5: Le son « u » final devient « i », puis ます.
+1: る tombe, puis ます.
+0: する donne します, 来[く]る donne 来[き]ます.
+n: Ce qui précède ます est une base très utile : on y accroche aussi たい, すぎる ou やすい.
+e: 朝[あさ] 六時[ろくじ]に *起[お]きます*。|Je me lève à six heures du matin.
+e: 週末[しゅうまつ] 友[とも]だちに *会[あ]います*。|Ce week-end, je vois un ami.
+# te|Forme en て|て形[けい]|5|g523
+u: Elle enchaîne des actions et sert de base à beaucoup d’autres formes : てください, ている, てもいい.
+5: う, つ, る donnent って. む, ぶ, ぬ donnent んで. く donne いて, ぐ donne いで, す donne して.
+1: る devient て.
+0: する donne して, 来[く]る donne 来[き]て.
+n: Une seule exception en く : 行[い]く donne 行[い]って.
+e: 朝[あさ]ご飯[はん]を *食[た]べて*、学校[がっこう]に 行[い]きます。|Je prends le petit déjeuner, puis je vais à l’école.
+e: ここに 名前[なまえ]を *書[か]いて* ください。|Écrivez votre nom ici, s’il vous plaît.
+# nai|Négatif familier|ない形[けい]|5|g528
+u: « Ne pas faire », entre proches. Sert aussi de base à ないでください et なければなりません.
+5: Le son « u » final devient « a », puis ない. Un verbe en う prend わ : 買[か]わない.
+1: る tombe, puis ない.
+0: する donne しない, 来[く]る donne 来[こ]ない.
+n: ある ne suit pas la règle : son négatif est simplement ない.
+e: 今日[きょう]は どこにも *行[い]かない*。|Aujourd’hui, je ne vais nulle part.
+e: お酒[さけ]は *飲[の]まない*。|Je ne bois pas d’alcool.
+# ta|Passé familier|た形[けい]|5|g539
+u: Une action terminée, entre proches. Sert aussi dans たことがあります et たほうがいい.
+5: Comme la forme en て, avec た au lieu de て et だ au lieu de で.
+1: る devient た.
+0: する donne した, 来[く]る donne 来[き]た.
+n: Si vous connaissez la forme en て, vous connaissez déjà celle-ci.
+e: 昨日[きのう] 映画[えいが]を *見[み]た*。|Hier, j’ai vu un film.
+e: もう 薬[くすり]を *飲[の]んだ*？|Tu as déjà pris ton médicament ?
+# masen|Négatif poli|ません|5|g511
+u: Le négatif de ます. ませんか sert aussi à inviter quelqu’un.
+5: Le son « u » final devient « i », puis ません.
+1: る tombe, puis ません.
+0: する donne しません, 来[く]る donne 来[き]ません.
+e: 肉[にく]は *食[た]べません*。|Je ne mange pas de viande.
+e: すみません、*分[わ]かりません*。|Désolé, je ne comprends pas.
+# mashita|Passé poli|ました|5|g513
+u: Une action terminée, dite poliment.
+5: Le son « u » final devient « i », puis ました.
+1: る tombe, puis ました.
+0: する donne しました, 来[く]る donne 来[き]ました.
+e: 昨日[きのう] 新[あたら]しい 靴[くつ]を *買[か]いました*。|Hier, j’ai acheté de nouvelles chaussures.
+e: 電車[でんしゃ]が *来[き]ました*。|Le train est arrivé.
+# teiru|Action en cours, état|ている|5|g524
+u: Ce que l’on est en train de faire, une habitude, ou un état qui dure.
+5: Forme en て, puis いる.
+1: Forme en て, puis いる.
+0: する donne している, 来[く]る donne 来[き]ている.
+n: いる se conjugue à son tour : ています, ていない, ていた. À l’oral, le い disparaît souvent : 食[た]べてる.
+e: 弟[おとうと]は 今[いま] 本[ほん]を *読[よ]んでいる*。|Mon petit frère est en train de lire.
+e: 駅[えき]の 近[ちか]くに *住[す]んでいる*。|J’habite près de la gare.
+# tai|Envie|たい|5|g537
+u: Ce que vous avez envie de faire.
+5: Le son « u » final devient « i », puis たい.
+1: る tombe, puis たい.
+0: する donne したい, 来[く]る donne 来[き]たい.
+n: たい se conjugue comme un adjectif en い : たくない, たかった. Pour parler de l’envie d’une autre personne, on dit たがっている.
+e: 日本[にほん]で *働[はたら]きたい* です。|Je voudrais travailler au Japon.
+e: 冷[つめ]たい 水[みず]が *飲[の]みたい*。|J’ai envie d’eau fraîche.
+# masendeshita|Passé négatif poli|ませんでした|5|g513
+u: « Je n’ai pas fait », dit poliment.
+5: Le son « u » final devient « i », puis ませんでした.
+1: る tombe, puis ませんでした.
+0: する donne しませんでした, 来[く]る donne 来[き]ませんでした.
+e: 昨日[きのう]は よく *寝[ね]ませんでした*。|Je n’ai pas bien dormi hier.
+e: 宿題[しゅくだい]を *出[だ]しませんでした*。|Je n’ai pas rendu mes devoirs.
+# nakatta|Passé négatif familier|なかった|5|
+u: « Je n’ai pas fait », entre proches.
+5: Forme en ない, puis ない devient なかった.
+1: Forme en ない, puis ない devient なかった.
+0: する donne しなかった, 来[く]る donne 来[こ]なかった.
+e: 朝[あさ]は 何[なに]も *食[た]べなかった*。|Je n’ai rien mangé ce matin.
+e: 田中[たなか]さんは *来[こ]なかった*。|Tanaka n’est pas venu.
+# dic|Forme du dictionnaire|辞書形[じしょけい]|5|
+u: Entre proches, elle suffit pour parler au présent ou au futur. C’est aussi elle que l’on cherche dans un dictionnaire.
+5: Finit par un son « u » : う, く, ぐ, す, つ, ぬ, ぶ, む ou る.
+1: Finit par る, après un son « i » ou « e ».
+0: する et 来[く]る, à retenir tels quels.
+n: Le japonais n’a pas de futur à part : 明日[あした] 行[い]く veut dire « j’irai demain ».
+e: 毎日[まいにち] 日本語[にほんご]を *勉強[べんきょう]する*。|J’étudie le japonais tous les jours.
+e: 明日[あした] 京都[きょうと]に *行[い]く*。|Demain, je vais à Kyoto.
+# pot|Potentiel|可能形[かのうけい]|4|g419
+u: Ce que l’on peut ou sait faire.
+5: Le son « u » final devient « e », puis る.
+1: る devient られる.
+0: する donne できる, 来[く]る donne 来[こ]られる.
+n: Ce que l’on sait faire prend souvent が. À l’oral, on entend 食[た]べれる sans ら : évitez-le à l’examen.
+e: 漢字[かんじ]が 少[すこ]し *読[よ]める*。|Je sais lire un peu les kanji.
+e: 明日[あした]は 早[はや]く *来[こ]られる*？|Tu peux venir tôt demain ?
+# vol|Volonté, proposition|意向形[いこうけい]|4|
+u: « Allons-y », « je vais le faire » : la version familière de ましょう.
+5: Le son « u » final devient « o », puis う.
+1: る devient よう.
+0: する donne しよう, 来[く]る donne 来[こ]よう.
+n: Suivie de と思[おも]っている, elle exprime une intention.
+e: そろそろ *帰[かえ]ろう*。|Il est temps de rentrer.
+e: 来年[らいねん] 日本[にほん]に *行[い]こう*と 思[おも]っている。|Je pense aller au Japon l’année prochaine.
+# tara|Condition en たら|たら|4|g415
+u: « Si » ou « quand », une fois l’action faite.
+5: Passé familier, puis ら.
+1: Passé familier, puis ら.
+0: する donne したら, 来[く]る donne 来[き]たら.
+n: La condition la plus passe-partout à l’oral.
+e: 駅[えき]に *着[つ]いたら*、電話[でんわ]して ください。|Appelez-moi quand vous serez à la gare.
+e: 薬[くすり]を *飲[の]んだら*、よく なるよ。|Si tu prends ce médicament, ça ira mieux.
+# ba|Condition en ば|ば形[けい]|4|g416
+u: « Si », quand la première action suffit à obtenir la suite.
+5: Le son « u » final devient « e », puis ば.
+1: る devient れば.
+0: する donne すれば, 来[く]る donne 来[く]れば.
+n: Au négatif, ない devient なければ : 行[い]かなければ.
+e: ゆっくり *話[はな]せば*、分[わ]かります。|Si vous parlez lentement, je comprends.
+e: よく *考[かんが]えれば*、答[こた]えが 分[わ]かる。|En réfléchissant bien, on trouve la réponse.
+# pass|Passif|受身形[うけみけい]|4|g420
+u: Ce que l’on subit : être appelé, être grondé, se faire voler quelque chose.
+5: Le son « u » final devient « a », puis れる. Un verbe en う prend わ : 言[い]われる.
+1: る devient られる.
+0: する donne される, 来[く]る donne 来[こ]られる.
+n: Pour un ichidan, passif et potentiel s’écrivent pareil : le contexte décide. Le passif sert aussi à parler avec respect.
+e: 先生[せんせい]に 名前[なまえ]を *呼[よ]ばれた*。|Le professeur m’a appelé par mon nom.
+e: この 本[ほん]は 世界[せかい]で *読[よ]まれている*。|Ce livre est lu dans le monde entier.
+# caus|Causatif|使役形[しえきけい]|4|g421
+u: Faire faire, ou laisser faire.
+5: Le son « u » final devient « a », puis せる. Un verbe en う prend わ : 使[つか]わせる.
+1: る devient させる.
+0: する donne させる, 来[く]る donne 来[こ]させる.
+n: させてください demande une permission : 休[やす]ませてください, « laissez-moi me reposer ».
+e: 母[はは]は 妹[いもうと]に 野菜[やさい]を *食[た]べさせる*。|Ma mère fait manger des légumes à ma petite sœur.
+e: 子[こ]どもを 公園[こうえん]で *遊[あそ]ばせる*。|Je laisse les enfants jouer au parc.
+# cpas|Causatif passif|使役受身形[しえきうけみけい]|3|
+u: Être obligé de faire quelque chose contre son gré.
+5: Le son « u » final devient « a », puis される. Un verbe en す prend させられる : 話[はな]させられる.
+1: る devient させられる.
+0: する donne させられる, 来[く]る donne 来[こ]させられる.
+n: La forme longue 飲[の]ませられる existe aussi ; 飲[の]まされる est la plus courante.
+e: 駅[えき]で 一時間[いちじかん] *待[ま]たされた*。|On m’a fait attendre une heure à la gare.
+e: 子[こ]どもの とき、野菜[やさい]を *食[た]べさせられた*。|Enfant, on me forçait à manger des légumes.
+# imp|Ordre|命令形[めいれいけい]|4|
+u: Un ordre sec : sport, urgence, panneau. À reconnaître plutôt qu’à employer.
+5: Le son « u » final devient « e ».
+1: る devient ろ.
+0: する donne しろ, 来[く]る donne 来[こ]い.
+n: Pour demander poliment, gardez てください.
+e: 早[はや]く *起[お]きろ*！|Lève-toi, vite !
+e: ちょっと *待[ま]て*。|Attends un peu.
+# proh|Interdiction|禁止形[きんしけい]|4|
+u: « Ne fais pas ça », dit sèchement. On la voit surtout sur les panneaux.
+5: Forme du dictionnaire, puis な.
+1: Forme du dictionnaire, puis な.
+0: する donne するな, 来[く]る donne 来[く]るな.
+n: Plus poli : ないでください.
+e: ここに *入[はい]るな*。|N’entrez pas ici.
+e: 約束[やくそく]を *忘[わす]れるな*。|N’oublie pas ta promesse.

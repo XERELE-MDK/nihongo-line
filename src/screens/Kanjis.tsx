@@ -1,4 +1,3 @@
-import { useLayoutEffect } from 'react';
 import { canSay, play } from '../lib/audio.ts';
 import {
   ALL_STEPS,
@@ -14,6 +13,7 @@ import {
   nextDeck,
   tint,
 } from '../lib/series.ts';
+import { leave, useReturn } from '../lib/scroll.ts';
 import { cards, useStore } from '../lib/store.ts';
 import type { KanjiDeck, KanjiInfo, LineId, Step } from '../lib/types.ts';
 import { go, pl, shuffle } from '../lib/util.ts';
@@ -21,6 +21,7 @@ import { KanjiFlash, wordFor } from '../ui/KanjiFlash.tsx';
 import { Badge, Bar, Bubble, Top } from '../ui/parts.tsx';
 import { CardPile, CardRun, Kinds, Rings, RunEnd, StepList } from '../ui/Series.tsx';
 import { KanjiTiles } from './Search.tsx';
+import { GuideLink } from './Structure.tsx';
 
 const chars = (ks: KanjiInfo[]) => ks.map((k) => k.c);
 
@@ -96,14 +97,9 @@ export function NextKanji() {
   );
 }
 
-/** Where the grid was left, so that closing a kanji's page comes back to the same row. */
-const left = new Map<LineId, number>();
 /** Every kanji of a level on one page, in the order of the series. */
 function AllKanji({ line, ks }: { line: LineId; ks: KanjiInfo[] }) {
-  useLayoutEffect(() => {
-    scrollTo(0, left.get(line) ?? 0);
-    left.delete(line);
-  }, [line]);
+  useReturn(line);
   return (
     <>
       <h2 className="mt-1 text-[22px] leading-tight font-bold">
@@ -115,10 +111,7 @@ function AllKanji({ line, ks }: { line: LineId; ks: KanjiInfo[] }) {
           <li key={k.c}>
             <button
               className={`flex w-full flex-col items-center gap-0.5 rounded-2xl border-2 px-1 pt-1.5 pb-2 ${cards.has(k.key) ? 'border-good bg-goodbg' : 'border-rule bg-surface'}`}
-              onClick={() => {
-                left.set(line, scrollY);
-                go('#/kanji/' + k.c);
-              }}
+              onClick={() => leave(line, '#/kanji/' + k.c)}
             >
               <b className="font-jp text-[38px] leading-[1.2] font-bold" lang="ja">
                 {k.c}
@@ -173,10 +166,12 @@ export function Kanjis({ id, all: whole }: { id: string; all?: boolean }) {
         </button>
       </nav>
       {whole ? (
-        <AllKanji line={line} ks={all} />
+        <>
+          <GuideLink />
+          <AllKanji line={line} ks={all} />
+        </>
       ) : (
         <>
-          {' '}
           {nx ? (
             <CardPile
               style={tint(nx.d)}
@@ -198,6 +193,7 @@ export function Kanjis({ id, all: whole }: { id: string; all?: boolean }) {
               <p>Ils reviennent maintenant dans vos révisions.</p>
             </Bubble>
           )}
+          <GuideLink />
           <h2 className="mt-3 text-[22px] leading-tight font-bold">Les séries {line}</h2>
           <ul className="grid grid-cols-2 gap-2.5 min-[960px]:grid-cols-3">
             {decks.map((x) => (

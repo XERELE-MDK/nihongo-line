@@ -58,6 +58,7 @@
   --bad: #b72a24;
   --badbg: #ffe3db;
   --bade: #edb0a2;
+  --sound: #2f5bb7;
   --gold: #ffc845;
   --goldbg: #fff0c2;
   --c: #2a9d48;
@@ -98,6 +99,7 @@
   --bad: #ffa799;
   --badbg: #562b3c;
   --bade: #371926;
+  --sound: #8db4ff;
   --goldbg: #4a3f45;
   --sky1: #14143a;
   --sky2: #5b3e78;
@@ -130,6 +132,7 @@
   --color-bad: var(--bad);
   --color-badbg: var(--badbg);
   --color-bade: var(--bade);
+  --color-sound: var(--sound);
   --color-gold: var(--gold);
   --color-goldbg: var(--goldbg);
   --color-glass: var(--glass);
