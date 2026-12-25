@@ -2,6 +2,7 @@
 # Builds dist/nihongo-line.apk with the Android SDK command-line tools only (no Gradle).
 set -euo pipefail; cd "$(dirname "$0")"
 SDK="${ANDROID_HOME:-$HOME/Android/Sdk}"; BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)"; JAR="$SDK/platforms/android-36/android.jar"
+[ -f ../web/index.html ] || { echo 'Run npm run build first.' >&2; exit 1; }
 rm -rf build; mkdir -p build/classes build/dex ../dist
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/base.apk -I "$JAR" --manifest AndroidManifest.xml --java build build/res.zip
@@ -12,10 +13,11 @@ import zipfile,shutil,os
 shutil.copy('build/base.apk','build/raw.apk')
 with zipfile.ZipFile('build/raw.apk','a',zipfile.ZIP_DEFLATED) as z:
     z.write('build/dex/classes.dex','classes.dex')
-    for d,_,fs in os.walk('../web'):
-        for f in fs:
-            p=os.path.join(d,f); s=f.endswith(('.mp3','.woff2','.png'))
-            if f!='sw.js': z.write(p,'assets/web/'+os.path.relpath(p,'../web'),zipfile.ZIP_STORED if s else zipfile.ZIP_DEFLATED)
+    for root in ('../web','../public'):   # the compiled app, then its data, fonts and voices
+        for d,_,fs in os.walk(root):
+            for f in fs:
+                p=os.path.join(d,f); s=f.endswith(('.mp3','.woff2','.png'))
+                if f not in ('sw.js','install.html'): z.write(p,'assets/web/'+os.path.relpath(p,root),zipfile.ZIP_STORED if s else zipfile.ZIP_DEFLATED)
 P
 "$BT/zipalign" -f 4 build/raw.apk build/aligned.apk
 KS=../data/android.keystore; mkdir -p ../data; chmod 700 ../data

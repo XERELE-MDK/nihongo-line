@@ -1,9 +1,9 @@
-"""Synthesize every line listed in content/audio-jobs.json into web/audio. Resumable. Needs edge-tts and ffmpeg."""
+"""Synthesize every line listed in content/audio-jobs.json into public/audio. Resumable. Needs edge-tts and ffmpeg."""
 import asyncio, json, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import edge_tts
-ROOT=Path(__file__).resolve().parent.parent; A=ROOT/'web/audio'; C=ROOT/'content/audio-parts'; C.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parent.parent; A=ROOT/'public/audio'; C=ROOT/'content/audio-parts'; C.mkdir(exist_ok=True)
 D=json.load(open(ROOT/'content/audio-jobs.json')); V={'F':'ja-JP-NanamiNeural','M':'ja-JP-KeitaNeural'}
 parts={k for _,s in D['mix'] for k,_ in s}
 def dest(k): return (C if k in parts else A)/f'{k}.mp3'
@@ -36,5 +36,5 @@ with ThreadPoolExecutor(3) as p: list(p.map(mix,D['mix']))
 want={k for k in D['jobs'] if k not in parts}|{n for n,_ in D['mix']}
 have={p.stem for p in A.glob('*.mp3')}
 for k in have-want: (A/f'{k}.mp3').unlink()
-(ROOT/'web/data/audio.json').write_text(json.dumps(sorted(have&want)))
+(ROOT/'public/data/audio.json').write_text(json.dumps(sorted(have&want)))
 print('fichiers',len(have&want),'manquants',len(want-have))

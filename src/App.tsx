@@ -1,0 +1,102 @@
+import { MotionConfig } from 'motion/react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { D } from './lib/data.ts';
+import { due, S, useStore } from './lib/store.ts';
+import { go } from './lib/util.ts';
+import { Exam, ExamHome } from './screens/Exam.tsx';
+import { Expression, Expressions, Series, Theme } from './screens/Expressions.tsx';
+import { Home, Welcome } from './screens/Home.tsx';
+import { Deck, Lesson, Practice, Station } from './screens/Lesson.tsx';
+import { Profile, SignIn } from './screens/Profile.tsx';
+import { Cards, ReviewHome } from './screens/Review.tsx';
+import { Kanji, Search, Word } from './screens/Search.tsx';
+
+const TABS = [
+  ['', '家', 'Accueil'],
+  ['expressions', '話', 'Expressions'],
+  ['reviser', '復', 'Réviser'],
+  ['examen', '試', 'Examen'],
+  ['chercher', '辞', 'Chercher'],
+];
+/** Each address starts with #/ and a screen name. `key` remounts a screen when its subject changes. */
+const SCREENS: Record<string, (b: string, c: string) => ReactNode> = {
+  '': () => <Home />,
+  expressions: (b) => (b ? <Theme key={b} id={b} /> : <Expressions />),
+  reviser: () => <ReviewHome />,
+  examen: () => <ExamHome />,
+  chercher: () => <Search />,
+  station: (b) => <Station key={b} id={b} />,
+  lecon: (b, c) => <Lesson key={b + c} id={b} part={c} />,
+  liste: (b) => <Deck key={b} kind={b} />,
+  seance: (b) => <Practice key={b} kind={b} />,
+  serie: (b, c) => <Series key={b + c} id={b} step={c} />,
+  expression: (b, c) => <Expression key={b} id={b} n={+c} />,
+  cartes: () => <Cards />,
+  epreuve: () => <Exam />,
+  mot: (b) => <Word key={b} id={+b} />,
+  kanji: (b) => <Kanji key={b} c={b} />,
+  profil: () => <Profile />,
+  connexion: () => <SignIn />,
+};
+const route = () => decodeURIComponent(location.hash).replace(/^#\/?/, '').split('?')[0].split('/');
+
+function Tabs({ at }: { at: string }) {
+  const n = due().filter((k) => D.byKey.has(k)).length;
+  return (
+    <nav
+      className="fixed inset-x-0 bottom-0 z-5 flex justify-center border-t-2 border-rule bg-surface px-1.5 pt-2 pb-[calc(var(--bot)+7px)]"
+      aria-label="Navigation"
+    >
+      {TABS.map(([p, seal, label]) => (
+        <button
+          key={p}
+          className={`flex min-h-[58px] max-w-[120px] flex-auto flex-col items-center gap-[3px] text-sm font-bold max-[350px]:text-[12.5px] ${at === p ? 'text-ink' : 'text-muted'}`}
+          aria-current={at === p ? 'page' : undefined}
+          onClick={() => go('#/' + p)}
+        >
+          <span
+            className={`relative grid h-[38px] w-10 place-items-center rounded-xl font-jp text-[25px] leading-none font-bold transition-transform duration-150 ${at === p ? '-rotate-4 bg-cta text-white' : ''}`}
+            lang="ja"
+          >
+            {seal}
+            {p === 'reviser' && n > 0 && (
+              <i className="absolute -top-[5px] -right-[9px] min-w-5 rounded-[10px] bg-gold px-1 text-center font-hd text-[13px] leading-5 font-bold text-[#33243A] not-italic">
+                {n > 99 ? '99' : n}
+              </i>
+            )}
+          </span>
+          {label}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+export function App() {
+  const [[a, b, c], setRoute] = useState(route);
+  useStore();
+  useEffect(() => {
+    const move = () => {
+      setRoute(route());
+      scrollTo(0, 0);
+    };
+    addEventListener('hashchange', move);
+    return () => removeEventListener('hashchange', move);
+  }, []);
+  const known = a in SCREENS ? a : '',
+    tab = TABS.some(([p]) => p === known);
+  return (
+    <MotionConfig reducedMotion="user">
+      {!S.welcomed && a !== 'connexion' ? (
+        <main>
+          <Welcome />
+        </main>
+      ) : (
+        <>
+          <main>{SCREENS[known](b, c)}</main>
+          {tab && <Tabs at={known} />}
+        </>
+      )}
+    </MotionConfig>
+  );
+}

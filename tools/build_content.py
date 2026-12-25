@@ -1,9 +1,9 @@
-"""Compile content/src + open dictionaries into web/data/*.json and an audio job list.
+"""Compile content/src + open dictionaries into public/data/*.json and an audio job list.
 Usage: python tools/build_content.py <raw-dir>   (raw-dir: see README, "Rebuilding the content")"""
 import csv, json, re, sys, hashlib, random, xml.etree.ElementTree as ET
 from pathlib import Path
 RAW=Path(sys.argv[1]); ROOT=Path(__file__).resolve().parent.parent
-SRC=ROOT/'content/src'; OUT=ROOT/'web/data'; random.seed(7)
+SRC=ROOT/'content/src'; OUT=ROOT/'public/data'; random.seed(7)
 KJ=re.compile(r'[一-龯々]'); RUBY=re.compile(r'((?:[一-龯々〆ヶ]|か(?=月\[))+)\[([^\]]+)\]')
 warn=[]
 # ---------- romaji

@@ -1,0 +1,278 @@
+@import 'tailwindcss';
+@import './components.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@font-face {
+  font-family: Nunito;
+  src: url(/fonts/Nunito-Regular.woff2);
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Nunito;
+  src: url(/fonts/Nunito-Bold.woff2);
+  font-weight: 600 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Baloo;
+  src: url(/fonts/Baloo2-Bold.woff2);
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Baloo;
+  src: url(/fonts/Baloo2-ExtraBold.woff2);
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Zen;
+  src: url(/fonts/zen-Medium.woff2);
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Zen;
+  src: url(/fonts/zen-Bold.woff2);
+  font-weight: 600 900;
+  font-display: swap;
+}
+
+/* Paper, ink, vermilion. The sky and hills have their own tokens so the scene can turn to night. */
+:root {
+  --bg: #fff5e1;
+  --surface: #fffefa;
+  --ink: #33243a;
+  --muted: #6f5f72;
+  --rule: #e8d6b6;
+  --edge: #dcc59b;
+  --soft: #fbe9c8;
+  --cta: #d63e26;
+  --ctae: #a3270f;
+  --ctat: #fff;
+  --good: #3f7a1f;
+  --goodbg: #e6f3d2;
+  --goode: #a9cb82;
+  --bad: #b72a24;
+  --badbg: #ffe3db;
+  --bade: #edb0a2;
+  --gold: #ffc845;
+  --goldbg: #fff0c2;
+  --c: #2a9d48;
+  --sky1: #86cbeb;
+  --sky2: #e6f5f3;
+  --skyt: #24304f;
+  --sun: #ffdd6b;
+  --fuji: #7c93c4;
+  --hill1: #8dbb56;
+  --hill2: #b4d37e;
+  --tree: #4f8f45;
+  --metal: #4b4a66;
+  --car: #fffdf5;
+  --win: #4c6a97;
+  --cloud: #fff;
+  --glass: #fffefae8;
+  --ui: Nunito, Baloo, Zen, system-ui, sans-serif;
+  --hd: Baloo, Zen, Nunito, sans-serif;
+  --jp: Zen, 'Noto Sans CJK JP', 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+  --top: env(safe-area-inset-top, 0px);
+  --bot: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #1b1b3a;
+  --surface: #29294f;
+  --ink: #fff3dc;
+  --muted: #bdb6d6;
+  --rule: #43427a;
+  --edge: #12122b;
+  --soft: #37376a;
+  --cta: #e5523a;
+  --ctae: #96291a;
+  --ctat: #fff;
+  --good: #a6db78;
+  --goodbg: #2b4633;
+  --goode: #1b2e22;
+  --bad: #ffa799;
+  --badbg: #562b3c;
+  --bade: #371926;
+  --goldbg: #4a3f45;
+  --sky1: #14143a;
+  --sky2: #5b3e78;
+  --skyt: #fff3dc;
+  --sun: #fff0bf;
+  --fuji: #3a3a75;
+  --hill1: #27395a;
+  --hill2: #2f2f63;
+  --tree: #22405a;
+  --metal: #0f0f2a;
+  --car: #e9e2f2;
+  --win: #ffd257;
+  --cloud: #6f5a9766;
+  --glass: #29294fe8;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-edge: var(--edge);
+  --color-soft: var(--soft);
+  --color-cta: var(--cta);
+  --color-good: var(--good);
+  --color-goodbg: var(--goodbg);
+  --color-goode: var(--goode);
+  --color-bad: var(--bad);
+  --color-badbg: var(--badbg);
+  --color-bade: var(--bade);
+  --color-gold: var(--gold);
+  --color-goldbg: var(--goldbg);
+  --color-glass: var(--glass);
+  --font-ui: var(--ui);
+  --font-hd: var(--hd);
+  --font-jp: var(--jp);
+  --shadow-edge: 0 4px 0 var(--edge);
+  --shadow-press: 0 1px 0 var(--edge);
+}
+
+/* The surface everything sits on: a thick piece of card. */
+@utility panel {
+  border: 2px solid var(--rule);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--edge);
+}
+
+/* Line colours (--c) and skill colours (--k). */
+.l-K {
+  --c: #8457b0;
+}
+.l-N5 {
+  --c: #2a9d48;
+}
+.l-N4 {
+  --c: #1583cf;
+}
+.l-N3 {
+  --c: #ee7f00;
+}
+.l-N2 {
+  --c: #d23c86;
+}
+.l-N1 {
+  --c: #d32b36;
+}
+.k-voc {
+  --k: #4f7f22;
+}
+.k-kan {
+  --k: #c03a78;
+}
+.k-gra {
+  --k: #3558a8;
+}
+.k-kana {
+  --k: #8457b0;
+}
+.k-oral {
+  --k: #c25a00;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.5 var(--ui);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: inherit;
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 3px solid #1583cf;
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd {
+    margin: 0;
+    padding: 0;
+  }
+  ul,
+  ol {
+    list-style: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--hd);
+  }
+  [lang='ja'] {
+    font-family: var(--jp);
+  }
+  ruby {
+    ruby-position: over;
+  }
+  rt {
+    font-size: 0.5em;
+    font-weight: 500;
+    color: var(--muted);
+    user-select: none;
+  }
+  u {
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  button > svg {
+    flex: none;
+  }
+  html {
+    overflow-x: clip;
+  }
+  h1 {
+    font-size: 2em;
+    font-weight: 700;
+  }
+  h2 {
+    font-size: 1.5em;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 1.17em;
+    font-weight: 700;
+  }
+  small {
+    font-size: smaller;
+  }
+  a {
+    text-decoration: underline;
+  }
+}

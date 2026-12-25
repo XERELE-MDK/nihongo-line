@@ -1,4 +1,4 @@
-"""Compile content/src/expressions.txt into web/data/core.json and the audio job list, without the raw dictionaries.
+"""Compile content/src/expressions.txt into public/data/core.json and the audio job list, without the raw dictionaries.
 Usage: python tools/build_expressions.py   then build_audio.py for the new voices.
 
 # title|French name|id|seal kanji|JLPT level
@@ -31,7 +31,7 @@ def themes(tts):
     assert not bare,'kanji without furigana:\n'+'\n'.join(bare)
     return T
 def main():
-    J=ROOT/'content/audio-jobs.json'; C=ROOT/'web/data/core.json'; jobs=json.loads(J.read_text()); core=json.loads(C.read_text())
+    J=ROOT/'content/audio-jobs.json'; C=ROOT/'public/data/core.json'; jobs=json.loads(J.read_text()); core=json.loads(C.read_text())
     def tts(text,voice='F',rate=-10,pitch=0):   # same key as build_content.py
         text=plain(text).replace(' ','').replace('*',''); k=hashlib.sha1(f'{voice}{rate}{pitch}{text}'.encode()).hexdigest()[:12]
         jobs['jobs'][k]={'t':text,'v':voice,'r':rate,'p':pitch}; return k

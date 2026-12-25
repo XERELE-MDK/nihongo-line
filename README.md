@@ -4,7 +4,17 @@ A JLPT trainer that runs on your own network. Your PC is the server, your phones
 
 ## Start
 
-Requires Node 22.13 or newer and OpenSSL. There is nothing to install with npm.
+Requires Node 22.18 or newer and OpenSSL. Install and build once, and build again after each change to the code:
+
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
+
+Then start the server:
 
 ```bash
 npm start
@@ -45,7 +55,9 @@ The expressions were written for this app and checked by script for readings and
 ## How it works
 
 - `server/`: plain Node, SQLite through `node:sqlite`, HTTP on 5858, HTTPS on 5859, and UDP discovery on 5858. `PORT` and `DATA_DIR` can be overridden.
-- `web/`: the app, written with Preact and no build step. Study data lives in IndexedDB.
+- `src/`: the app, written in TypeScript with React, Tailwind CSS, Motion for the flashcard gestures and Lucide for the icons. Study data lives in IndexedDB.
+- `public/`: voices, lesson data, fonts and app icons, served as they are.
+- `web/`: the compiled app, written by `npm run build` with Vite and kept out of Git. The server reads `web/` first, then `public/`.
 - `android/`: a small WebView shell adding LAN access, system voice and speech recognition.
 - Sync: every device keeps an append-only journal and exchanges missing entries. Card states are recomputed from the journal, so two offline devices never overwrite each other.
 - Reviews use the FSRS-5 algorithm.
@@ -58,9 +70,23 @@ Traffic between the phone app and the PC is plain HTTP on the local network. Use
 
 ## Develop
 
+Keep `npm start` running for the profiles and sync, and open the address Vite prints; the page follows your edits:
+
+```bash
+npm run dev
+```
+
+Check the types and run the tests. The server tests read the compiled app, so build first:
+
+```bash
+npm run typecheck
+```
+
 ```bash
 npm test
 ```
+
+Build the APK from the compiled app:
 
 ```bash
 ./android/build.sh
@@ -76,4 +102,4 @@ Voices are synthesized with Microsoft's online voices through `edge-tts`, an uno
 
 ## Credits
 
-JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0), KanjiVG (Ulrich Apel, CC BY-SA 3.0), open-anki-jlpt-decks (MIT), kanji-data (MIT), Preact and htm, qrcode-generator (MIT), Nunito, Baloo 2 and Zen Kaku Gothic New (OFL).
+JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0), KanjiVG (Ulrich Apel, CC BY-SA 3.0), open-anki-jlpt-decks (MIT), kanji-data (MIT), React, Vite, Tailwind CSS, Motion and qrcode-generator (MIT), Lucide (ISC), Nunito, Baloo 2 and Zen Kaku Gothic New (OFL).

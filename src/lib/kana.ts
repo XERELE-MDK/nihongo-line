@@ -1,0 +1,162 @@
+// Romaji typed on an ordinary keyboard, turned into kana and compared leniently with a reading.
+const T: Record<string, string> = {};
+const row = (c: string, k: string) =>
+  [...'aiueo'].forEach((v, i) => {
+    if (k[i] !== '　') T[c + v] = k[i];
+  });
+Object.entries({
+  '': 'あいうえお',
+  k: 'かきくけこ',
+  g: 'がぎぐげご',
+  s: 'さしすせそ',
+  z: 'ざじずぜぞ',
+  t: 'たちつてと',
+  d: 'だぢづでど',
+  n: 'なにぬねの',
+  h: 'はひふへほ',
+  b: 'ばびぶべぼ',
+  p: 'ぱぴぷぺぽ',
+  m: 'まみむめも',
+  y: 'や　ゆ　よ',
+  r: 'らりるれろ',
+  w: 'わ　　　を',
+  x: 'ぁぃぅぇぉ',
+}).forEach(([c, k]) => row(c, k));
+const small: Record<string, string> = { a: 'ゃ', u: 'ゅ', o: 'ょ', e: 'ぇ' };
+for (const [c, k] of Object.entries({
+  ky: 'き',
+  gy: 'ぎ',
+  sy: 'し',
+  sh: 'し',
+  zy: 'じ',
+  jy: 'じ',
+  j: 'じ',
+  ty: 'ち',
+  ch: 'ち',
+  cy: 'ち',
+  dy: 'ぢ',
+  ny: 'に',
+  hy: 'ひ',
+  by: 'び',
+  py: 'ぴ',
+  my: 'み',
+  ry: 'り',
+}))
+  for (const v in small) T[c + v] = k + small[v];
+for (const [v, s] of Object.entries({ a: 'ぁ', i: 'ぃ', e: 'ぇ', o: 'ぉ' })) {
+  T['f' + v] = 'ふ' + s;
+  T['v' + v] = 'ゔ' + s;
+}
+Object.assign(T, {
+  shi: 'し',
+  ji: 'じ',
+  chi: 'ち',
+  tsu: 'つ',
+  fu: 'ふ',
+  vu: 'ゔ',
+  wi: 'うぃ',
+  we: 'うぇ',
+  xtsu: 'っ',
+  xtu: 'っ',
+  ltsu: 'っ',
+  ltu: 'っ',
+  xya: 'ゃ',
+  xyu: 'ゅ',
+  xyo: 'ょ',
+  '-': 'ー',
+});
+
+const spread = (s: string) =>
+  s
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[āâ]/g, 'aa')
+    .replace(/[īî]/g, 'ii')
+    .replace(/[ūû]/g, 'uu')
+    .replace(/[ēê]/g, 'ee')
+    .replace(/[ōô]/g, 'ou');
+/** Unfinished syllables stay in Latin letters. `ime`: "nn" always means ん, as on a Japanese keyboard. */
+export function toKana(text: string, ime = false) {
+  const s = spread(text).replace(/[’‘`]/g, "'");
+  let o = '';
+  for (let i = 0; i < s.length;) {
+    const c = s[i],
+      n = s[i + 1];
+    if (c === 'n') {
+      if (n === "'") {
+        o += 'ん';
+        i += 2;
+        continue;
+      }
+      if (n === 'n') {
+        const after = s[i + 2];
+        if (ime || !after || !/[aiueoy]/.test(after)) {
+          o += 'ん';
+          i += 2;
+          continue;
+        }
+        o += 'ん';
+        i++;
+        continue;
+      }
+      if (n && !/[aiueoy]/.test(n)) {
+        o += 'ん';
+        i++;
+        continue;
+      }
+    } else if (/[a-z]/.test(c) && !/[aiueo]/.test(c) && (n === c || (c === 't' && n === 'c'))) {
+      o += 'っ';
+      i++;
+      continue;
+    }
+    let k = 0;
+    for (const len of [4, 3, 2, 1])
+      if (T[s.slice(i, i + len)] && i + len <= s.length) {
+        k = len;
+        break;
+      }
+    if (k) {
+      o += T[s.slice(i, i + k)];
+      i += k;
+    } else {
+      if (!/[\s']/.test(c)) o += c;
+      i++;
+    }
+  }
+  return o;
+}
+const VOW: Record<string, string> = {
+  a: 'あかがさざただなはばぱまやらわぁゃ',
+  i: 'いきぎしじちぢにひびぴみりぃ',
+  u: 'うくぐすずつづぬふぶぷむゆるぅゅゔ',
+  e: 'えけげせぜてでねへべぺめれぇ',
+  o: 'おこごそぞとどのほぼぽもよろをぉょ',
+};
+const LONG: Record<string, string> = { a: 'あ', i: 'い', u: 'う', e: 'え', o: 'う' };
+const LEVEL: Record<string, string> = { ぢ: 'じ', づ: 'ず', を: 'お' };
+/** Same sound, same spelling: katakana, ー, おお/おう, ぢ/づ and を are levelled. */
+export function canon(kana: string) {
+  let o = '';
+  for (const c of kana
+    .normalize('NFKC')
+    .replace(/[ァ-ヴ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96))
+    .replace(/[\s〜~～・]/g, '')) {
+    const v = Object.keys(VOW).find((v) => o !== '' && VOW[v].includes(o.at(-1)!));
+    if (c === 'ー' && v) o += LONG[v];
+    else if (c === 'お' && v === 'o') o += 'う';
+    else o += LEVEL[c] ?? c;
+  }
+  return o;
+}
+/** Reading of a finished answer: a last lone n is ん. */
+export const answerKana = (text: string, ime = false) => toKana(text, ime).replace(/n$/, 'ん');
+const letters = (s: string) => spread(s).replace(/[^a-z]/g, '');
+export function sameReading(typed: string, kana: string, ro = '') {
+  if (!typed.trim()) return false;
+  const want = canon(kana);
+  return (
+    canon(answerKana(typed)) === want ||
+    canon(answerKana(typed, true)) === want ||
+    (!!ro && letters(typed) !== '' && letters(typed) === letters(ro))
+  );
+}

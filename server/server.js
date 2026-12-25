@@ -9,7 +9,7 @@ import { openDb, validEvent } from './db.js';
 import { certificates, lanAddresses } from './net.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const WEB = join(ROOT, 'web');
+const BUILT = join(ROOT, 'web'), PUBLIC = join(ROOT, 'public');   // the compiled app, then its data, fonts and voices
 const APK = join(ROOT, 'dist/nihongo-line.apk');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 const MAX_BODY = 2_000_000;
@@ -95,10 +95,12 @@ export function createApp({ dbFile, port = 5858, tlsPort = 5859, ca = null }) {
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new HttpError(405, 'Méthode refusée.');
       if (path === '/app.apk') return serveFile(req, res, APK, { 'content-type': 'application/vnd.android.package-archive', 'content-disposition': 'attachment; filename="nihongo-line.apk"' });
       if (path === '/ca.crt' && ca) { res.writeHead(200, { 'content-type': 'application/x-x509-ca-cert', 'content-disposition': 'attachment; filename="nihongo-line.crt"' }); return res.end(ca); }
-      if (path === '/install') return serveFile(req, res, join(ROOT, 'server/install.html'));
-      const file = normalize(join(WEB, path === '/' ? 'index.html' : path));
-      if (!file.startsWith(WEB + sep)) throw new HttpError(404, 'Introuvable');
-      serveFile(req, res, file);
+      if (path === '/install') return serveFile(req, res, join(BUILT, 'install.html'));
+      const files = [BUILT, PUBLIC].map(dir => [dir, normalize(join(dir, path === '/' ? 'index.html' : path))]);
+      if (files.some(([dir, f]) => !f.startsWith(dir + sep))) throw new HttpError(404, 'Introuvable');
+      const file = files.map(([, f]) => f).find(f => existsSync(f)) ?? files[0][1];
+      // Names under assets/ change with their content, so a copy never goes stale.
+      serveFile(req, res, file, path.startsWith('/assets/') ? { 'cache-control': 'public, max-age=31536000, immutable' } : {});
     } catch (e) {
       if (!e.status && !(e instanceof URIError)) console.error(e);
       if (res.headersSent) return res.destroy();
@@ -109,6 +111,7 @@ export function createApp({ dbFile, port = 5858, tlsPort = 5859, ca = null }) {
 }
 
 function main() {
+  if (!existsSync(join(BUILT, 'index.html'))) { console.error('L’application n’est pas encore construite. Lancez d’abord : npm install && npm run build'); process.exit(1); }
   const port = Number(process.env.PORT ?? 5858), tlsPort = Number(process.env.TLS_PORT ?? port + 1);
   const data = process.env.DATA_DIR ?? join(ROOT, 'data');
   mkdirSync(data, { recursive: true, mode: 0o700 });

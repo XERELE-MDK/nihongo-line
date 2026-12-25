@@ -1,1 +1,13 @@
-{"version":"0.0.1","configurations":[{"name":"nihongo-line","runtimeExecutable":"npm","runtimeArgs":["start"],"port":5858}]}
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "nihongo-line",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "start"
+      ],
+      "port": 5858
+    }
+  ]
+}

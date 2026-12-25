@@ -5,7 +5,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
-src = sys.argv[1]; out = os.path.join(os.path.dirname(__file__), '../web/fonts')
+src = sys.argv[1]; out = os.path.join(os.path.dirname(__file__), '../public/fonts')
 U = 'U+0020-024F,U+2010-2026,U+2030,U+2039,U+203A,U+20AC,U+2212'
 
 def add_macrons(f):

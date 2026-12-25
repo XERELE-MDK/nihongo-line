@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { mkdtempSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createApp } from '../server/server.js';
@@ -43,4 +43,9 @@ test('files: ranges, no escape from the web folder', async () => {
   assert.equal(r.status, 206); assert.equal((await r.arrayBuffer()).byteLength, 10);
   const raw = p => new Promise(ok => http.get({ host: '127.0.0.1', port: srv.address().port, path: p }, x => { x.resume(); ok(x.statusCode); }));
   assert.equal(await raw('/../package.json'), 404); assert.equal(await raw('/..%2fpackage.json'), 404); assert.equal(await raw('/%zz'), 400);
+});
+test('offline: every file the service worker stores is served', { skip: !existsSync(new URL('../web/sw.js', import.meta.url)) && 'run npm run build first' }, async () => {
+  const files = JSON.parse(/FILES = (\[.*?\]);/s.exec(readFileSync(new URL('../web/sw.js', import.meta.url), 'utf8'))[1]);
+  assert.ok(files.length > 15);
+  for (const f of files) { const r = await fetch(url + f, { method: 'HEAD' }); assert.equal(r.status, 200, f); }
 });

@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { next, isDue, dayOf, trackMiss } from '../web/js/fsrs.js';
-import { toKana, sameReading } from '../web/js/kana.js';
-const read = n => JSON.parse(readFileSync(new URL(`../web/data/${n}.json`, import.meta.url)));
+import { next, isDue, dayOf, trackMiss } from '../src/lib/fsrs.ts';
+import { toKana, sameReading } from '../src/lib/kana.ts';
+const read = n => JSON.parse(readFileSync(new URL(`../public/data/${n}.json`, import.meta.url)));
 const core = read('core'), exams = read('exams'), kanji = read('kanji'), audio = new Set(read('audio'));
 
 test('every N5-N3 word, sentence, phrase and dialogue has a voice file', () => {
   const ids = [...core.words.filter(w => w[5] >= 3).map(w => w[6]), ...core.kana.map(k => k[2]), ...core.grammar.flatMap(g => g.e.map(e => e.a)), ...core.themes.flatMap(t => t.p.map(p => p.a)), ...Object.values(exams).flatMap(E => ['task', 'point', 'say', 'quick'].flatMap(k => E[k].map(q => q.a)))];
-  const missing = ids.filter(a => !audio.has(a) || !existsSync(new URL(`../web/audio/${a}.mp3`, import.meta.url)));
+  const missing = ids.filter(a => !audio.has(a) || !existsSync(new URL(`../public/audio/${a}.mp3`, import.meta.url)));
   assert.equal(missing.length, 0, `${missing.length} missing`);
 });
 test('exam questions have distinct options', () => {
