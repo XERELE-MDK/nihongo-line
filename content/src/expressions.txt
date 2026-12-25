@@ -1,0 +1,320 @@
+# ようこそ|Accueillir|bienvenue|迎|5
+ようこそ。|Yōkoso.|Bienvenue !|N|Vous accueillez un invité à une fête ou un visiteur dans votre ville.||
+いらっしゃいませ。|Irasshaimase.|Bienvenue !|T|Vous tenez un magasin, un client entre.|Vous l'entendrez partout au Japon. Le client n'a rien à répondre.|
+いらっしゃい。|Irasshai.|Bienvenue, entre.|F|Un ami arrive à votre porte.|Chaleureux. S'entend aussi dans les petits restaurants.|お邪魔[じゃま]します。=Excusez-moi de vous déranger.
+おかえりなさい。|Okaerinasai.|Bienvenue à la maison.|N|Quelqu'un de votre famille rentre et dit ただいま.|En famille, on raccourcit en おかえり.|
+ただいま。|Tadaima.|Je suis rentré.|N|Vous rentrez chez vous et passez la porte.||おかえりなさい。=Bienvenue à la maison.
+どうぞ、お入[はい]りください。|Dōzo, ohairi kudasai.|Entrez, je vous en prie.|T|Un visiteur attend devant la porte de votre bureau.||失礼[しつれい]します。=Excusez-moi.
+どうぞ、上[あ]がってください。|Dōzo, agatte kudasai.|Montez, entrez.|P|Un invité est dans l'entrée de votre maison, encore en chaussures.|上[あ]がる, « monter », car l'intérieur est plus haut que l'entrée où l'on se déchausse.|お邪魔[じゃま]します。=Excusez-moi de vous déranger.
+お待[ま]ちしていました。|Omachi shite imashita.|Nous vous attendions.|T|La personne que vous attendiez arrive enfin.||
+よく来[き]てくれました。|Yoku kite kuremashita.|C'est gentil d'être venu.|P|Un ami a fait un long trajet pour vous voir.||
+日本[にほん]へようこそ。|Nihon e yōkoso.|Bienvenue au Japon.|N|Vous accueillez un voyageur à l'aéroport de Tokyo.|La particule へ se lit « e ».|
+ゆっくりしていってください。|Yukkuri shite itte kudasai.|Prenez votre temps, faites comme chez vous.|P|Vos invités viennent de s'asseoir chez vous.||
+お邪魔[じゃま]します。|Ojama shimasu.|Excusez-moi de vous déranger.|P|Vous êtes invité et vous entrez chez quelqu'un.|En repartant : お邪魔[じゃま]しました.|どうぞ、上[あ]がってください。=Montez, entrez.
+どうぞ、おかけください。|Dōzo, okake kudasai.|Asseyez-vous, je vous en prie.|T|Un visiteur reste debout devant une chaise.||失礼[しつれい]します。=Excusez-moi.
+何名様[なんめいさま]ですか。|Nanmei-sama desu ka.|Combien êtes-vous ?|T|Vous travaillez dans un restaurant, un groupe arrive.|En client, vous l'entendrez dès l'entrée.|二人[ふたり]です。=Nous sommes deux.
+ごゆっくりどうぞ。|Goyukkuri dōzo.|Prenez tout votre temps.|T|Vous venez de servir les plats à un client.||
+# はじめまして|Se présenter|rencontre|初|5
+はじめまして。|Hajimemashite.|Enchanté.|P|Vous rencontrez quelqu'un pour la première fois.|Seulement à la première rencontre.|はじめまして。=Enchanté.
+私[わたし]はポールです。|Watashi wa Pōru desu.|Je m'appelle Paul.|P|On vous demande votre nom.|Remplacez par votre prénom. Sans さん quand on parle de soi.|
+お名前[なまえ]は何[なん]ですか。|Onamae wa nan desu ka.|Comment vous appelez-vous ?|P|Vous voulez connaître le nom de votre voisin de table.||私[わたし]はポールです。=Je m'appelle Paul.
+どちらから来[き]ましたか。|Dochira kara kimashita ka.|D'où venez-vous ?|P|Vous demandez son pays à un autre voyageur.||カナダから来[き]ました。=Je viens du Canada.
+フランス語[ご]を話[はな]します。|Furansugo o hanashimasu.|Je parle français.|P|On vous demande quelle langue vous parlez.||
+学生[がくせい]です。|Gakusei desu.|Je suis étudiant.|P|On vous demande ce que vous faites dans la vie.||
+日本語[にほんご]を勉強[べんきょう]しています。|Nihongo o benkyō shite imasu.|J'étudie le japonais.|P|On s'étonne que vous parliez un peu japonais.||
+趣味[しゅみ]は何[なん]ですか。|Shumi wa nan desu ka.|Quels sont vos loisirs ?|P|Vous voulez savoir ce que votre interlocuteur aime faire.||
+よろしくお願[ねが]いします。|Yoroshiku onegai shimasu.|Au plaisir de vous connaître.|P|Vous terminez votre présentation.|Se dit aussi pour confier une tâche : « je compte sur vous ».|こちらこそ、よろしくお願[ねが]いします。=Tout le plaisir est pour moi.
+こちらこそ、よろしくお願[ねが]いします。|Kochira koso, yoroshiku onegai shimasu.|Tout le plaisir est pour moi.|P|On vient de vous dire よろしくお願[ねが]いします.||
+どうぞよろしく。|Dōzo yoroshiku.|Enchanté.|N|Vous concluez une présentation brève et détendue.|Version courte de よろしくお願[ねが]いします.|
+カナダから来[き]ました。|Kanada kara kimashita.|Je viens du Canada.|P|On vous demande d'où vous venez.|Remplacez par votre pays.|
+お仕事[しごと]は何[なん]ですか。|Oshigoto wa nan desu ka.|Quel est votre métier ?|P|Vous demandez à quelqu'un sa profession.||学生[がくせい]です。=Je suis étudiant.
+日本[にほん]は初[はじ]めてです。|Nihon wa hajimete desu.|C'est ma première fois au Japon.|P|On vous demande si vous êtes déjà venu au Japon.||
+お会[あ]いできてうれしいです。|Oai dekite ureshii desu.|Je suis ravi de vous rencontrer.|P|Vous rencontrez enfin quelqu'un dont on vous a beaucoup parlé.||
+# あいさつ|Saluer|salutations|挨|5
+おはようございます。|Ohayō gozaimasu.|Bonjour (le matin).|P|Vous croisez votre professeur à 8 heures.|Entre amis : おはよう.|おはようございます。=Bonjour.
+こんにちは。|Konnichiwa.|Bonjour.|N|Vous croisez un voisin en début d'après-midi.|Le は final se lit « wa ».|こんにちは。=Bonjour.
+こんばんは。|Konbanwa.|Bonsoir.|N|Vous croisez un voisin à la nuit tombée.|Le は final se lit « wa ».|こんばんは。=Bonsoir.
+おやすみなさい。|Oyasuminasai.|Bonne nuit.|N|Vous allez vous coucher.|Entre proches : おやすみ.|おやすみ。=Bonne nuit.
+お元気[げんき]ですか。|Ogenki desu ka.|Comment allez-vous ?|P|Vous retrouvez une connaissance après plusieurs semaines.|Pas au quotidien : seulement quand on ne s'est pas vus depuis un moment.|おかげさまで、元気[げんき]です。=Je vais bien, merci.
+おかげさまで、元気[げんき]です。|Okagesama de, genki desu.|Je vais bien, merci.|P|On vous demande お元気ですか.||
+お久[ひさ]しぶりです。|Ohisashiburi desu.|Cela fait longtemps.|P|Vous revoyez un ancien collègue après un an.|Entre amis : 久[ひさ]しぶり.|お久[ひさ]しぶりです。=Cela fait longtemps.
+またね。|Mata ne.|À plus tard.|F|Vous quittez un ami.||またね。=À plus tard.
+また明日[あした]。|Mata ashita.|À demain.|N|Vous quittez des camarades que vous reverrez demain.||また明日[あした]。=À demain.
+行[い]ってきます。|Itte kimasu.|J'y vais.|N|Vous quittez la maison le matin.|Mot à mot : « j'y vais et je reviens ».|いってらっしゃい。=Bonne journée.
+いってらっしゃい。|Itterasshai.|Bonne journée.|N|Quelqu'un sort de la maison et dit 行ってきます.||
+お疲[つか]れ様[さま]でした。|Otsukaresama deshita.|Merci pour votre travail.|P|Un collègue termine sa journée et s'en va.|Se dit aussi après un effort fait ensemble.|お疲[つか]れ様[さま]でした。=Merci pour votre travail.
+じゃあ、また。|Jā, mata.|Bon, à bientôt.|F|La conversation avec un ami se termine.||またね。=À plus tard.
+気[き]をつけて。|Ki o tsukete.|Fais bien attention à toi.|F|Un ami rentre seul, tard le soir.|Poli : お気[き]をつけて.|
+お先[さき]に失礼[しつれい]します。|Osaki ni shitsurei shimasu.|Je m'en vais, excusez-moi de partir avant vous.|P|Vous quittez le bureau alors que vos collègues travaillent encore.||お疲[つか]れ様[さま]でした。=Merci pour votre travail.
+# ありがとう|Remercier|merci|謝|5
+ありがとうございます。|Arigatō gozaimasu.|Merci beaucoup.|P|Un inconnu vous tient la porte.|Convient partout.|どういたしまして。=Je vous en prie.
+ありがとう。|Arigatō.|Merci.|F|Un ami vous passe le sel.||いえいえ。=Mais non, ce n'est rien.
+どうもありがとうございました。|Dōmo arigatō gozaimashita.|Merci infiniment.|P|Le cours est fini, vous remerciez le professeur.|Au passé, pour une chose terminée.|
+どういたしまして。|Dō itashimashite.|Je vous en prie.|P|On vous remercie pour un service.||
+いえいえ。|Ie ie.|Mais non, ce n'est rien.|N|On vous remercie, vous répondez avec légèreté.|Plus courant que どういたしまして.|
+助[たす]かりました。|Tasukarimashita.|Vous m'avez bien aidé.|P|Quelqu'un vient de vous sortir d'un embarras.||
+ご親切[しんせつ]に。|Goshinsetsu ni.|C'est très aimable.|P|Un passant vous accompagne jusqu'à votre adresse.|Souvent suivi de ありがとうございます.|
+お世話[せわ]になりました。|Osewa ni narimashita.|Merci pour tout.|P|Vous quittez une famille qui vous a hébergé.|À la fin d'un séjour ou d'un travail commun.|
+いただきます。|Itadakimasu.|Bon appétit (pour soi).|N|Le repas est servi, vous allez commencer.|Un remerciement pour ce que l'on reçoit.|
+ごちそうさまでした。|Gochisōsama deshita.|Merci pour ce repas.|P|Vous avez fini de manger.|Se dit aussi au restaurant, en sortant.|
+本当[ほんとう]にありがとうございます。|Hontō ni arigatō gozaimasu.|Merci, vraiment.|P|On vous rapporte votre portefeuille perdu.||
+手伝[てつだ]ってくれてありがとう。|Tetsudatte kurete arigatō.|Merci de m'avoir aidé.|F|Un ami vous a aidé à déménager.||
+おかげさまで。|Okagesama de.|Grâce à vous.|P|On vous demande si votre examen s'est bien passé, et c'est le cas.||
+とんでもないです。|Tondemo nai desu.|Ce n'est rien du tout.|P|On vous remercie longuement, vous répondez avec modestie.||
+こちらこそありがとうございます。|Kochira koso arigatō gozaimasu.|C'est moi qui vous remercie.|P|On vous remercie, mais vous êtes tout aussi reconnaissant.||
+# すみません|S'excuser|excuses|詫|5
+すみません。|Sumimasen.|Excusez-moi, pardon.|P|Vous bousculez quelqu'un dans le train.|Sert aussi à appeler un serveur et à remercier.|大丈夫[だいじょうぶ]ですよ。=Ce n'est pas grave.
+ごめんなさい。|Gomen nasai.|Je suis désolé.|P|Vous avez cassé une tasse chez un proche.|Au travail, préférez すみません ou 申[もう]し訳[わけ]ありません.|気[き]にしないでください。=Ne vous en faites pas.
+ごめんね。|Gomen ne.|Désolé.|F|Vous avez oublié de répondre à un ami.||
+申[もう]し訳[わけ]ありません。|Mōshiwake arimasen.|Je vous présente mes excuses.|T|Vous avez fait une erreur devant un client.|Très poli, au travail.|
+遅[おく]れてすみません。|Okurete sumimasen.|Pardon d'être en retard.|P|Vous entrez en classe après le début du cours.||
+お待[ま]たせしました。|Omatase shimashita.|Désolé de vous avoir fait attendre.|P|Vous arrivez, votre ami vous attend depuis un moment.|Se dit même après une attente courte.|
+失礼[しつれい]します。|Shitsurei shimasu.|Excusez-moi (en entrant, en partant).|P|Vous entrez dans le bureau d'un professeur.||どうぞ。=Je vous en prie.
+大丈夫[だいじょうぶ]ですよ。|Daijōbu desu yo.|Ce n'est pas grave.|P|Quelqu'un s'excuse de vous avoir bousculé.||
+気[き]にしないでください。|Ki ni shinaide kudasai.|Ne vous en faites pas.|P|Quelqu'un s'en veut pour une petite erreur.|Entre amis : 気[き]にしないで.|
+私[わたし]のせいです。|Watashi no sei desu.|C'est ma faute.|P|Votre groupe a raté le train à cause de vous.||
+ご迷惑[めいわく]をおかけしました。|Gomeiwaku o okake shimashita.|Désolé pour le dérangement.|T|Votre problème a obligé tout un service à s'occuper de vous.||
+間違[まちが]えました。|Machigaemashita.|Je me suis trompé.|P|Vous avez donné le mauvais numéro de page.||
+許[ゆる]してください。|Yurushite kudasai.|Pardonnez-moi.|P|Vous demandez pardon pour une vraie faute.|Fort. Pour un petit incident, すみません suffit.|
+これから気[き]をつけます。|Kore kara ki o tsukemasu.|Je ferai attention désormais.|P|On vous reproche une erreur, vous promettez de ne plus la faire.||
+遅[おそ]くなってごめん。|Osoku natte gomen.|Désolé pour le retard.|F|Vous rejoignez un ami avec dix minutes de retard.||
+# わかりません|Ne pas comprendre|comprendre|解|5
+すみません、わかりません。|Sumimasen, wakarimasen.|Pardon, je ne comprends pas.|P|On vous parle, vous n'avez rien compris.|すみません adoucit la phrase.|
+もう一度[いちど]お願[ねが]いします。|Mō ichido onegai shimasu.|Encore une fois, s'il vous plaît.|P|Vous voulez que la personne répète.||
+ゆっくり話[はな]してください。|Yukkuri hanashite kudasai.|Parlez lentement, s'il vous plaît.|P|Votre interlocuteur parle trop vite.||
+どういう意味[いみ]ですか。|Dō iu imi desu ka.|Qu'est-ce que ça veut dire ?|P|Vous entendez un mot inconnu.||
+これは日本語[にほんご]で何[なん]と言[い]いますか。|Kore wa nihongo de nan to iimasu ka.|Comment dit-on ceci en japonais ?|P|Vous montrez un objet dont vous ignorez le nom.||
+漢字[かんじ]が読[よ]めません。|Kanji ga yomemasen.|Je ne sais pas lire les kanji.|P|On vous tend un formulaire rempli de kanji.||
+書[か]いてください。|Kaite kudasai.|Écrivez-le, s'il vous plaît.|P|Vous n'arrivez pas à saisir un nom à l'oral.||
+英語[えいご]を話[はな]せますか。|Eigo o hanasemasu ka.|Parlez-vous anglais ?|P|Vous cherchez quelqu'un qui parle anglais.||
+日本語[にほんご]が少[すこ]しわかります。|Nihongo ga sukoshi wakarimasu.|Je comprends un peu le japonais.|P|On hésite à vous parler en japonais.||
+なるほど。|Naruhodo.|Ah, je vois.|N|On vient de vous expliquer quelque chose clairement.|À éviter avec un supérieur, qui peut y voir un jugement.|
+わかりました。|Wakarimashita.|J'ai compris.|P|On vous donne une consigne claire.||
+知[し]りません。|Shirimasen.|Je ne sais pas.|P|On vous demande un fait que vous ignorez.|Pour une information inconnue. Un peu sec : わかりません est plus doux.|
+もう少[すこ]し大[おお]きい声[こえ]でお願[ねが]いします。|Mō sukoshi ōkii koe de onegai shimasu.|Un peu plus fort, s'il vous plaît.|P|La personne parle trop bas.||
+聞[き]き取[と]れませんでした。|Kikitoremasen deshita.|Je n'ai pas bien entendu.|P|Le bruit a couvert la fin de la phrase.||
+例[たと]えば？|Tatoeba?|Par exemple ?|F|Une explication est trop vague, vous voulez un cas concret.|Poli : 例[たと]えば何[なん]ですか.|
+# レストラン|Au restaurant|restaurant|食|5
+二人[ふたり]です。|Futari desu.|Nous sommes deux.|P|À l'entrée, on vous demande 何名様ですか.||
+メニューをください。|Menyū o kudasai.|La carte, s'il vous plaît.|P|Vous êtes assis, mais vous n'avez pas la carte.||
+おすすめは何[なん]ですか。|Osusume wa nan desu ka.|Que recommandez-vous ?|P|Vous hésitez entre plusieurs plats.||
+これをお願[ねが]いします。|Kore o onegai shimasu.|Je prends ceci, s'il vous plaît.|P|Vous montrez un plat sur la carte.||かしこまりました。=Très bien.
+お水[みず]をください。|Omizu o kudasai.|De l'eau, s'il vous plaît.|P|Vous avez soif à table.|L'eau est gratuite au restaurant.|
+豚肉[ぶたにく]は入[はい]っていますか。|Butaniku wa haitte imasu ka.|Y a-t-il du porc dedans ?|P|Vous ne mangez pas de porc et vérifiez un plat.|Remplacez 豚肉[ぶたにく] par un autre ingrédient.|
+アレルギーがあります。|Arerugī ga arimasu.|J'ai une allergie.|P|Vous devez prévenir le serveur avant de commander.||
+とてもおいしいです。|Totemo oishii desu.|C'est délicieux.|P|Votre hôte vous demande si le plat vous plaît.||
+お会計[かいけい]をお願[ねが]いします。|Okaikei o onegai shimasu.|L'addition, s'il vous plaît.|P|Vous avez fini et voulez payer.||
+カードで払[はら]えますか。|Kādo de haraemasu ka.|Puis-je payer par carte ?|P|À la caisse, vous n'avez pas de liquide.||
+お腹[なか]がすきました。|Onaka ga sukimashita.|J'ai faim.|P|Il est 13 heures et vous n'avez rien mangé.|Entre amis : お腹[なか]すいた.|
+乾杯[かんぱい]！|Kanpai!|Santé !|N|Tout le monde lève son verre.|Au Japon, on attend ce mot avant de boire.|乾杯[かんぱい]！=Santé !
+注文[ちゅうもん]をお願[ねが]いします。|Chūmon o onegai shimasu.|Je voudrais commander.|P|Vous avez choisi et appelez le serveur.||
+お腹[なか]がいっぱいです。|Onaka ga ippai desu.|Je n'ai plus faim.|P|On vous propose de vous resservir une troisième fois.||
+持[も]ち帰[かえ]りでお願[ねが]いします。|Mochikaeri de onegai shimasu.|À emporter, s'il vous plaît.|P|Au café, on vous demande si vous restez sur place.||
+# 駅[えき]で|Se déplacer|transport|駅|5
+駅[えき]はどこですか。|Eki wa doko desu ka.|Où est la gare ?|P|Vous cherchez la gare et arrêtez un passant.||
+東京駅[とうきょうえき]までお願[ねが]いします。|Tōkyō-eki made onegai shimasu.|Jusqu'à la gare de Tokyo, s'il vous plaît.|P|Vous montez dans un taxi.|Remplacez 東京駅[とうきょうえき] par votre destination.|
+この電車[でんしゃ]は京都[きょうと]に行[い]きますか。|Kono densha wa Kyōto ni ikimasu ka.|Ce train va-t-il à Kyoto ?|P|Un train est à quai, vous n'êtes pas sûr que ce soit le bon.||
+切符[きっぷ]はどこで買[か]えますか。|Kippu wa doko de kaemasu ka.|Où peut-on acheter un billet ?|P|Vous ne trouvez pas les guichets.||
+いくらですか。|Ikura desu ka.|Combien ça coûte ?|P|Vous voulez connaître le prix du trajet.||
+何時[なんじ]に出[で]ますか。|Nanji ni demasu ka.|À quelle heure part-il ?|P|Votre bus est là, mais il ne démarre pas.||
+まっすぐ行[い]ってください。|Massugu itte kudasai.|Allez tout droit.|P|Vous guidez un chauffeur de taxi.||
+右[みぎ]に曲[ま]がってください。|Migi ni magatte kudasai.|Tournez à droite.|P|Le taxi doit prendre la rue de droite.|À gauche : 左[ひだり]に.|
+ここで止[と]まってください。|Koko de tomatte kudasai.|Arrêtez-vous ici.|P|Le taxi arrive devant chez vous.||
+道[みち]に迷[まよ]いました。|Michi ni mayoimashita.|Je suis perdu.|P|Vous ne savez plus où vous êtes et demandez de l'aide.||
+ここから遠[とお]いですか。|Koko kara tōi desu ka.|C'est loin d'ici ?|P|Vous hésitez à y aller à pied.||
+次[つぎ]の駅[えき]で降[お]ります。|Tsugi no eki de orimasu.|Je descends à la prochaine gare.|P|On vous demande où vous descendez.||
+何番線[なんばんせん]ですか。|Nanbansen desu ka.|C'est quel quai ?|P|Vous avez votre billet, mais pas le numéro du quai.||
+どのくらいかかりますか。|Dono kurai kakarimasu ka.|Combien de temps faut-il ?|P|Vous voulez connaître la durée du trajet.||
+この席[せき]は空[あ]いていますか。|Kono seki wa aite imasu ka.|Cette place est-elle libre ?|P|Un sac est posé sur le siège à côté.||
+# 食[た]べた？|Questions au passé|passe|昔|5
+食[た]べた？|Tabeta?|Tu as mangé ?|F|Il est 14 heures, vous retrouvez un ami.|Poli : 食[た]べましたか.|
+聞[き]いた？|Kiita?|Tu as entendu ça ?|F|Une nouvelle circule, vous en parlez à un ami.|Poli : 聞[き]きましたか.|
+見[み]た？|Mita?|Tu as vu ?|F|Un nouvel épisode est sorti hier soir.|Poli : 見[み]ましたか.|
+もう終[お]わった？|Mō owatta?|C'est déjà fini ?|F|Vous arrivez alors que tout le monde range.||
+よく寝[ね]た？|Yoku neta?|Tu as bien dormi ?|F|Un proche se lève.||
+どこに行[い]った？|Doko ni itta?|Où es-tu allé ?|F|Un ami revient de vacances.||
+何[なに]を買[か]った？|Nani o katta?|Qu'est-ce que tu as acheté ?|F|Un ami porte un sac plein.||
+誰[だれ]に会[あ]った？|Dare ni atta?|Qui as-tu vu ?|F|Un ami vous raconte une fête.||
+楽[たの]しかった？|Tanoshikatta?|C'était bien ?|F|Votre petit frère rentre d'une sortie scolaire.||
+宿題[しゅくだい]、した？|Shukudai, shita?|Tu as fait tes devoirs ?|F|Juste avant le cours, vous vérifiez auprès d'un camarade.||
+いつ来[き]た？|Itsu kita?|Quand es-tu arrivé ?|F|Vous découvrez qu'un ami est déjà là.||
+どうだった？|Dō datta?|C'était comment ?|F|Un ami sort de son examen.||
+元気[げんき]だった？|Genki datta?|Tu allais bien, depuis le temps ?|F|Vous revoyez un ami après plusieurs mois.||
+週末[しゅうまつ]、何[なに]した？|Shūmatsu, nani shita?|Tu as fait quoi ce week-end ?|F|C'est lundi matin, vous discutez avec un camarade.||
+昨日[きのう]、何時[なんじ]に寝[ね]た？|Kinō, nanji ni neta?|À quelle heure t'es-tu couché hier ?|F|Votre ami bâille sans arrêt.||
+# 助[たす]けて|En cas de besoin|urgence|助|4
+助[たす]けてください。|Tasukete kudasai.|Aidez-moi, s'il vous plaît.|P|Vous êtes en danger ou en grande difficulté.|Pour un petit service, dites plutôt 手伝[てつだ]ってください.|
+病院[びょういん]はどこですか。|Byōin wa doko desu ka.|Où est l'hôpital ?|P|Vous devez voir un médecin.|Ne pas confondre avec 美容院[びよういん], le salon de coiffure.|
+お腹[なか]が痛[いた]いです。|Onaka ga itai desu.|J'ai mal au ventre.|P|Le médecin vous demande où vous avez mal.|Remplacez お腹[なか] : 頭[あたま] la tête, 歯[は] les dents.|
+気分[きぶん]が悪[わる]いです。|Kibun ga warui desu.|Je me sens mal.|P|Vous avez la nausée dans un bus.||
+救急車[きゅうきゅうしゃ]を呼[よ]んでください。|Kyūkyūsha o yonde kudasai.|Appelez une ambulance.|P|Quelqu'un s'est évanoui devant vous.|Au Japon : 119.|
+警察[けいさつ]を呼[よ]んでください。|Keisatsu o yonde kudasai.|Appelez la police.|P|Vous venez d'assister à un vol.|Au Japon : 110.|
+財布[さいふ]をなくしました。|Saifu o nakushimashita.|J'ai perdu mon portefeuille.|P|Vous allez au poste de police, vos poches sont vides.||
+トイレはどこですか。|Toire wa doko desu ka.|Où sont les toilettes ?|P|Vous cherchez les toilettes dans un grand magasin.||
+電話[でんわ]を貸[か]してください。|Denwa o kashite kudasai.|Prêtez-moi un téléphone, s'il vous plaît.|P|Votre batterie est vide et vous devez appeler.||
+危[あぶ]ない！|Abunai!|Attention, danger !|F|Une voiture arrive sur un enfant distrait.||
+薬[くすり]をください。|Kusuri o kudasai.|Un médicament, s'il vous plaît.|P|À la pharmacie, vous expliquez ce qu'il vous faut.||
+熱[ねつ]があります。|Netsu ga arimasu.|J'ai de la fièvre.|P|Vous appelez pour prévenir que vous êtes malade.||お大事[だいじ]に。=Soignez-vous bien.
+けがをしました。|Kega o shimashita.|Je me suis blessé.|P|Vous êtes tombé à vélo et entrez à la clinique.||
+パスポートをなくしました。|Pasupōto o nakushimashita.|J'ai perdu mon passeport.|P|Vous appelez votre ambassade.||
+近[ちか]くに交番[こうばん]はありますか。|Chikaku ni kōban wa arimasu ka.|Y a-t-il un poste de police près d'ici ?|P|Vous voulez déclarer un objet perdu.|Le 交番[こうばん] est un petit poste de quartier. On y demande aussi son chemin.|
+# 買[か]い物[もの]|Faire des achats|achats|買|5
+これはいくらですか。|Kore wa ikura desu ka.|Combien coûte ceci ?|P|Un article n'a pas d'étiquette.||
+見[み]ているだけです。|Mite iru dake desu.|Je regarde seulement.|P|Un vendeur vous propose son aide, vous flânez.||
+これをください。|Kore o kudasai.|Je voudrais ceci.|P|Vous montrez un gâteau dans la vitrine.||
+試着[しちゃく]してもいいですか。|Shichaku shite mo ii desu ka.|Puis-je l'essayer ?|P|Une veste vous plaît.|Pensez à retirer vos chaussures dans la cabine.|はい、どうぞ。=Oui, je vous en prie.
+もっと大[おお]きいサイズはありますか。|Motto ōkii saizu wa arimasu ka.|Avez-vous une taille plus grande ?|P|Le pull vous serre.|Plus petite : もっと小[ちい]さい.|
+ほかの色[いろ]はありますか。|Hoka no iro wa arimasu ka.|Avez-vous d'autres couleurs ?|P|Le modèle vous va, mais pas sa couleur.||
+ちょっと高[たか]いです。|Chotto takai desu.|C'est un peu cher.|P|Le prix dépasse votre budget.||
+もう少[すこ]し安[やす]いのはありますか。|Mō sukoshi yasui no wa arimasu ka.|Avez-vous un peu moins cher ?|P|Vous cherchez un modèle plus abordable.||
+袋[ふくろ]はいりません。|Fukuro wa irimasen.|Je n'ai pas besoin de sac.|P|À la caisse, vous avez déjà votre sac.|Les sacs sont payants au Japon.|
+袋[ふくろ]をお願[ねが]いします。|Fukuro o onegai shimasu.|Un sac, s'il vous plaît.|P|Vous avez trop d'articles pour vos mains.||
+現金[げんきん]で払[はら]います。|Genkin de haraimasu.|Je paie en espèces.|P|On vous demande comment vous réglez.||
+レシートをください。|Reshīto o kudasai.|Le ticket, s'il vous plaît.|P|Vous pourriez avoir à échanger l'article.||
+これにします。|Kore ni shimasu.|Je prends celui-ci.|P|Après avoir comparé, vous êtes décidé.||
+何時[なんじ]まで開[あ]いていますか。|Nanji made aite imasu ka.|Vous êtes ouverts jusqu'à quelle heure ?|P|Vous comptez revenir plus tard dans le magasin.||
+プレゼント用[よう]に包[つつ]んでください。|Purezento-yō ni tsutsunde kudasai.|Un paquet cadeau, s'il vous plaît.|P|Vous achetez un cadeau d'anniversaire.||
+# もしもし|Au téléphone|telephone|電|4
+もしもし。|Moshi moshi.|Allô ?|N|Votre téléphone sonne, vous décrochez.|Seulement au téléphone. Au travail, on annonce plutôt son entreprise.|
+田中[たなか]さんはいらっしゃいますか。|Tanaka-san wa irasshaimasu ka.|Tanaka-san est là ?|T|Vous appelez un bureau et demandez une personne précise.||少々[しょうしょう]お待[ま]ちください。=Un instant, s'il vous plaît.
+どちら様[さま]ですか。|Dochira-sama desu ka.|Qui est à l'appareil ?|T|Un inconnu vous appelle au travail.||
+少々[しょうしょう]お待[ま]ちください。|Shōshō omachi kudasai.|Un instant, s'il vous plaît.|T|Vous allez chercher la personne demandée.||
+ちょっと待[ま]って。|Chotto matte.|Attends un peu.|F|Un ami vous parle, mais on sonne à la porte.||
+今[いま]、話[はな]せますか。|Ima, hanasemasu ka.|Pouvez-vous parler maintenant ?|P|Vous appelez et craignez de déranger.||
+後[あと]でかけ直[なお]します。|Ato de kakenaoshimasu.|Je vous rappelle plus tard.|P|On vous appelle, vous êtes occupé.||
+また電話[でんわ]します。|Mata denwa shimasu.|Je rappellerai.|P|La personne que vous vouliez joindre est absente.||
+伝言[でんごん]をお願[ねが]いできますか。|Dengon o onegai dekimasu ka.|Puis-je laisser un message ?|P|La personne est absente, vous voulez lui transmettre une information.||
+電話番号[でんわばんごう]を教[おし]えてください。|Denwa bangō o oshiete kudasai.|Donnez-moi votre numéro, s'il vous plaît.|P|Vous voulez pouvoir joindre quelqu'un.||
+声[こえ]が聞[き]こえません。|Koe ga kikoemasen.|Je ne vous entends pas.|P|La ligne est mauvaise.||
+今[いま]、電車[でんしゃ]の中[なか]です。|Ima, densha no naka desu.|Je suis dans le train.|P|On vous appelle pendant un trajet.|Au Japon, on évite de téléphoner dans le train.|
+番号[ばんごう]を間違[まちが]えました。|Bangō o machigaemashita.|Je me suis trompé de numéro.|P|Un inconnu décroche à la place de votre ami.|Ajoutez すみません avant.|
+着[つ]いたら連絡[れんらく]します。|Tsuitara renraku shimasu.|Je vous préviens en arrivant.|P|On s'inquiète de votre trajet.||
+では、失礼[しつれい]いたします。|Dewa, shitsurei itashimasu.|Au revoir (au téléphone).|T|La conversation professionnelle est finie, vous raccrochez.||
+# 教室[きょうしつ]で|En classe|ecole|学|4
+質問[しつもん]があります。|Shitsumon ga arimasu.|J'ai une question.|P|Vous levez la main en cours.||はい、どうぞ。=Oui, je vous en prie.
+教[おし]えてください。|Oshiete kudasai.|Expliquez-moi, s'il vous plaît.|P|Vous ne savez pas faire un exercice.||
+この漢字[かんじ]は何[なん]と読[よ]みますか。|Kono kanji wa nan to yomimasu ka.|Comment se lit ce kanji ?|P|Un kanji inconnu apparaît dans le texte.||
+答[こた]えは何[なん]ですか。|Kotae wa nan desu ka.|Quelle est la réponse ?|P|Vous avez cherché, sans trouver.||
+合[あ]っていますか。|Atte imasu ka.|Est-ce que c'est juste ?|P|Vous montrez votre réponse au professeur.||
+宿題[しゅくだい]を忘[わす]れました。|Shukudai o wasuremashita.|J'ai oublié mes devoirs.|P|Le professeur ramasse les cahiers, le vôtre est resté chez vous.||
+宿題[しゅくだい]は何[なん]ですか。|Shukudai wa nan desu ka.|Qu'y a-t-il comme devoirs ?|P|Vous étiez absent au dernier cours.||
+試験[しけん]はいつですか。|Shiken wa itsu desu ka.|Quand est l'examen ?|P|Vous préparez votre planning de révision.||
+一緒[いっしょ]に勉強[べんきょう]しませんか。|Issho ni benkyō shimasen ka.|On étudie ensemble ?|P|L'examen approche, vous proposez à un camarade.||
+ペンを貸[か]してくれる？|Pen o kashite kureru?|Tu me prêtes un stylo ?|F|Votre stylo ne marche plus.|Poli : 貸[か]してくれますか.|
+授業[じゅぎょう]は何時[なんじ]からですか。|Jugyō wa nanji kara desu ka.|À quelle heure commence le cours ?|P|C'est votre premier jour à l'école.||
+何[なん]ページですか。|Nan-pēji desu ka.|C'est à quelle page ?|P|Toute la classe a ouvert son livre, sauf vous.||
+もう一度[いちど]説明[せつめい]してください。|Mō ichido setsumei shite kudasai.|Expliquez encore une fois, s'il vous plaît.|P|La règle de grammaire n'est pas claire pour vous.||
+トイレに行[い]ってもいいですか。|Toire ni itte mo ii desu ka.|Puis-je aller aux toilettes ?|P|Vous devez sortir pendant le cours.||
+難[むずか]しいけど、面白[おもしろ]いです。|Muzukashii kedo, omoshiroi desu.|C'est difficile, mais intéressant.|P|On vous demande ce que vous pensez du japonais.||
+# ホテルで|À l'hôtel|hotel|宿|4
+チェックインをお願[ねが]いします。|Chekkuin o onegai shimasu.|Je voudrais m'enregistrer.|P|Vous arrivez à la réception avec vos bagages.||
+予約[よやく]しています。|Yoyaku shite imasu.|J'ai une réservation.|P|La réception demande si vous avez réservé.||
+予約[よやく]したいです。|Yoyaku shitai desu.|Je voudrais réserver.|P|Vous appelez un hôtel pour la semaine prochaine.||
+一泊[いっぱく]いくらですか。|Ippaku ikura desu ka.|Combien coûte la nuit ?|P|Vous comparez les prix des hôtels.||
+二泊[にはく]します。|Nihaku shimasu.|Je reste deux nuits.|P|On vous demande la durée de votre séjour.|Une nuit : 一泊[いっぱく]. Trois nuits : 三泊[さんぱく].|
+ワイファイのパスワードは何[なん]ですか。|Waifai no pasuwādo wa nan desu ka.|Quel est le mot de passe du Wi-Fi ?|P|Votre téléphone ne se connecte pas.||
+朝食[ちょうしょく]は何時[なんじ]からですか。|Chōshoku wa nanji kara desu ka.|À partir de quelle heure est le petit déjeuner ?|P|Vous partez tôt demain et voulez manger avant.||
+鍵[かぎ]をなくしました。|Kagi o nakushimashita.|J'ai perdu la clé.|P|Vous ne pouvez plus entrer dans votre chambre.||
+荷物[にもつ]を預[あず]かってもらえますか。|Nimotsu o azukatte moraemasu ka.|Pouvez-vous garder mes bagages ?|P|La chambre n'est pas prête, vous voulez visiter la ville.||
+エアコンが動[うご]きません。|Eakon ga ugokimasen.|La climatisation ne marche pas.|P|Il fait très chaud dans la chambre.||
+お湯[ゆ]が出[で]ません。|Oyu ga demasen.|Il n'y a pas d'eau chaude.|P|La douche reste froide.|お湯[ゆ] désigne à lui seul l'eau chaude.|
+部屋[へや]を変[か]えてもらえますか。|Heya o kaete moraemasu ka.|Pouvez-vous me changer de chambre ?|P|La chambre voisine est trop bruyante.||
+タオルをもう一枚[いちまい]ください。|Taoru o mō ichimai kudasai.|Encore une serviette, s'il vous plaît.|P|Il n'y a qu'une serviette et vous êtes deux.||
+チェックアウトは何時[なんじ]ですか。|Chekkuauto wa nanji desu ka.|À quelle heure faut-il libérer la chambre ?|P|Vous organisez votre dernière matinée.||
+タクシーを呼[よ]んでもらえますか。|Takushī o yonde moraemasu ka.|Pouvez-vous m'appeler un taxi ?|P|Vous partez pour l'aéroport avec de gros bagages.||
+# 一緒[いっしょ]に|Inviter et répondre|invitations|誘|4
+今度[こんど]、一緒[いっしょ]に食[た]べに行[い]きませんか。|Kondo, issho ni tabe ni ikimasen ka.|On va manger ensemble un de ces jours ?|P|Vous vous entendez bien avec un collègue.||いいですね。=Bonne idée.
+明日[あした]、暇[ひま]？|Ashita, hima?|Tu es libre demain ?|F|Vous voulez proposer une sortie à un ami.||
+コーヒーでも飲[の]みませんか。|Kōhī demo nomimasen ka.|On prend un café ?|P|Vous proposez une pause.|でも rend la proposition légère : un café, ou autre chose.|
+いいですね。|Ii desu ne.|Bonne idée.|P|On vous propose une sortie qui vous plaît.||
+もちろん！|Mochiron!|Bien sûr !|N|On vous demande si vous venez, c'est évident.||
+喜[よろこ]んで。|Yorokonde.|Avec plaisir.|P|On vous invite à dîner.||
+行[い]こう！|Ikō!|On y va !|F|Tous vos amis sont prêts à partir.|Poli : 行[い]きましょう.|
+ぜひ行[い]きたいです。|Zehi ikitai desu.|J'aimerais vraiment y aller.|P|On vous parle d'un festival et vous en avez très envie.||
+すみません、その日[ひ]はちょっと…。|Sumimasen, sono hi wa chotto…|Désolé, ce jour-là, c'est difficile.|P|Vous devez refuser une invitation sans vexer.|La phrase reste en suspens : tout le monde comprend un refus.|
+残念[ざんねん]ですが、行[い]けません。|Zannen desu ga, ikemasen.|Malheureusement, je ne peux pas venir.|P|Vous refusez clairement, mais avec regret.||
+また今度[こんど]お願[ねが]いします。|Mata kondo onegai shimasu.|Une prochaine fois, volontiers.|P|Vous refusez en laissant la porte ouverte.||
+何時[なんじ]に会[あ]いましょうか。|Nanji ni aimashō ka.|À quelle heure se retrouve-t-on ?|P|La sortie est décidée, il reste à fixer l'heure.||
+どこで待[ま]ち合[あ]わせしますか。|Doko de machiawase shimasu ka.|Où se donne-t-on rendez-vous ?|P|L'heure est fixée, pas le lieu.||駅[えき]の前[まえ]で会[あ]いましょう。=Retrouvons-nous devant la gare.
+駅[えき]の前[まえ]で会[あ]いましょう。|Eki no mae de aimashō.|Retrouvons-nous devant la gare.|P|On vous demande où se retrouver.||
+楽[たの]しみにしています。|Tanoshimi ni shite imasu.|Je m'en réjouis d'avance.|P|Le rendez-vous est pris pour samedi.||
+# 気持[きも]ち|Dire ses émotions|emotions|心|4
+うれしい！|Ureshii!|Je suis content !|F|On vous offre exactement ce que vous vouliez.|Pour une joie que l'on ressent sur le moment.|
+楽[たの]しいです。|Tanoshii desu.|Je m'amuse bien.|P|À une fête, on vous demande si tout va bien.|Pour un moment agréable, une activité.|
+すごい！|Sugoi!|Impressionnant !|F|Un ami vous montre un tour incroyable.||
+びっくりした！|Bikkuri shita!|Ça m'a surpris !|F|Quelqu'un surgit derrière vous.||
+悲[かな]しいです。|Kanashii desu.|Je suis triste.|P|Vous apprenez une mauvaise nouvelle.||
+寂[さび]しいです。|Sabishii desu.|Je me sens seul.|P|Vos amis sont repartis dans leur pays.|Se dit aussi pour « tu vas me manquer ».|
+疲[つか]れた。|Tsukareta.|Je suis fatigué.|F|Vous rentrez d'une très longue journée.|Poli : 疲[つか]れました.|
+眠[ねむ]いです。|Nemui desu.|J'ai sommeil.|P|Vous avez dormi quatre heures.||
+心配[しんぱい]です。|Shinpai desu.|Je suis inquiet.|P|Un ami ne répond plus depuis hier.||
+緊張[きんちょう]しています。|Kinchō shite imasu.|J'ai le trac.|P|Vous passez à l'oral dans cinq minutes.||
+恥[は]ずかしいです。|Hazukashii desu.|Je suis gêné.|P|On montre vos photos d'enfance à tout le monde.||
+安心[あんしん]しました。|Anshin shimashita.|Me voilà rassuré.|P|Vous apprenez que tout le monde va bien.||
+大好[だいす]きです。|Daisuki desu.|J'adore ça.|P|On vous demande si vous aimez les ramen.|Dit à une personne, c'est une déclaration.|
+懐[なつ]かしい！|Natsukashii!|Que de souvenirs !|F|Vous retrouvez un jouet de votre enfance.|Une nostalgie heureuse, sans vrai équivalent français.|
+信[しん]じられない！|Shinjirarenai!|Je n'y crois pas !|F|Votre équipe gagne à la dernière seconde.||
+# 頑張[がんば]って|Encourager et féliciter|encourager|励|4
+頑張[がんば]って！|Ganbatte!|Courage !|F|Un ami part passer un examen.|Poli : 頑張[がんば]ってください.|頑張[がんば]ります。=Je ferai de mon mieux.
+頑張[がんば]ります。|Ganbarimasu.|Je ferai de mon mieux.|P|On vient de vous encourager.||
+頑張[がんば]ったね。|Ganbatta ne.|Tu as bien travaillé.|F|Un ami a tout donné, quel que soit le résultat.||
+おめでとうございます。|Omedetō gozaimasu.|Félicitations.|P|Un collègue vous annonce son mariage.||ありがとうございます。=Merci beaucoup.
+お誕生日[たんじょうび]おめでとう。|Otanjōbi omedetō.|Joyeux anniversaire.|F|C'est l'anniversaire d'un ami.|Poli : ajoutez ございます.|
+合格[ごうかく]おめでとう！|Gōkaku omedetō!|Bravo pour ta réussite !|F|Un ami a obtenu son JLPT.||
+よくできました。|Yoku dekimashita.|Très bien !|P|Un élève vous rend un exercice parfait.|D'un professeur à un élève, pas l'inverse.|
+上手[じょうず]ですね。|Jōzu desu ne.|Vous êtes doué.|P|Quelqu'un vous montre ses dessins.||まだまだです。=J'ai encore beaucoup à apprendre.
+まだまだです。|Madamada desu.|J'ai encore beaucoup à apprendre.|P|On vous complimente sur votre japonais.|La réponse modeste attendue après un compliment.|
+大丈夫[だいじょうぶ]、できるよ。|Daijōbu, dekiru yo.|Ça va aller, tu en es capable.|F|Un ami doute de lui.||
+応援[おうえん]しています。|Ōen shite imasu.|Je suis de tout cœur avec vous.|P|Quelqu'un se lance dans un grand projet.||
+無理[むり]しないでね。|Muri shinaide ne.|N'en fais pas trop.|F|Un ami travaille jour et nuit.||
+お大事[だいじ]に。|Odaiji ni.|Soignez-vous bien.|P|Votre interlocuteur est malade.|S'entend aussi en sortant de la pharmacie.|
+あきらめないで。|Akiramenaide.|N'abandonne pas.|F|Un ami veut tout arrêter après un échec.||
+良[よ]いお年[とし]を。|Yoi otoshi o.|Bonne fin d'année.|N|Fin décembre, vous quittez un ami jusqu'à l'an prochain.|À partir du 1er janvier : あけましておめでとう.|良[よ]いお年[とし]を。=Bonne fin d'année.
+# 仕事[しごと]|Au travail|travail|働|3
+よろしくお願[ねが]いいたします。|Yoroshiku onegai itashimasu.|Je vous remercie d'avance.|T|Vous terminez un mail professionnel par une demande.||
+かしこまりました。|Kashikomarimashita.|Très bien, c'est entendu.|T|Un client vous passe commande.|Réservé au service. Entre collègues : わかりました.|
+承知[しょうち]しました。|Shōchi shimashita.|C'est noté.|T|Votre responsable vous confie une tâche.||
+確認[かくにん]します。|Kakunin shimasu.|Je vérifie.|P|On vous pose une question dont vous n'êtes pas sûr.||
+少[すこ]しお時間[じかん]よろしいですか。|Sukoshi ojikan yoroshii desu ka.|Avez-vous un instant ?|T|Vous voulez parler à votre responsable.||
+手伝[てつだ]いましょうか。|Tetsudaimashō ka.|Voulez-vous que je vous aide ?|P|Un collègue porte trop de cartons.||ありがとうございます。=Merci beaucoup.
+締[し]め切[き]りはいつですか。|Shimekiri wa itsu desu ka.|C'est à rendre pour quand ?|P|On vous confie un rapport.||
+会議[かいぎ]は何時[なんじ]からですか。|Kaigi wa nanji kara desu ka.|À quelle heure est la réunion ?|P|Vous préparez votre matinée au bureau.||
+もう少[すこ]し時間[じかん]をください。|Mō sukoshi jikan o kudasai.|Laissez-moi un peu plus de temps.|P|On vous réclame un travail inachevé.||
+終[お]わりました。|Owarimashita.|J'ai terminé.|P|Vous annoncez que la tâche est faite.||
+メールを送[おく]りました。|Mēru o okurimashita.|J'ai envoyé un mail.|P|Un collègue attend un document de votre part.||
+今日[きょう]は休[やす]ませてください。|Kyō wa yasumasete kudasai.|Permettez-moi de m'absenter aujourd'hui.|P|Vous êtes malade et appelez votre responsable.||お大事[だいじ]に。=Soignez-vous bien.
+お世話[せわ]になっております。|Osewa ni natte orimasu.|Merci de votre collaboration.|T|Vous commencez un mail ou un appel à un client.|Formule d'ouverture presque obligatoire, sans équivalent français.|
+ご確認[かくにん]ください。|Gokakunin kudasai.|Merci de vérifier.|T|Vous joignez un document à un mail.||
+何[なに]かあれば、ご連絡[れんらく]ください。|Nani ka areba, gorenraku kudasai.|Contactez-moi en cas de besoin.|T|Vous terminez un échange avec un client.||
+# 意見[いけん]|Donner son avis|avis|思|3
+そう思[おも]います。|Sō omoimasu.|Je le pense aussi.|P|On vous demande si vous êtes d'accord, et c'est le cas.||
+そうは思[おも]いません。|Sō wa omoimasen.|Je ne suis pas de cet avis.|P|Vous n'êtes pas d'accord et le dites clairement.|Assez direct. Plus doux : そうでしょうか.|
+私[わたし]もそう思[おも]います。|Watashi mo sō omoimasu.|Moi aussi, je le pense.|P|Un collègue dit exactement ce que vous pensez.||
+その通[とお]りです。|Sono tōri desu.|C'est exactement ça.|P|Quelqu'un résume parfaitement la situation.||
+どう思[おも]いますか。|Dō omoimasu ka.|Qu'en pensez-vous ?|P|Vous voulez l'avis des autres.||
+賛成[さんせい]です。|Sansei desu.|Je suis pour.|P|On vote pour un projet qui vous plaît.||
+反対[はんたい]です。|Hantai desu.|Je suis contre.|P|On vote pour un projet qui vous déplaît.||
+どちらでもいいです。|Dochira demo ii desu.|L'un ou l'autre me va.|P|On vous propose thé ou café, peu vous importe.||
+こっちのほうがいいです。|Kotchi no hō ga ii desu.|Je préfère celui-ci.|P|Vous comparez deux photos et en montrez une.||
+たぶん大丈夫[だいじょうぶ]です。|Tabun daijōbu desu.|Ça devrait aller.|P|On vous demande si tout sera prêt, vous êtes presque sûr.||
+場合[ばあい]によります。|Baai ni yorimasu.|Ça dépend.|P|La question n'a pas de réponse unique.||
+そうとは限[かぎ]りません。|Sō to wa kagirimasen.|Ce n'est pas toujours vrai.|P|Quelqu'un généralise trop.||
+確[たし]かに。|Tashika ni.|C'est vrai.|N|Un argument vous convainc.||
+なんとなくわかります。|Nantonaku wakarimasu.|Je vois à peu près.|P|Vous avez saisi l'idée, sans les détails.||
+やっぱりやめます。|Yappari yamemasu.|Finalement, j'y renonce.|P|Vous changez d'avis au dernier moment.||
+# ネットで|Messages et réseaux|reseaux|友|3
+フォローしてね。|Forō shite ne.|Abonne-toi.|F|Vous donnez votre compte à un ami.||
+写真[しゃしん]を撮[と]ってもいいですか。|Shashin o totte mo ii desu ka.|Puis-je prendre une photo ?|P|Un plat ou un lieu vous plaît, vous demandez la permission.|Demandez toujours avant de photographier quelqu'un.|はい、どうぞ。=Oui, je vous en prie.
+写真[しゃしん]を送[おく]って。|Shashin o okutte.|Envoie-moi les photos.|F|Un ami a pris les photos de la soirée.||
+了解[りょうかい]！|Ryōkai!|Ça marche !|F|Un ami vous écrit l'heure du rendez-vous.|Avec un supérieur : 承知[しょうち]しました.|
+今[いま]何[なに]してる？|Ima nani shiteru?|Tu fais quoi ?|F|Vous écrivez à un ami un soir d'ennui.||
+返事[へんじ]遅[おく]れてごめん。|Henji okurete gomen.|Désolé de répondre si tard.|F|Vous découvrez un message d'avant-hier.||
+それな。|Sore na.|Carrément.|F|Un ami écrit exactement ce que vous pensez.|Argot de jeunes, à l'écrit surtout.|
+マジで？|Maji de?|Sérieux ?|F|Un ami vous annonce une nouvelle incroyable.|Très familier. Neutre : 本当[ほんとう]？|
+ウケる！|Ukeru!|Trop drôle !|F|Un ami vous envoie une vidéo hilarante.|Argot, entre amis seulement.|
+やばい！|Yabai!|C'est dingue !|F|Quelque chose est génial, ou catastrophique.|Le ton dit si c'est bon ou mauvais. Entre amis seulement.|
+超[ちょう]かわいい！|Chō kawaii!|Trop mignon !|F|Un ami vous montre son chaton.|超[ちょう], « super », renforce un adjectif.|
+連絡先[れんらくさき]を交換[こうかん]しませんか。|Renrakusaki o kōkan shimasen ka.|On échange nos contacts ?|P|Vous avez sympathisé et voulez garder le lien.||
+もう寝[ね]るね。|Mō neru ne.|Bon, je vais dormir.|F|La conversation par messages dure, il est tard.||おやすみ。=Bonne nuit.
+また後[あと]でね。|Mata ato de ne.|On se reparle plus tard.|F|Vous devez poser votre téléphone.||
+久[ひさ]しぶり！|Hisashiburi!|Ça fait longtemps !|F|Vous réécrivez à un ami perdu de vue.|Poli : お久しぶりです.|

@@ -1,0 +1,79 @@
+# Nihongo Line
+
+A JLPT trainer that runs on your own network. Your PC is the server, your phones are the clients, and everything keeps working when the phone is offline. The interface is in French. Each level is a train line, each lesson a station, and Kippu, a shiba stationmaster, guides the way. The landscape follows the season and the light or dark theme.
+
+## Start
+
+Requires Node 22.13 or newer and OpenSSL. There is nothing to install with npm.
+
+```bash
+npm start
+```
+
+The terminal prints two addresses: one for this PC and one for the phone (`http://<pc-address>:5858/install`). The Profile page also shows a QR code.
+
+- **Android**: download the APK from the install page. Lessons, exams and N5 to N3 voices are bundled, so it works offline at once.
+- **iPhone**: the install page explains how to trust the PC certificate, then add the app to the home screen. Safari allows offline mode only over HTTPS.
+- **Any browser**: open the address. Offline mode needs `localhost` or HTTPS.
+
+If the phone cannot reach the PC, check that both are on the same Wi-Fi. Many campus and guest networks block traffic between devices; a phone hotspot works around that.
+
+## Content
+
+| | N5 | N4 | N3 | N2 | N1 |
+|---|---|---|---|---|---|
+| Words | yes | yes | yes | yes | yes |
+| Kanji with stroke order | yes | yes | yes | yes | yes |
+| Grammar | 40 points | 36 points | no | no | no |
+| Timed mock exam | yes | yes | no | no | no |
+| Recorded voices | yes | yes | yes | phone voice | phone voice |
+
+There is also a kana course. The JLPT publishes no official word lists, so levels are indicative. Exam questions are original and are not official papers. Some N3 to N1 entries have no French translation in JMdict; those show English.
+
+### Expressions
+
+The home page opens on the day's series: 300 everyday expressions in 20 situations (welcoming, thanking, at the hotel, on the phone, giving an opinion), 15 flashcards each. Every theme has three passes:
+
+1. **Read**: from Japanese to the meaning.
+2. **Listen**: the voice alone.
+3. **Say**: a situation is described, and you say the expression.
+
+Tap a card to turn it over, then slide it right if you knew it, left to see it again. The back shows the register (casual, polite, very polite), when to say it and the usual reply. Expressions then join the reviews, favourites, mistakes and search, and each one has a page to record your voice against the model.
+
+The expressions were written for this app and checked by script for readings and romaji. No native speaker has proofread them.
+
+## How it works
+
+- `server/`: plain Node, SQLite through `node:sqlite`, HTTP on 5858, HTTPS on 5859, and UDP discovery on 5858. `PORT` and `DATA_DIR` can be overridden.
+- `web/`: the app, written with Preact and no build step. Study data lives in IndexedDB.
+- `android/`: a small WebView shell adding LAN access, system voice and speech recognition.
+- Sync: every device keeps an append-only journal and exchanges missing entries. Card states are recomputed from the journal, so two offline devices never overwrite each other.
+- Reviews use the FSRS-5 algorithm.
+- Lessons: "I already know this" skips the questions and schedules a check three days later. Readings are typed in romaji or kana, or picked from choices (Profile setting).
+- Mistakes and favourites have their own practice sessions, under Review. They leave the review schedule alone, except for cards that are already due.
+
+`data/` holds profiles, certificates and the APK signing key. Back it up: Android refuses an update signed with another key.
+
+Traffic between the phone app and the PC is plain HTTP on the local network. Use a profile code you use nowhere else.
+
+## Develop
+
+```bash
+npm test
+```
+
+```bash
+./android/build.sh
+```
+
+The Android build needs the SDK (platform 36, build-tools) and a JDK, not Gradle.
+
+### Rebuilding the content
+
+For expressions, edit `content/src/expressions.txt`, then run `tools/build_expressions.py` and `tools/build_audio.py`. For everything else, edit `content/src/*.txt`, then run `tools/build_content.py <raw-dir>`, `tools/build_audio.py` (needs `edge-tts` and `ffmpeg`) and `tools/build_fonts.sh`. The raw directory must contain `n1.csv` to `n5.csv` from open-anki-jlpt-decks, `kanji.json` from kanji-data, the KanjiVG XML, and the jmdict-simplified archives extracted to `x_jmdict-fre`, `x_jmdict-examples-eng` and `x_kanjidic2-all`.
+
+Voices are synthesized with Microsoft's online voices through `edge-tts`, an unofficial client. Check the terms before redistributing the audio files.
+
+## Credits
+
+JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0), KanjiVG (Ulrich Apel, CC BY-SA 3.0), open-anki-jlpt-decks (MIT), kanji-data (MIT), Preact and htm, qrcode-generator (MIT), Nunito, Baloo 2 and Zen Kaku Gothic New (OFL).
