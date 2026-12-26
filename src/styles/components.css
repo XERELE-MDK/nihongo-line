@@ -242,6 +242,18 @@
   .k-head {
     transform-origin: 60px 95px;
   }
+  .cast-mouth {
+    transform-origin: 60px 82px;
+    animation: speak 0.42s ease-in-out infinite;
+  }
+  .talks .cast-head {
+    animation: sway 0.84s ease-in-out infinite;
+  }
+  /* The time left to say the line back. */
+  .drain {
+    transform-origin: left;
+    animation: drain linear forwards;
+  }
   .happy .k-head {
     animation: nod 0.5s ease-in-out 2;
   }
@@ -962,8 +974,8 @@
   }
   .stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 14px 10px;
   }
   .stats {
     padding: 14px 10px;
@@ -1181,6 +1193,27 @@
     .now > h2:first-child {
       margin-top: 0;
     }
+  }
+}
+@keyframes drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes speak {
+  30% {
+    transform: scaleY(0.35);
+  }
+  60% {
+    transform: scaleY(1.1);
+  }
+  80% {
+    transform: scaleY(0.5);
+  }
+}
+@keyframes sway {
+  50% {
+    transform: translateY(-4px);
   }
 }
 @keyframes arrive {

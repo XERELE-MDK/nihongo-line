@@ -1,7 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import { loadData } from './lib/data.ts';
-import { native } from './lib/native.ts';
 import { load, sync } from './lib/store.ts';
 import { applyTheme } from './lib/theme.ts';
 import './styles/index.css';
@@ -22,7 +21,7 @@ try {
     if (!document.hidden) quietSync();
   });
   setInterval(quietSync, 120000);
-  if (import.meta.env.PROD && !native && 'serviceWorker' in navigator && isSecureContext)
+  if (import.meta.env.PROD && 'serviceWorker' in navigator && isSecureContext)
     navigator.serviceWorker.register('/sw.js').catch((e) => console.warn('sw', e));
 } catch (e) {
   console.error(e);

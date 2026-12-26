@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { audioBlob, hasAudio, play, stopAudio } from '../lib/audio.ts';
 import { plain } from '../lib/data.ts';
-import { native, nativeCall } from '../lib/native.ts';
 import { S } from '../lib/store.ts';
 import type { Expr, Theme } from '../lib/types.ts';
 import { sample, shuffle, toast } from '../lib/util.ts';
@@ -83,6 +82,18 @@ const Wave = ({ w, label }: { w: Loudness; label: string }) => (
     </svg>
   </div>
 );
+const recogniser = () => window.SpeechRecognition ?? window.webkitSpeechRecognition;
+export const canListen = () => !!recogniser();
+/** What the browser understood of one Japanese sentence, best guess first. */
+export const listen = () =>
+  new Promise<string[]>((ok, no) => {
+    const r = new (recogniser()!)();
+    r.lang = 'ja-JP';
+    r.maxAlternatives = 5;
+    r.onresult = (e) => ok(Array.from(e.results[0]).map((a) => a.transcript));
+    r.onerror = r.onnomatch = r.onend = () => no(new Error('Rien n’a été reconnu. Parlez plus près du micro.'));
+    r.start();
+  });
 function Record({ p }: { p: Expr }) {
   const [st, setSt] = useState<'' | 'rec' | 'reco'>(''),
     [res, setRes] = useState<{ mine: Loudness; model: Loudness | null } | null>(null),
@@ -96,14 +107,12 @@ function Record({ p }: { p: Expr }) {
     },
     [],
   );
-  const mic = !!navigator.mediaDevices?.getUserMedia,
-    Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mic = !!navigator.mediaDevices?.getUserMedia;
   const start = async () => {
     stopAudio();
     setRes(null);
     setHeard(null);
     try {
-      if (native) await nativeCall('askMic');
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true }),
         r = new MediaRecorder(stream),
         chunks: Blob[] = [];
@@ -139,18 +148,7 @@ function Record({ p }: { p: Expr }) {
     setHeard(null);
     setSt('reco');
     try {
-      const alts = native
-        ? await nativeCall('listen')
-        : await new Promise<string[]>((ok, no) => {
-            const r = new Reco!();
-            r.lang = 'ja-JP';
-            r.maxAlternatives = 5;
-            r.onresult = (e) => ok(Array.from(e.results[0]).map((a) => a.transcript));
-            r.onerror = r.onnomatch = () => no(new Error('Rien n’a été reconnu. Parlez plus près du micro.'));
-            r.onend = () => no(new Error('Rien n’a été reconnu. Parlez plus près du micro.'));
-            r.start();
-          });
-      setHeard(best(alts, p.j));
+      setHeard(best(await listen(), p.j));
     } catch (e) {
       toast((e as Error).message);
     }
@@ -164,7 +162,7 @@ function Record({ p }: { p: Expr }) {
       a.play().catch(() => ok());
     });
   };
-  if (!mic && !native)
+  if (!mic)
     return (
       <p className="note">
         L’enregistrement demande l’application Android ou une connexion sécurisée (voir Profil, « Installer sur un
@@ -182,7 +180,7 @@ function Record({ p }: { p: Expr }) {
           <Icon n="rec" />
           {st === 'rec' ? 'Arrêter' : 'Enregistrer ma voix'}
         </button>
-        {(native || Reco) && (
+        {canListen() && (
           <button className="ghostb" disabled={!!st} onClick={recognise}>
             {st === 'reco' ? 'J’écoute…' : 'Vérifier ma phrase'}
           </button>
@@ -236,7 +234,8 @@ function Record({ p }: { p: Expr }) {
   );
 }
 const norm = (s: string) => plain(s).replace(/[\s。、！？!?.,・「」]/g, '');
-function best(alts: string[], target: string) {
+/** The hypothesis closest to the expected sentence, and how close it is. */
+export function best(alts: string[], target: string) {
   const full = norm(target),
     kana = norm(target.replace(/((?:[一-龯々])+)\[([^\]]+)\]/g, '$2'));
   const sim = (a: string, b: string) => {

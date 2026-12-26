@@ -2,6 +2,7 @@ import type {
   Expr,
   Grammar,
   Guide,
+  ImmersionScene,
   Item,
   Kana,
   KanaRule,
@@ -46,6 +47,7 @@ export const D = {
   rules: [] as KanaRule[],
   /** Themes of words beyond the JLPT lists. */
   decks: [] as Core['decks'],
+  scenes: [] as ImmersionScene[],
 };
 /** Words whose spelling was put right: their cards keep the name they were studied under. */
 const FORMER: Record<string, string> = {
@@ -75,12 +77,13 @@ export async function loadData() {
     if (!r.ok) throw new Error('Contenu introuvable : ' + n);
     return r.json();
   };
-  const [core, kanji, exams, audio, guide] = await Promise.all([
+  const [core, kanji, exams, audio, guide, scenes] = await Promise.all([
     get<Core>('core'),
     get<Record<string, KanjiInfo>>('kanji'),
     get<Record<string, Bank>>('exams'),
     get<string[]>('audio'),
     get<Guide>('guide'),
+    get<ImmersionScene[]>('immersion'),
   ]);
   D.words = core.words.map(([id, jp, kana, ro, fr, l, a, en, x]) => ({
     id,
@@ -103,6 +106,7 @@ export async function loadData() {
   D.exams = exams;
   D.audio = new Set(audio);
   D.guide = guide;
+  D.scenes = scenes;
   for (const [k, st] of Object.entries(core.lines) as [LineId, Core['lines'][LineId]][])
     D.lines[k] = st.map((s, i) => ({ ...s, id: `${k}-${i + 1}`, line: k, i }));
   D.themes = core.themes.map((t, n) => {

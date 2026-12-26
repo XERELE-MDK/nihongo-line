@@ -1,10 +1,9 @@
 import { CirclePlay } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { native } from '../lib/native.ts';
 import { videosOn, watchUrl, type Video } from '../lib/videos.ts';
 import { toast } from '../lib/util.ts';
 
-/** A link that leaves the app. The Android shell hands it to YouTube or to the browser. */
+/** A link that leaves the app. */
 export const Out = ({ href, className, children }: { href: string; className?: string; children: ReactNode }) => (
   <a
     href={href}
@@ -12,13 +11,9 @@ export const Out = ({ href, className, children }: { href: string; className?: s
     rel="noopener noreferrer"
     className={className}
     onClick={(e) => {
-      if (!navigator.onLine) {
-        e.preventDefault();
-        toast('Les vidéos sont sur YouTube : il faut Internet pour les voir.');
-      } else if (native) {
-        e.preventDefault();
-        native.openVideo(href);
-      }
+      if (navigator.onLine) return;
+      e.preventDefault();
+      toast('Les vidéos sont sur YouTube : il faut Internet pour les voir.');
     }}
   >
     {children}

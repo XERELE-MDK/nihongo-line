@@ -9,6 +9,7 @@ import { Big, Flash, Politeness, Romaji } from '../ui/Flash.tsx';
 import { Bar, Fav, J, Say, Seal, Top } from '../ui/parts.tsx';
 import { CardPile, CardRun, Kinds, Rings, RunEnd, StepList } from '../ui/Series.tsx';
 import { Aids } from '../ui/Show.tsx';
+import { SceneLink } from './Immersion.tsx';
 import { Phrase, Quiz } from './Speak.tsx';
 
 export const List = ({ xs }: { xs: Expr[] }) => (
@@ -128,6 +129,7 @@ export function Expressions() {
       />
       <Kinds at="expressions" />
       <Pile />
+      <SceneLink />
       {LEVELS.map(([l, name]) => (
         <section key={l} className="flex flex-col gap-4">
           <h2 className="mt-3 text-[22px] leading-tight font-bold">{name}</h2>

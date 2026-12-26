@@ -1,5 +1,5 @@
 """Synthesize every line listed in content/audio-jobs.json into public/audio. Resumable. Needs edge-tts and ffmpeg."""
-import asyncio, json, subprocess, sys, time
+import asyncio, json, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import edge_tts
@@ -33,10 +33,13 @@ def mix(x):
     f+=''.join(f'[a{i}]' for i in range(len(seq)))+f'concat=n={len(seq)}:v=0:a=1'
     subprocess.run(cmd+['-filter_complex',f,'-ac','1','-b:a','48k',str(o)],check=True)
 with ThreadPoolExecutor(3) as p: list(p.map(mix,D['mix']))
-want={k for k in D['jobs'] if k not in parts}|{n for n,_ in D['mix']}
+said=''.join(p.read_text() for p in (ROOT/'public/data').glob('*.json') if p.name!='audio.json')
+alone={k for k in parts if f'"{k}"' in said}   # a piece of an exam dialogue that a scene also says by itself
+for k in alone:
+    if dest(k).exists() and not (A/f'{k}.mp3').exists(): shutil.copyfile(dest(k),A/f'{k}.mp3')
+want={k for k in D['jobs'] if k not in parts}|{n for n,_ in D['mix']}|alone
 have={p.stem for p in A.glob('*.mp3')}
 # build_content.py starts the job list afresh: without build_guide.py after it, the voices of the verbs and radicals look unused.
-said=''.join(p.read_text() for p in (ROOT/'public/data').glob('*.json') if p.name!='audio.json')
 lost=[k for k in have-want if k in said]
 assert not lost,f'{len(lost)} voices still used but not in the job list: run build_guide.py and build_expressions.py first'
 for k in have-want: (A/f'{k}.mp3').unlink()

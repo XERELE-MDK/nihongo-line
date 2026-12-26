@@ -22,7 +22,7 @@ npm start
 
 The terminal prints two addresses: one for this PC and one for the phone (`http://<pc-address>:5858/install`). The Profile page also shows a QR code.
 
-- **Android**: download the APK from the install page. Lessons, exams and N5 to N3 voices are bundled, so it works offline at once.
+- **Android** (8.0 or newer): download the APK from the install page. It is a native app: lessons, exams, immersion scenes and N5 to N3 voices are bundled, so it works offline at once. It installs over versions up to 2.8 and takes their progress over at the first start.
 - **iPhone**: the install page explains how to trust the PC certificate, then add the app to the home screen. Safari allows offline mode only over HTTPS.
 - **Any browser**: open the address. Offline mode needs `localhost` or HTTPS.
 
@@ -51,6 +51,20 @@ The home page opens on the day's series: 480 everyday expressions in 32 situatio
 Tap a card to turn it over, then slide it right if you knew it, left to see it again. The back shows the register (casual, polite, very polite), when to say it and the usual reply. Expressions then join the reviews, favourites, mistakes and search, and each one has a page to record your voice against the model.
 
 The expressions were written for this app and checked by script for readings and romaji. No native speaker has proofread them.
+
+### Immersion
+
+Short scenes of daily life, entirely in Japanese: 18 dialogues, 7 at N5, 6 at N4 and 5 at N3 (at the konbini, asking the way, at the doctor's, a job interview, a radio programme). A session takes five to eight minutes and has five steps:
+
+1. **Listen** to the whole scene, without text.
+2. **Answer** three questions asked in Japanese.
+3. **Read** the dialogue line by line, with the voice.
+4. **Repeat** each line in the silence left for it.
+5. **Speak**: play one of the two people, and have your voice checked if you like.
+
+French stays hidden: hold the eye button for a glance. At the end, the useful words and expressions of the scene can join the reviews. **Listening bath** plays the scenes of a level one after the other for 10, 20 or 30 minutes, with nothing to touch. The profile counts the time spent in Japanese.
+
+The dialogues were written for this app and their furigana checked by script. No native speaker has proofread them.
 
 ### Vocabulary flashcards
 
@@ -110,10 +124,12 @@ Two buttons above the cards hide or show the furigana and the romaji. The choice
 ## How it works
 
 - `server/`: plain Node, SQLite through `node:sqlite`, HTTP on 5858, HTTPS on 5859, and UDP discovery on 5858. `PORT` and `DATA_DIR` can be overridden.
-- `src/`: the app, written in TypeScript with React, Tailwind CSS, Motion for the flashcard gestures and Lucide for the icons. Study data lives in IndexedDB.
+- `src/`: the web app for PC browsers and iPhone, written in TypeScript with React, Tailwind CSS, Motion for the flashcard gestures and Lucide for the icons. Study data lives in IndexedDB.
 - `public/`: voices, lesson data, fonts and app icons, served as they are.
 - `web/`: the compiled app, written by `npm run build` with Vite and kept out of Git. The server reads `web/` first, then `public/`.
-- `android/`: a small WebView shell adding LAN access, system voice and speech recognition.
+- `mobile/lib/`: the Android app, with its screens drawn by Flutter.
+- `mobile/rust/`: the engine of the Android app, in Rust: study journal, review schedule, questions and exams, search and kana input. Dart calls it through FFI.
+- `mobile/android/`: a thin Kotlin layer for what only Android can do: playing voices, system voice, microphone and speech recognition. It also reads the progress of the former app, without changing it.
 - Sync: every device keeps an append-only journal and exchanges missing entries. Card states are recomputed from the journal, so two offline devices never overwrite each other.
 - Reviews use the FSRS-5 algorithm.
 - Lessons: "I already know this" skips the questions and schedules a check three days later. Readings are typed in romaji or kana, or picked from choices (Profile setting).
@@ -159,20 +175,26 @@ npm run typecheck
 npm test
 ```
 
-Build the APK from the compiled app:
+Test the phone app on this computer, engine and screens, no phone needed:
 
 ```bash
-./android/build.sh
+./tools/test_mobile.sh
 ```
 
-The Android build needs the SDK (platform 36, build-tools) and a JDK, not Gradle.
+Build the APK, written to `dist/nihongo-line.apk`:
+
+```bash
+./tools/build_apk.sh
+```
+
+The phone app needs Flutter 3.44, Rust with the `aarch64-linux-android` and `armv7-linux-androideabi` targets, and the Android SDK (platform 36, build-tools, NDK). Its colour themes, look-alike kana and video list come from `src/`: after changing them, run `node tools/build_mobile_data.mjs`.
 
 ### Rebuilding the content
 
-For expressions and the kana rules, edit `content/src/expressions.txt` or `content/src/kana-rules.txt`, then run `tools/build_expressions.py` and `tools/build_audio.py`. For the example sentences and the extra word themes, edit `n5-examples.txt`, `n4-examples.txt` or `word-themes.txt`, then run `tools/build_words.py`, `tools/build_audio.py` and `tools/build_fonts.sh`. For the kanji structure and the verbs, edit `radicals.txt`, `verbs.txt`, `forms.txt` or `variants.txt` in the same folder, then run `tools/build_guide.py <raw-dir>` and `tools/build_audio.py`. For everything else, edit `content/src/*.txt`, then run `tools/build_content.py <raw-dir>`, `tools/build_guide.py <raw-dir>`, `tools/build_audio.py` (needs `edge-tts` and `ffmpeg`) and `tools/build_fonts.sh`. The raw directory must contain `n1.csv` to `n5.csv` from open-anki-jlpt-decks, `kanji.json` from kanji-data, the KanjiVG XML, and the jmdict-simplified archives extracted to `x_jmdict-fre`, `x_jmdict-examples-eng` and `x_kanjidic2-all`.
+For expressions and the kana rules, edit `content/src/expressions.txt` or `content/src/kana-rules.txt`, then run `tools/build_expressions.py` and `tools/build_audio.py`. For the immersion scenes, edit `immersion.txt`, then run `tools/build_immersion.py`, `tools/build_audio.py` and `tools/build_fonts.sh`. For the example sentences and the extra word themes, edit `n5-examples.txt`, `n4-examples.txt` or `word-themes.txt`, then run `tools/build_words.py`, `tools/build_audio.py` and `tools/build_fonts.sh`. For the kanji structure and the verbs, edit `radicals.txt`, `verbs.txt`, `forms.txt` or `variants.txt` in the same folder, then run `tools/build_guide.py <raw-dir>` and `tools/build_audio.py`. For everything else, edit `content/src/*.txt`, then run `tools/build_content.py <raw-dir>`, `tools/build_guide.py <raw-dir>`, `tools/build_audio.py` (needs `edge-tts` and `ffmpeg`) and `tools/build_fonts.sh`. The raw directory must contain `n1.csv` to `n5.csv` from open-anki-jlpt-decks, `kanji.json` from kanji-data, the KanjiVG XML, and the jmdict-simplified archives extracted to `x_jmdict-fre`, `x_jmdict-examples-eng` and `x_kanjidic2-all`.
 
 Voices are synthesized with Microsoft's online voices through `edge-tts`, an unofficial client. Check the terms before redistributing the audio files.
 
 ## Credits
 
-JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0), KanjiVG (Ulrich Apel, CC BY-SA 3.0), open-anki-jlpt-decks (MIT), kanji-data (MIT), React, Vite, Tailwind CSS, Motion and qrcode-generator (MIT), Lucide (ISC), Nunito, Baloo 2 and Zen Kaku Gothic New (OFL).
+JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0), KanjiVG (Ulrich Apel, CC BY-SA 3.0), open-anki-jlpt-decks (MIT), kanji-data (MIT), React, Vite, Tailwind CSS, Motion and qrcode-generator (MIT), Lucide (ISC), Flutter (BSD 3-Clause), Rust, Nunito, Baloo 2 and Zen Kaku Gothic New (OFL).

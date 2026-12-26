@@ -18,7 +18,12 @@ function offline(): Plugin {
       const hash = createHash('sha256').update(built.join()).update(template).update(readFileSync('web/index.html'));
       for (const f of inPublic) hash.update(readFileSync(`public/${f}`));
       const files = ['/', ...[...built, ...inPublic].map((f) => '/' + f)];
-      writeFileSync('web/sw.js', template.replace('__VERSION__', hash.digest('hex').slice(0, 10)).replace("['__FILES__']", JSON.stringify(files)));
+      writeFileSync(
+        'web/sw.js',
+        template
+          .replace('__VERSION__', hash.digest('hex').slice(0, 10))
+          .replace("['__FILES__']", JSON.stringify(files)),
+      );
     },
   };
 }
@@ -32,5 +37,9 @@ export default defineConfig({
     copyPublicDir: false,
     rolldownOptions: { input: ['index.html', 'install.html'] },
   },
-  server: { proxy: { '/api': 'http://localhost:5858', '/app.apk': 'http://localhost:5858' } },
+  // The phone app builds under mobile/: thousands of files that are no business of the page.
+  server: {
+    watch: { ignored: ['**/mobile/**', '**/data/**'] },
+    proxy: { '/api': 'http://localhost:5858', '/app.apk': 'http://localhost:5858' },
+  },
 });

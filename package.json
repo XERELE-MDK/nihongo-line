@@ -1,6 +1,6 @@
 {
   "name": "nihongo-line",
-  "version": "2.8.0",
+  "version": "3.0.0",
   "private": true,
   "description": "JLPT trainer served from your own PC, with offline phone clients and voice.",
   "type": "module",

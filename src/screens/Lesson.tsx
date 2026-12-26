@@ -570,6 +570,21 @@ const pageOf = (x: Item) =>
           : null;
 const spoken = (x: Item): x is Word | Expr => isWord(x) || isExpr(x);
 
+/** A list row for anything to remember: voice, writing, reading, meaning. */
+export function ItemRow({ x, children }: { x: Item; children?: ReactNode }) {
+  const to = pageOf(x);
+  return (
+    <li>
+      {spoken(x) ? <Say a={x.a} t={x.kana} /> : isKana(x) && <Say a={x.a} t={x.c} />}
+      <button className="wline" disabled={!to} onClick={() => to && go(to)}>
+        <Written x={x} />
+        <span lang="ja">{spoken(x) && x.kana !== x.jp ? x.kana : ''}</span>
+        <small>{gloss(x)}</small>
+      </button>
+      {children}
+    </li>
+  );
+}
 export function Deck({ kind }: { kind: string }) {
   useStore();
   const d = deckOf(kind),
@@ -593,20 +608,11 @@ export function Deck({ kind }: { kind: string }) {
           </button>
           <p className="muted">{d.how}</p>
           <ul className="wl">
-            {xs.slice(0, 200).map((x) => {
-              const to = pageOf(x);
-              return (
-                <li key={x.key}>
-                  {spoken(x) ? <Say a={x.a} t={x.kana} /> : isKana(x) && <Say a={x.a} t={x.c} />}
-                  <button className="wline" disabled={!to} onClick={() => to && go(to)}>
-                    <Written x={x} />
-                    <span lang="ja">{spoken(x) && x.kana !== x.jp ? x.kana : ''}</span>
-                    <small>{gloss(x)}</small>
-                  </button>
-                  <Fav k={x.key} />
-                </li>
-              );
-            })}
+            {xs.slice(0, 200).map((x) => (
+              <ItemRow key={x.key} x={x}>
+                <Fav k={x.key} />
+              </ItemRow>
+            ))}
           </ul>
         </>
       )}

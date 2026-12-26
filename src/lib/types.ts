@@ -189,7 +189,32 @@ export interface StationInfo {
 /** Anything that can be reviewed. The first letter of its key tells which kind it is. */
 export type Item = Word | Kana | Grammar | KanjiInfo | Expr | RadicalCard;
 
-/** One line of the journal. r: scheduled review, p: practice, s: part finished, x: exam, f: favourite. */
+/** Who speaks, the line, its meaning, its voice. */
+export interface SceneLine {
+  w: string;
+  j: string;
+  f: string;
+  a: string;
+}
+/** A scene to live entirely in Japanese. */
+export interface ImmersionScene {
+  id: string;
+  jp: string;
+  fr: string;
+  c: string;
+  l: number;
+  /** The learner's part, A or B, and who the two people are. */
+  me: string;
+  who: Record<string, string>;
+  /** The sentence that sets the place. */
+  at: Omit<SceneLine, 'w'>;
+  t: SceneLine[];
+  /** Questions in Japanese; the first answer is the right one. */
+  q: { j: string; a: string; o: string[] }[];
+  /** Keys of the items worth keeping. */
+  k: string[];
+}
+/** One line of the journal. r: scheduled review, p: practice, s: part finished (n: seconds of immersion), x: exam, f: favourite. */
 export interface JournalEvent {
   id: string;
   t: number;

@@ -1,11 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import qrcode from 'qrcode-generator';
 import { D, LINES, parts } from '../lib/data.ts';
-import { native, nativeCall } from '../lib/native.ts';
 import {
   cards,
   days,
   done,
+  heard,
   pending,
   Refused,
   cutOff,
@@ -20,11 +20,11 @@ import {
   type Settings,
 } from '../lib/store.ts';
 import { applyTheme } from '../lib/theme.ts';
-import { go, pl, toast } from '../lib/util.ts';
+import { go, pl, spell, toast } from '../lib/util.ts';
 import { Badge, Bar, Icon, Kippu } from '../ui/parts.tsx';
 import { Palettes } from '../ui/Palettes.tsx';
 
-const local = !native && ['localhost', '127.0.0.1'].includes(location.hostname);
+const local = ['localhost', '127.0.0.1'].includes(location.hostname);
 const ago = (t: number) => {
   const m = Math.round((Date.now() - t) / 6e4);
   return m < 1
@@ -141,6 +141,10 @@ export function Profile() {
           <b>{days.size}</b>
           <small>{days.size > 1 ? 'jours étudiés' : 'jour étudié'}</small>
         </div>
+        <div>
+          <b>{spell(heard())}</b>
+          <small>d’immersion</small>
+        </div>
       </div>
       <ul className="by">
         {LINES.map((l) => {
@@ -236,25 +240,9 @@ export function Profile() {
           <Palettes />
         </div>
       </div>
-      {!native && (
-        <>
-          <Offline />
-          <h2>Installer sur un téléphone</h2>
-          <Connect />
-        </>
-      )}
-      {native && (
-        <>
-          <h2>Sur ce téléphone</h2>
-          <p>
-            Leçons, examens et voix N5 à N3 sont dans l’application. Les mots N2 et N1 utilisent la voix japonaise
-            d’Android.
-          </p>
-          <button className="ghostb" onClick={() => native?.openVoiceSettings()}>
-            Régler la voix d’Android
-          </button>
-        </>
-      )}
+      <Offline />
+      <h2>Installer sur un téléphone</h2>
+      <Connect />
       <h2>Sources</h2>
       <p className="muted">
         Dictionnaires JMdict et KANJIDIC2 (EDRDG, CC BY-SA 4.0), tracés KanjiVG (CC BY-SA 3.0), listes de mots
@@ -352,45 +340,21 @@ export function SignIn() {
   const [mode, setMode] = useState<'register' | 'login'>('register'),
     [name, setName] = useState(''),
     [pin, setPin] = useState(''),
-    [srv, setSrv] = useState(S.server),
     [err, setErr] = useState(''),
-    [busy, setBusy] = useState(''),
-    [found, setFound] = useState(!native || !!S.server);
-  const search = async () => {
-    setBusy('find');
-    setErr('');
-    try {
-      const u = await nativeCall('discover');
-      setSrv(u);
-      setFound(true);
-    } catch {
-      setErr(
-        'PC introuvable. Vérifiez que le serveur est lancé et que le téléphone est sur le même Wi-Fi, ou saisissez l’adresse affichée sur le PC.',
-      );
-    }
-    setBusy('');
-  };
-  useEffect(() => {
-    if (native && !S.server) search();
-  }, []);
+    [busy, setBusy] = useState(false);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    setBusy('go');
+    setBusy(true);
     setErr('');
-    let u = srv.trim().replace(/\/+$/, '');
-    if (native) {
-      if (!/^https?:\/\//.test(u)) u = 'http://' + u;
-      if (!/:\d+$/.test(u)) u += ':5858';
-    }
     try {
-      await signIn(mode, name, pin, native ? u : undefined);
+      await signIn(mode, name, pin);
       toast('Appareil relié.');
       set({ welcomed: true });
       location.replace('#/profil');
     } catch (x) {
       setErr((x as Error).message);
     }
-    setBusy('');
+    setBusy(false);
   };
   return (
     <div className="page">
@@ -404,28 +368,6 @@ export function SignIn() {
         </button>
       </div>
       <form onSubmit={submit} className="sets">
-        {native && (
-          <>
-            <label>
-              <span>Adresse du PC</span>
-              <input
-                value={srv}
-                placeholder="192.168.1.20:5858"
-                inputMode="url"
-                autoCapitalize="off"
-                required
-                onChange={(e) => setSrv(e.target.value)}
-              />
-            </label>
-            <button type="button" className="ghostb" disabled={!!busy} onClick={search}>
-              {busy === 'find'
-                ? 'Recherche du PC…'
-                : found && srv
-                  ? 'PC trouvé. Chercher à nouveau'
-                  : 'Chercher le PC sur le réseau'}
-            </button>
-          </>
-        )}
         <label>
           <span>Nom</span>
           <input
@@ -454,8 +396,8 @@ export function SignIn() {
             {err}
           </p>
         )}
-        <button className="cta" disabled={!!busy}>
-          {busy === 'go' ? 'Connexion…' : mode === 'login' ? 'Se connecter' : 'Créer le profil'}
+        <button className="cta" disabled={busy}>
+          {busy ? 'Connexion…' : mode === 'login' ? 'Se connecter' : 'Créer le profil'}
         </button>
       </form>
     </div>

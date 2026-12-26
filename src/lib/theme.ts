@@ -1,4 +1,3 @@
-import { native } from './native.ts';
 import { S } from './store.ts';
 
 /** Colour themes, in the order of the settings. Their colours are in styles/palettes.css. */
@@ -20,15 +19,11 @@ export function applyTheme() {
     dark = isDark();
   root.dataset.theme = dark ? 'dark' : 'light';
   root.dataset.palette = PALETTES.some(([id]) => id === S.palette) ? S.palette : 'shu';
-  // The bars around the page take its colours. A canvas turns any way of writing one into #rrggbb.
+  // The bar above the page takes the colour of the sky. A canvas turns any way of writing it into #rrggbb.
   const css = getComputedStyle(root),
     pen = document.createElement('canvas').getContext('2d')!;
-  const [sky, paper, page] = ['--sky1', '--surface', '--bg'].map((k) => {
-    pen.fillStyle = css.getPropertyValue(k).trim();
-    return pen.fillStyle;
-  });
+  pen.fillStyle = css.getPropertyValue('--sky1').trim();
   document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]').forEach((m) => {
-    m.content = sky;
+    m.content = pen.fillStyle as string;
   });
-  native?.setColors(dark, sky, paper, page);
 }

@@ -1,0 +1,324 @@
+# konbini|コンビニで|Au konbini|店|5|A:F:店員[てんいん]|B:M:お客[きゃく]さん*
+~夜[よる]のコンビニです。お客[きゃく]さんがお弁当[べんとう]を買[か]います。|Un konbini, le soir. Un client achète un bento.
+A|いらっしゃいませ。|Bienvenue !
+B|これ、お願[ねが]いします。|Ceci, s'il vous plaît.
+A|お弁当[べんとう]は温[あたた]めますか。|Je vous réchauffe le bento ?
+B|はい、お願[ねが]いします。|Oui, s'il vous plaît.
+A|お箸[はし]は何膳[なんぜん]ですか。|Combien de paires de baguettes ?
+B|一膳[いちぜん]ください。|Une seule.
+A|袋[ふくろ]はいりますか。|Voulez-vous un sac ?
+B|いいえ、大丈夫[だいじょうぶ]です。|Non, ça ira.
+A|六百五十円[ろっぴゃくごじゅうえん]です。|Ça fait six cent cinquante yens.
+B|カードでお願[ねが]いします。|Par carte, s'il vous plaît.
+A|ありがとうございました。|Merci beaucoup.
+?お客[きゃく]さんは何[なに]を買[か]いましたか。|お弁当[べんとう]|お茶[ちゃ]|新聞[しんぶん]
+?お箸[はし]はいくつもらいましたか。|一[ひと]つ|二[ふた]つ|もらいませんでした
+?どうやって払[はら]いましたか。|カードで|お金[かね]で|電話[でんわ]で
+!いらっしゃいませ。|温[あたた]める|袋[ふくろ]|大丈夫[だいじょうぶ]
+
+# eki|駅[えき]はどこですか|Demander son chemin|駅|5|A:F:旅行[りょこう]の人[ひと]*|B:M:町[まち]の人[ひと]
+~旅行[りょこう]の人[ひと]が町[まち]で駅[えき]を探[さが]しています。|Une voyageuse cherche la gare dans la ville.
+A|すみません。駅[えき]はどこですか。|Excusez-moi, où est la gare ?
+B|駅[えき]ですか。この道[みち]をまっすぐ行[い]ってください。|La gare ? Allez tout droit dans cette rue.
+A|まっすぐですね。|Tout droit, c'est ça ?
+B|はい。それから、銀行[ぎんこう]の角[かど]を右[みぎ]に曲[ま]がってください。|Oui. Ensuite, tournez à droite au coin de la banque.
+A|歩[ある]いて何分[なんぷん]ぐらいですか。|C'est à combien de minutes à pied ?
+B|十分[じゅっぷん]ぐらいです。|Environ dix minutes.
+A|すみません、もう一度[いちど]お願[ねが]いします。|Pardon, vous pouvez répéter ?
+B|まっすぐ行[い]って、銀行[ぎんこう]を右[みぎ]です。|Tout droit, puis à droite à la banque.
+A|わかりました。ありがとうございます。|J'ai compris. Merci beaucoup.
+B|いいえ。気[き]をつけて。|De rien. Bonne route.
+?旅行[りょこう]の人[ひと]はどこへ行[い]きたいですか。|駅[えき]|銀行[ぎんこう]|ホテル
+?どこで曲[ま]がりますか。|銀行[ぎんこう]の角[かど]|駅[えき]の前[まえ]|橋[はし]の前[まえ]
+?歩[ある]いて何分[なんぷん]ぐらいですか。|十分[じゅっぷん]|二分[にふん]|三十分[さんじゅっぷん]
+!駅[えき]はどこですか。|曲[ま]がる|まっすぐ|角[かど]
+
+# hajimete|はじめまして|Première rencontre|初|5|A:M:田中[たなか]さん|B:F:アミナさん*
+~日本語[にほんご]の学校[がっこう]です。田中[たなか]さんとアミナさんは初[はじ]めて会[あ]いました。|Dans une école de japonais. Tanaka et Amina se voient pour la première fois.
+A|はじめまして。田中[たなか]です。|Enchanté. Je m'appelle Tanaka.
+B|はじめまして。アミナです。よろしくお願[ねが]いします。|Enchantée. Je m'appelle Amina. Au plaisir de vous connaître.
+A|アミナさんはどちらから来[き]ましたか。|D'où venez-vous, Amina ?
+B|セネガルから来[き]ました。|Je viens du Sénégal.
+A|そうですか。お仕事[しごと]は何[なん]ですか。|Ah oui ? Quel est votre métier ?
+B|学生[がくせい]です。大学[だいがく]で勉強[べんきょう]しています。|Je suis étudiante. J'étudie à l'université.
+A|日本語[にほんご]が上手[じょうず]ですね。|Vous parlez bien japonais.
+B|いいえ、まだまだです。毎日[まいにち]、少[すこ]し勉強[べんきょう]しています。|Non, pas encore. J'étudie un peu chaque jour.
+A|日本[にほん]の食[た]べ物[もの]は好[す]きですか。|Aimez-vous la cuisine japonaise ?
+B|はい、大好[だいす]きです。ラーメンが一番[いちばん]好[す]きです。|Oui, je l'adore. C'est le ramen que je préfère.
+A|じゃ、今度[こんど]一緒[いっしょ]に食[た]べましょう。|Alors, allons en manger ensemble un de ces jours.
+?アミナさんはどこから来[き]ましたか。|セネガル|カナダ|日本[にほん]
+?アミナさんの仕事[しごと]は何[なん]ですか。|学生[がくせい]|先生[せんせい]|医者[いしゃ]
+?アミナさんは何[なに]が一番[いちばん]好[す]きですか。|ラーメン|すし|カレー
+!はじめまして。|学生[がくせい]です。|大好[だいす]き|一緒[いっしょ]
+
+# cafe|カフェで|Au café|茶|5|A:F:店員[てんいん]|B:M:お客[きゃく]さん*
+~静[しず]かなカフェです。外[そと]は雨[あめ]です。|Un café calme. Dehors, il pleut.
+A|いらっしゃいませ。お一人[ひとり]ですか。|Bienvenue. Vous êtes seul ?
+B|はい、一人[ひとり]です。|Oui, je suis seul.
+A|こちらへどうぞ。ご注文[ちゅうもん]は？|Par ici, je vous prie. Vous désirez ?
+B|コーヒーを一[ひと]つください。|Un café, s'il vous plaît.
+A|熱[あつ]いのと冷[つめ]たいのがあります。|Nous en avons du chaud et du froid.
+B|熱[あつ]いのをお願[ねが]いします。それから、ケーキはありますか。|Un chaud, s'il vous plaît. Et puis, avez-vous des gâteaux ?
+A|はい。いちごとチョコレートがあります。|Oui. À la fraise et au chocolat.
+B|じゃ、いちごのケーキをください。|Alors, un gâteau à la fraise.
+A|はい、少々[しょうしょう]お待[ま]ちください。|Bien, un instant s'il vous plaît.
+B|すみません、トイレはどこですか。|Excusez-moi, où sont les toilettes ?
+A|あちらです。|Par là-bas.
+?今日[きょう]の天気[てんき]はどうですか。|雨[あめ]です|晴[は]れです|雪[ゆき]です
+?お客[きゃく]さんは何[なに]を飲[の]みますか。|熱[あつ]いコーヒー|冷[つめ]たいコーヒー|お茶[ちゃ]
+?どのケーキを食[た]べますか。|いちご|チョコレート|食[た]べません
+!トイレはどこですか。|熱[あつ]い|冷[つめ]たい|静[しず]か
+
+# asa|朝[あさ]の家[いえ]|Le matin à la maison|朝|5|A:F:お母[かあ]さん|B:M:けんた*
+~朝[あさ]七時[しちじ]です。けんたはまだ寝[ね]ています。|Il est sept heures du matin. Kenta dort encore.
+A|けんた、おはよう。もう七時[しちじ]よ。|Bonjour, Kenta. Il est déjà sept heures.
+B|おはよう。眠[ねむ]い。|Bonjour. J'ai sommeil.
+A|早[はや]く起[お]きて。朝[あさ]ごはんができたよ。|Lève-toi vite. Le petit déjeuner est prêt.
+B|今日[きょう]の朝[あさ]ごはんは何[なに]？|Qu'est-ce qu'on mange ce matin ?
+A|パンと卵[たまご]よ。牛乳[ぎゅうにゅう]も飲[の]んでね。|Du pain et un œuf. Bois du lait aussi.
+B|いただきます。|Bon appétit.
+A|今日[きょう]は寒[さむ]いから、コートを着[き]てね。|Il fait froid aujourd'hui, alors mets ton manteau.
+B|うん、わかった。あ、バスの時間[じかん]だ。|Oui, d'accord. Ah, c'est l'heure du bus !
+A|傘[かさ]も持[も]って行[い]ってね。|Prends aussi ton parapluie.
+B|はい。いってきます。|Oui. J'y vais.
+A|いってらっしゃい。|Bonne journée.
+?けんたは何時[なんじ]に起[お]きましたか。|七時[しちじ]|六時[ろくじ]|八時[はちじ]
+?朝[あさ]ごはんは何[なん]ですか。|パンと卵[たまご]|ごはんと魚[さかな]|果物[くだもの]
+?けんたは何[なに]で行[い]きますか。|バス|電車[でんしゃ]|自転車[じてんしゃ]
+!いただきます。|行[い]ってきます。|いってらっしゃい。|起[お]きる
+
+# fuku|服[ふく]を買[か]う|Acheter un vêtement|服|5|A:F:店員[てんいん]|B:F:お客[きゃく]さん*
+~デパートです。お客[きゃく]さんがセーターを見[み]ています。|Dans un grand magasin. Une cliente regarde les pulls.
+B|すみません。このセーターはいくらですか。|Excusez-moi, combien coûte ce pull ?
+A|四千円[よんせんえん]です。|Quatre mille yens.
+B|ちょっと高[たか]いですね。|C'est un peu cher.
+A|こちらは二千八百円[にせんはっぴゃくえん]です。|Celui-ci est à deux mille huit cents yens.
+B|いいですね。ほかの色[いろ]はありますか。|Il est bien. Vous l'avez dans d'autres couleurs ?
+A|白[しろ]と青[あお]があります。|Nous avons du blanc et du bleu.
+B|青[あお]いのを見[み]せてください。|Montrez-moi le bleu, s'il vous plaît.
+A|はい、どうぞ。|Le voici.
+B|着[き]てもいいですか。|Je peux l'essayer ?
+A|もちろんです。あちらでどうぞ。|Bien sûr. C'est là-bas.
+B|ちょうどいいです。これをください。|Il me va très bien. Je le prends.
+?お客[きゃく]さんは何[なに]を買[か]いますか。|セーター|シャツ|靴[くつ]
+?いくらのを買[か]いますか。|二千八百円[にせんはっぴゃくえん]|四千円[よんせんえん]|八百円[はっぴゃくえん]
+?何色[なにいろ]を買[か]いますか。|青[あお]|白[しろ]|赤[あか]
+!これをください。|セーター|色[いろ]|高[たか]い
+
+# shumatsu|週末[しゅうまつ]の話[はなし]|Parler du week-end|休|5|A:M:田中[たなか]さん|B:F:アミナさん*
+~月曜日[げつようび]の昼休[ひるやす]みです。二人[ふたり]は週末[しゅうまつ]の話[はなし]をしています。|Lundi, pause de midi. Deux amis parlent de leur week-end.
+A|週末[しゅうまつ]は何[なに]をしましたか。|Qu'avez-vous fait ce week-end ?
+B|土曜日[どようび]に友[とも]だちと海[うみ]へ行[い]きました。|Samedi, je suis allée à la mer avec des amis.
+A|いいですね。天気[てんき]はどうでしたか。|C'est bien. Quel temps faisait-il ?
+B|とてもよかったです。でも、風[かぜ]が強[つよ]かったです。|Très beau. Mais il y avait beaucoup de vent.
+A|泳[およ]ぎましたか。|Vous avez nagé ?
+B|いいえ、水[みず]が冷[つめ]たかったですから。写真[しゃしん]をたくさん撮[と]りました。|Non, l'eau était froide. J'ai pris beaucoup de photos.
+A|日曜日[にちようび]は？|Et dimanche ?
+B|うちで本[ほん]を読[よ]みました。田中[たなか]さんは？|J'ai lu à la maison. Et vous ?
+A|私[わたし]は仕事[しごと]でした。とても疲[つか]れました。|Moi, je travaillais. Je suis très fatigué.
+B|大変[たいへん]でしたね。今日[きょう]は早[はや]く寝[ね]てください。|Ça a dû être dur. Couchez-vous tôt ce soir.
+?アミナさんは土曜日[どようび]にどこへ行[い]きましたか。|海[うみ]|山[やま]|図書館[としょかん]
+?どうして泳[およ]ぎませんでしたか。|水[みず]が冷[つめ]たかったから|雨[あめ]が降[ふ]ったから|時間[じかん]がなかったから
+?田中[たなか]さんは日曜日[にちようび]に何[なに]をしましたか。|仕事[しごと]をしました|本[ほん]を読[よ]みました|写真[しゃしん]を撮[と]りました
+!泳[およ]ぐ|写真[しゃしん]|疲[つか]れる|風[かぜ]
+
+# yoyaku|予約[よやく]の電話[でんわ]|Réserver par téléphone|予|4|A:F:店[みせ]の人[ひと]|B:M:山本[やまもと]さん*
+~山本[やまもと]さんがレストランに電話[でんわ]をかけています。|M. Yamamoto appelle un restaurant.
+A|お電話[でんわ]ありがとうございます。レストランさくらです。|Restaurant Sakura, bonjour, merci de votre appel.
+B|予約[よやく]をしたいんですが。|Je voudrais réserver.
+A|ありがとうございます。いつがよろしいですか。|Merci. Pour quand ?
+B|今週[こんしゅう]の金曜日[きんようび]の夜[よる]七時[しちじ]は空[あ]いていますか。|Auriez-vous de la place ce vendredi soir à sept heures ?
+A|申[もう]し訳[わけ]ございません。七時[しちじ]はもういっぱいです。八時[はちじ]なら空[あ]いております。|Je suis désolée, sept heures est complet. En revanche, huit heures est libre.
+B|じゃあ、八時[はちじ]にお願[ねが]いします。|Alors huit heures, s'il vous plaît.
+A|何名様[なんめいさま]ですか。|Combien serez-vous ?
+B|四人[よにん]です。一人[ひとり]は子[こ]どもです。|Quatre, dont un enfant.
+A|かしこまりました。お名前[なまえ]をお願[ねが]いします。|Très bien. À quel nom ?
+B|山本[やまもと]です。それから、静[しず]かな席[せき]があれば、お願[ねが]いしたいんですが。|Yamamoto. Et si vous aviez une table au calme, ce serait parfait.
+A|では、窓[まど]の近[ちか]くの席[せき]をご用意[ようい]します。|Je vous prépare une table près de la fenêtre.
+B|助[たす]かります。よろしくお願[ねが]いします。|Merci, c'est très aimable.
+?予約[よやく]は何時[なんじ]ですか。|八時[はちじ]|七時[しちじ]|四時[よじ]
+?どうして七時[しちじ]は予約[よやく]できませんでしたか。|席[せき]がなかったから|店[みせ]が休[やす]みだから|子[こ]どもがいるから
+?席[せき]はどこですか。|窓[まど]の近[ちか]く|入[い]り口[ぐち]の前[まえ]|外[そと]
+!何名様[なんめいさま]ですか。|予約[よやく]|席[せき]|用意[ようい]
+
+# byoin|病院[びょういん]で|Chez le médecin|病|4|A:F:先生[せんせい]|B:M:患者[かんじゃ]さん*
+~患者[かんじゃ]さんは昨日[きのう]から具合[ぐあい]が悪[わる]いです。|Le patient ne se sent pas bien depuis hier.
+A|どうしましたか。|Qu'est-ce qui vous arrive ?
+B|昨日[きのう]の夜[よる]から頭[あたま]が痛[いた]くて、熱[ねつ]もあります。|J'ai mal à la tête depuis hier soir, et j'ai de la fièvre.
+A|熱[ねつ]は何度[なんど]ですか。|Combien de fièvre ?
+B|三十八度[さんじゅうはちど]です。|Trente-huit.
+A|のどは痛[いた]いですか。|Avez-vous mal à la gorge ?
+B|はい、少[すこ]し。食[た]べ物[もの]を食[た]べると痛[いた]いです。|Oui, un peu. Ça fait mal quand je mange.
+A|口[くち]を開[あ]けてください。ああ、赤[あか]くなっていますね。風邪[かぜ]でしょう。|Ouvrez la bouche. Ah oui, c'est rouge. C'est sans doute un rhume.
+B|会社[かいしゃ]へ行[い]ってもいいですか。|Est-ce que je peux aller au travail ?
+A|いいえ、二[に]、三日[さんにち]休[やす]んだほうがいいですよ。|Non, il vaut mieux vous reposer deux ou trois jours.
+B|わかりました。お風呂[ふろ]に入[はい]ってもいいですか。|D'accord. Je peux prendre un bain ?
+A|今日[きょう]は入[はい]らないでください。薬[くすり]は一日[いちにち]三回[さんかい]、食事[しょくじ]の後[あと]で飲[の]んでください。|Pas aujourd'hui. Prenez le médicament trois fois par jour, après les repas.
+B|ありがとうございました。|Merci beaucoup.
+A|お大事[だいじ]に。|Soignez-vous bien.
+?いつから具合[ぐあい]が悪[わる]いですか。|昨日[きのう]の夜[よる]から|今日[きょう]の朝[あさ]から|三日前[みっかまえ]から
+?先生[せんせい]は何[なん]と言[い]いましたか。|会社[かいしゃ]を休[やす]んだほうがいい|会社[かいしゃ]へ行[い]ってもいい|お風呂[ふろ]に入[はい]ったほうがいい
+?薬[くすり]はいつ飲[の]みますか。|食事[しょくじ]の後[あと]|食事[しょくじ]の前[まえ]|寝[ね]る前[まえ]
+!お大事[だいじ]に。|熱[ねつ]|薬[くすり]|風邪[かぜ]
+
+# sasou|花火[はなび]に行[い]かない？|Inviter un ami|誘|4|A:F:ゆき|B:M:しょう*
+~夏[なつ]の夕方[ゆうがた]です。ゆきがしょうに電話[でんわ]をしました。|Une fin de journée d'été. Yuki appelle Shō.
+A|もしもし、しょう？今[いま]、大丈夫[だいじょうぶ]？|Allô, Shō ? Je te dérange ?
+B|うん、大丈夫[だいじょうぶ]。どうしたの？|Non, ça va. Qu'est-ce qu'il y a ?
+A|土曜日[どようび]、花火[はなび]を見[み]に行[い]かない？|Samedi, ça te dit d'aller voir le feu d'artifice ?
+B|いいね。でも、昼[ひる]はアルバイトがあるんだ。|Bonne idée. Mais je travaille dans la journée.
+A|花火[はなび]は八時[はちじ]からだから、間[ま]に合[あ]うと思[おも]うよ。|Ça commence à huit heures, tu devrais être à l'heure.
+B|仕事[しごと]は六時[ろくじ]に終[お]わるから、大丈夫[だいじょうぶ]だね。|Je finis à six heures, donc ça ira.
+A|じゃあ、七時[しちじ]に駅[えき]の前[まえ]で会[あ]おう。|Alors, retrouvons-nous à sept heures devant la gare.
+B|わかった。何[なに]か持[も]って行[い]こうか。|D'accord. J'apporte quelque chose ?
+A|飲[の]み物[もの]をお願[ねが]い。私[わたし]はお弁当[べんとう]を作[つく]るね。|À boire, s'il te plaît. Moi, je prépare des bentos.
+B|やった！楽[たの]しみにしてる。|Super ! J'ai hâte d'y être.
+A|雨[あめ]が降[ふ]ったら、また電話[でんわ]するね。|S'il pleut, je te rappelle.
+B|うん、またね。|Oui, à plus.
+?二人[ふたり]は何時[なんじ]に会[あ]いますか。|七時[しちじ]|六時[ろくじ]|八時[はちじ]
+?しょうは何[なに]を持[も]って行[い]きますか。|飲[の]み物[もの]|お弁当[べんとう]|傘[かさ]
+?雨[あめ]が降[ふ]ったらどうしますか。|ゆきが電話[でんわ]します|駅[えき]で待[ま]ちます|二人[ふたり]で映画[えいが]を見[み]ます
+!もしもし。|花火[はなび]|間[ま]に合[あ]う|楽[たの]しみ
+
+# hotel|旅館[りょかん]に着[つ]く|Arriver à l'auberge|宿|4|A:F:旅館[りょかん]の人[ひと]|B:M:お客[きゃく]さん*
+~山[やま]の中[なか]の古[ふる]い旅館[りょかん]です。お客[きゃく]さんが着[つ]きました。|Une vieille auberge en montagne. Un client vient d'arriver.
+A|いらっしゃいませ。遠[とお]いところ、ようこそ。|Bienvenue, et merci d'être venu d'aussi loin.
+B|予約[よやく]したディアロです。|J'ai réservé au nom de Diallo.
+A|ディアロ様[さま]ですね。お待[ま]ちしておりました。二泊[にはく]でよろしいですか。|Monsieur Diallo, nous vous attendions. Deux nuits, c'est bien cela ?
+B|はい、そうです。|Oui, c'est ça.
+A|こちらにお名前[なまえ]とご住所[じゅうしょ]を書[か]いてください。|Écrivez ici votre nom et votre adresse, s'il vous plaît.
+B|ローマ字[じ]でもいいですか。|En lettres latines, ça va ?
+A|はい、結構[けっこう]です。お夕食[ゆうしょく]は六時半[ろくじはん]からです。|Oui, très bien. Le dîner est servi à partir de six heures et demie.
+B|温泉[おんせん]は何時[なんじ]まで入[はい]れますか。|Jusqu'à quelle heure peut-on aller aux bains ?
+A|夜[よる]十一時[じゅういちじ]までです。朝[あさ]は五時[ごじ]から入[はい]れます。|Jusqu'à onze heures du soir. Le matin, c'est ouvert dès cinq heures.
+B|部屋[へや]でインターネットは使[つか]えますか。|Y a-t-il Internet dans la chambre ?
+A|はい、お使[つか]いになれます。では、お部屋[へや]へご案内[あんない]します。靴[くつ]はここで脱[ぬ]いでください。|Oui, tout à fait. Je vous conduis à votre chambre. Merci d'ôter vos chaussures ici.
+?お客[きゃく]さんは何日[なんにち]泊[と]まりますか。|二泊[にはく]|一泊[いっぱく]|三泊[さんぱく]
+?温泉[おんせん]は夜[よる]何時[なんじ]までですか。|十一時[じゅういちじ]|十時[じゅうじ]|六時半[ろくじはん]
+?靴[くつ]はどうしますか。|ここで脱[ぬ]ぎます|部屋[へや]で脱[ぬ]ぎます|はいたまま入[はい]ります
+!案内[あんない]|住所[じゅうしょ]|脱[ぬ]ぐ|泊[と]まる
+
+# wasuremono|忘[わす]れ物[もの]|Un objet oublié|忘|4|A:M:駅員[えきいん]さん|B:F:お客[きゃく]さん*
+~お客[きゃく]さんは電車[でんしゃ]にかばんを忘[わす]れました。駅員[えきいん]さんと話[はな]しています。|Une voyageuse a oublié son sac dans le train. Elle parle avec un agent de la gare.
+B|すみません。電車[でんしゃ]の中[なか]にかばんを忘[わす]れてしまいました。|Excusez-moi. J'ai oublié mon sac dans le train.
+A|どんなかばんですか。|Comment est-il ?
+B|黒[くろ]くて、小[ちい]さいかばんです。|C'est un petit sac noir.
+A|中[なか]に何[なに]が入[はい]っていますか。|Qu'y a-t-il dedans ?
+B|財布[さいふ]と家[いえ]の鍵[かぎ]と本[ほん]が入[はい]っています。|Mon portefeuille, les clés de chez moi et un livre.
+A|何時[なんじ]ごろの電車[でんしゃ]でしたか。|Vers quelle heure était ce train ?
+B|九時二十分[くじにじゅっぷん]ごろです。一番[いちばん]前[まえ]に乗[の]っていました。|Vers neuf heures vingt. J'étais tout à l'avant.
+A|少[すこ]しお待[ま]ちください。次[つぎ]の駅[えき]に聞[き]いてみます。|Un instant. Je me renseigne auprès de la gare suivante.
+B|お願[ねが]いします。|S'il vous plaît.
+A|ありましたよ。終点[しゅうてん]の駅[えき]にあるそうです。|On l'a trouvé. Il paraît qu'il est au terminus.
+B|ああ、よかった。今[いま]から取[と]りに行[い]きます。|Ah, ouf ! Je vais le chercher tout de suite.
+A|名前[なまえ]がわかるものを持[も]って行[い]ってくださいね。|Prenez de quoi prouver votre identité.
+?どんなかばんですか。|小[ちい]さくて黒[くろ]い|大[おお]きくて黒[くろ]い|小[ちい]さくて白[しろ]い
+?かばんの中[なか]に何[なに]がありますか。|財布[さいふ]と鍵[かぎ]と本[ほん]|財布[さいふ]と携帯電話[けいたいでんわ]|鍵[かぎ]と傘[かさ]
+?かばんは今[いま]どこにありますか。|終点[しゅうてん]の駅[えき]|この駅[えき]|電車[でんしゃ]の中[なか]
+!忘[わす]れる|財布[さいふ]|鍵[かぎ]|乗[の]る
+
+# tonari|隣[となり]の人[ひと]|Les nouveaux voisins|隣|4|A:F:林[はやし]さん|B:M:パップさん*
+~パップさんは昨日[きのう]このアパートに引[ひ]っ越[こ]しました。隣[となり]の部屋[へや]へ行[い]きます。|Pape a emménagé hier dans cet immeuble. Il va frapper chez la voisine.
+B|こんにちは。昨日[きのう]、隣[となり]に引[ひ]っ越[こ]してきたパップです。|Bonjour. Je m'appelle Pape, j'ai emménagé à côté hier.
+A|ああ、はじめまして。林[はやし]です。|Ah, enchantée. Je suis Mme Hayashi.
+B|これ、つまらないものですが、どうぞ。|Tenez, ce n'est pas grand-chose.
+A|まあ、ありがとうございます。日本語[にほんご]がお上手[じょうず]ですね。|Oh, merci ! Vous parlez bien japonais.
+B|いえ、まだ勉強中[べんきょうちゅう]です。あの、ごみはいつ出[だ]せばいいですか。|Non, j'apprends encore. Dites-moi, quand faut-il sortir les poubelles ?
+A|燃[も]えるごみは月曜日[げつようび]と木曜日[もくようび]です。朝[あさ]八時[はちじ]までに出[だ]してください。|Les ordures ménagères, le lundi et le jeudi. Sortez-les avant huit heures du matin.
+B|八時[はちじ]までですね。近[ちか]くに安[やす]いスーパーはありますか。|Avant huit heures, d'accord. Y a-t-il un supermarché pas cher dans le coin ?
+A|駅[えき]の裏[うら]にありますよ。夜[よる]行[い]くと、もっと安[やす]くなります。|Derrière la gare. Le soir, c'est encore moins cher.
+B|それはいいことを聞[き]きました。|C'est bon à savoir !
+A|わからないことがあったら、何[なん]でも聞[き]いてくださいね。|S'il y a quoi que ce soit, n'hésitez pas à demander.
+B|ご親切[しんせつ]に、ありがとうございます。|C'est très gentil, merci beaucoup.
+?パップさんはいつ引[ひ]っ越[こ]しましたか。|昨日[きのう]|今日[きょう]|先週[せんしゅう]
+?燃[も]えるごみは何曜日[なんようび]ですか。|月曜日[げつようび]と木曜日[もくようび]|火曜日[かようび]と金曜日[きんようび]|毎日[まいにち]
+?スーパーはどこにありますか。|駅[えき]の裏[うら]|アパートの隣[となり]|学校[がっこう]の前[まえ]
+!隣[となり]|引[ひ]っ越[こ]す|裏[うら]|親切[しんせつ]
+
+# mensetsu|アルバイトの面接[めんせつ]|Entretien pour un petit boulot|接|3|A:M:店長[てんちょう]|B:F:ファトゥさん*
+~ファトゥさんは本屋[ほんや]のアルバイトに応募[おうぼ]しました。今日[きょう]は面接[めんせつ]です。|Fatou a postulé dans une librairie. Aujourd'hui, c'est l'entretien.
+B|失礼[しつれい]します。面接[めんせつ]に参[まい]りましたファトゥと申[もう]します。|Bonjour. Je m'appelle Fatou, je viens pour l'entretien.
+A|どうぞ、おかけください。早速[さっそく]ですが、どうしてこの店[みせ]を選[えら]びましたか。|Asseyez-vous. Entrons dans le vif du sujet : pourquoi avoir choisi notre librairie ?
+B|子[こ]どものころから本[ほん]が好[す]きで、本[ほん]に囲[かこ]まれて働[はたら]きたいと思[おも]ったからです。|J'aime les livres depuis l'enfance, et je voulais travailler entourée de livres.
+A|なるほど。今[いま]までにアルバイトの経験[けいけん]はありますか。|Je vois. Avez-vous déjà travaillé à temps partiel ?
+B|はい。去年[きょねん]、半年間[はんとしかん]、パン屋[や]でレジを担当[たんとう]していました。|Oui. L'an dernier, j'ai tenu la caisse d'une boulangerie pendant six mois.
+A|それは助[たす]かります。週[しゅう]に何日[なんにち]ぐらい働[はたら]けますか。|Ça nous arrange. Combien de jours par semaine pouvez-vous travailler ?
+B|授業[じゅぎょう]があるので、平日[へいじつ]は夕方[ゆうがた]から、週末[しゅうまつ]は一日中[いちにちじゅう]働[はたら]けます。|J'ai des cours : en semaine à partir du soir, et le week-end toute la journée.
+A|本[ほん]は意外[いがい]と重[おも]いですが、大丈夫[だいじょうぶ]ですか。|Les livres sont plus lourds qu'on ne croit. Ça ira ?
+B|はい、体力[たいりょく]には自信[じしん]があります。|Oui, j'ai confiance en ma forme physique.
+A|頼[たの]もしいですね。結果[けっか]は三日以内[みっかいない]に電話[でんわ]でお知[し]らせします。|Voilà qui est rassurant. Vous aurez la réponse par téléphone sous trois jours.
+B|本日[ほんじつ]はお時間[じかん]をいただき、ありがとうございました。|Merci de m'avoir accordé de votre temps.
+?ファトゥさんはどうしてこの店[みせ]を選[えら]びましたか。|本[ほん]が好[す]きだから|家[いえ]から近[ちか]いから|給料[きゅうりょう]がいいから
+?平日[へいじつ]はいつ働[はたら]けますか。|夕方[ゆうがた]から|朝[あさ]だけ|一日中[いちにちじゅう]
+?結果[けっか]はどうやって知[し]らせますか。|電話[でんわ]で|手紙[てがみ]で|メールで
+!経験[けいけん]|応募[おうぼ]|担当[たんとう]|結果[けっか]
+
+# izakaya|居酒屋[いざかや]で|Entre collègues, le soir|酒|3|A:M:先輩[せんぱい]|B:F:後輩[こうはい]*
+~仕事[しごと]の後[あと]、先輩[せんぱい]と後輩[こうはい]が居酒屋[いざかや]に来[き]ました。|Après le travail, deux collègues sont venus dans un izakaya.
+A|今日[きょう]もお疲[つか]れさま。乾杯[かんぱい]！|Bravo pour aujourd'hui. Santé !
+B|乾杯[かんぱい]！お疲[つか]れさまでした。|Santé ! Bonne soirée à vous aussi.
+A|新[あたら]しい仕事[しごと]にはもう慣[な]れた？|Tu t'es habituée à ton nouveau travail ?
+B|少[すこ]しずつ慣[な]れてきました。でも、電話[でんわ]はまだ緊張[きんちょう]します。|Petit à petit. Mais le téléphone me stresse encore.
+A|わかるよ。僕[ぼく]も最初[さいしょ]は名前[なまえ]がなかなか聞[き]き取[と]れなくて、困[こま]ったから。|Je comprends. Au début, moi non plus, je n'arrivais pas à saisir les noms.
+B|先輩[せんぱい]にもそんな時[とき]があったんですか。|Vous aussi, vous êtes passé par là ?
+A|もちろん。間違[まちが]えて部長[ぶちょう]の奥[おく]さんを待[ま]たせたこともあるよ。|Bien sûr. Une fois, par erreur, j'ai fait attendre la femme du directeur.
+B|えっ、本当[ほんとう]ですか。それで、どうなったんですか。|Hein, vraiment ? Et alors ?
+A|すぐに謝[あやま]ったら、笑[わら]って許[ゆる]してくれた。失敗[しっぱい]しても、正直[しょうじき]に言[い]えば大丈夫[だいじょうぶ]。|Je me suis excusé tout de suite et elle m'a pardonné en riant. Même si tu te trompes, il suffit d'être honnête.
+B|なんだか安心[あんしん]しました。明日[あした]からまた頑張[がんば]ります。|Ça me rassure. Je m'y remets dès demain.
+A|その調子[ちょうし]。さあ、好[す]きなものを頼[たの]んで。|Voilà, continue comme ça. Allez, commande ce que tu veux.
+?後輩[こうはい]は何[なに]がまだ緊張[きんちょう]しますか。|電話[でんわ]|会議[かいぎ]|部長[ぶちょう]との食事[しょくじ]
+?先輩[せんぱい]は前[まえ]にどんな失敗[しっぱい]をしましたか。|部長[ぶちょう]の奥[おく]さんを待[ま]たせた|会社[かいしゃ]に遅[おく]れた|大切[たいせつ]な書類[しょるい]をなくした
+?失敗[しっぱい]したら、どうすればいいですか。|正直[しょうじき]に言[い]う|だれにも言[い]わない|会社[かいしゃ]を休[やす]む
+!慣[な]れる|緊張[きんちょう]|謝[あやま]る|失敗[しっぱい]
+
+# okureru|会議[かいぎ]に遅[おく]れる|Prévenir d'un retard|遅|3|A:F:木村[きむら]さん|B:M:セックさん*
+~電車[でんしゃ]が止[と]まってしまいました。セックさんは会社[かいしゃ]に電話[でんわ]をします。|Le train s'est arrêté. M. Seck appelle son bureau.
+A|はい、さくら商事[しょうじ]、木村[きむら]でございます。|Sakura Shōji, Kimura à l'appareil.
+B|おはようございます、セックです。申[もう]し訳[わけ]ありません、少[すこ]し遅[おく]れそうです。|Bonjour, c'est Seck. Je suis désolé, je crois que je vais être en retard.
+A|どうしたんですか。|Que se passe-t-il ?
+B|信号[しんごう]の故障[こしょう]で電車[でんしゃ]が止[と]まっていて、いつ動[うご]くかわからないんです。|Le train est arrêté à cause d'une panne de signal, et on ne sait pas quand il repartira.
+A|それは大変[たいへん]ですね。十時[じゅうじ]の会議[かいぎ]には間[ま]に合[あ]いそうですか。|Quelle histoire. Vous pensez arriver pour la réunion de dix heures ?
+B|難[むずか]しいと思[おも]います。先[さき]に始[はじ]めていただけないでしょうか。|Ça me paraît difficile. Pourriez-vous commencer sans moi ?
+A|わかりました。資料[しりょう]はどこにありますか。|D'accord. Où sont les documents ?
+B|私[わたし]の机[つくえ]の上[うえ]に、人数分[にんずうぶん]コピーして置[お]いてあります。|Sur mon bureau, j'ai déjà fait une copie pour chacun.
+A|さすがですね。では、私[わたし]が配[くば]っておきます。|Ça ne m'étonne pas de vous. Je vais les distribuer, alors.
+B|ご迷惑[めいわく]をおかけして、すみません。電車[でんしゃ]が動[うご]いたら、すぐに連絡[れんらく]します。|Désolé pour le dérangement. Je vous préviens dès que le train repart.
+A|慌[あわ]てなくていいですから、気[き]をつけて来[き]てください。|Ne vous pressez pas, et faites attention à vous en venant.
+?電車[でんしゃ]はどうして止[と]まりましたか。|信号[しんごう]の故障[こしょう]|大雪[おおゆき]|事故[じこ]
+?会議[かいぎ]はどうなりますか。|先[さき]に始[はじ]める|明日[あした]にする|セックさんを待[ま]つ
+?資料[しりょう]はどこにありますか。|セックさんの机[つくえ]の上[うえ]|会議室[かいぎしつ]の中[なか]|セックさんのかばんの中[なか]
+!遅[おく]れる|故障[こしょう]|資料[しりょう]|連絡[れんらく]
+
+# biyoin|美容院[びよういん]で|Chez le coiffeur|髪|3|A:F:美容師[びようし]さん|B:F:お客[きゃく]さん*
+~お客[きゃく]さんは長[なが]い髪[かみ]を切[き]りに来[き]ました。|Une cliente aux cheveux longs est venue se les faire couper.
+A|今日[きょう]はどうなさいますか。|Qu'est-ce qu'on fait aujourd'hui ?
+B|暑[あつ]くなってきたので、思[おも]い切[き]って短[みじか]くしたいんです。|Il commence à faire chaud, alors je me lance : je les veux courts.
+A|いいですね。どのぐらい切[き]りましょうか。|Très bien. On coupe jusqu'où ?
+B|肩[かた]に届[とど]かないぐらいでお願[ねが]いします。|Au-dessus des épaules, s'il vous plaît.
+A|前髪[まえがみ]はどうしますか。|Et la frange ?
+B|前髪[まえがみ]は伸[の]ばしているので、そのままで結構[けっこう]です。|Je la laisse pousser, donc on n'y touche pas.
+A|かしこまりました。普段[ふだん]、朝[あさ]の準備[じゅんび]に時間[じかん]をかけるほうですか。|Très bien. Le matin, vous prenez le temps de vous coiffer ?
+B|いいえ、ぎりぎりまで寝[ね]ているので、五分[ごふん]で終[お]わる髪型[かみがた]がいいです。|Non, je dors jusqu'à la dernière minute. Il me faut une coiffure prête en cinq minutes.
+A|では、乾[かわ]かすだけで形[かたち]が決[き]まるように切[き]りますね。|Alors je vais les couper pour qu'ils tombent bien juste en séchant.
+B|わあ、軽[かる]い！別[べつ]の人[ひと]みたいです。|Oh, que c'est léger ! On dirait quelqu'un d'autre.
+A|とてもよくお似合[にあ]いですよ。|Ça vous va très bien.
+?お客[きゃく]さんはどうして髪[かみ]を短[みじか]くしますか。|暑[あつ]くなってきたから|仕事[しごと]が変[か]わったから|友[とも]だちに言[い]われたから
+?前髪[まえがみ]はどうしますか。|切[き]らない|短[みじか]くする|色[いろ]を変[か]える
+?どんな髪型[かみがた]がいいですか。|準備[じゅんび]が早[はや]く終[お]わる髪型[かみがた]|時間[じかん]をかける髪型[かみがた]|長[なが]い髪型[かみがた]
+!髪[かみ]|短[みじか]い|準備[じゅんび]|似合[にあ]う
+
+# rajio|朝[あさ]のラジオ|La radio du matin|放|3|A:F:アナウンサー*|B:M:リポーター
+~台所[だいどころ]のラジオから、朝[あさ]のニュースが聞[き]こえます。|Dans la cuisine, la radio donne les nouvelles du matin.
+A|おはようございます。十月五日[じゅうがついつか]、木曜日[もくようび]、朝[あさ]のニュースです。|Bonjour. Nous sommes le jeudi cinq octobre, voici les informations du matin.
+A|まずは天気[てんき]です。台風[たいふう]が近[ちか]づいているため、午後[ごご]から雨[あめ]と風[かぜ]が強[つよ]くなるでしょう。|D'abord, la météo. Un typhon approche : la pluie et le vent se renforceront dans l'après-midi.
+A|海[うみ]の近[ちか]くにいる方[かた]は、十分[じゅうぶん]ご注意[ちゅうい]ください。駅前[えきまえ]の様子[ようす]を聞[き]いてみましょう。|Si vous êtes près de la mer, soyez très prudents. Voyons la situation devant la gare.
+B|はい、駅前[えきまえ]です。今[いま]のところ、雨[あめ]は降[ふ]っていませんが、傘[かさ]を持[も]っている人[ひと]が目立[めだ]ちます。|Oui, je suis devant la gare. Il ne pleut pas pour l'instant, mais on voit beaucoup de parapluies.
+A|電車[でんしゃ]は動[うご]いていますか。|Les trains circulent-ils ?
+B|現在[げんざい]はいつも通[どお]り動[うご]いています。ただし、午後[ごご]三時[さんじ]から本数[ほんすう]を減[へ]らすそうです。|Pour le moment, oui, normalement. Mais il y en aura moins à partir de quinze heures.
+A|早[はや]めに帰[かえ]ったほうがよさそうですね。|Mieux vaut donc rentrer tôt.
+B|そうですね。すでに午後[ごご]の授業[じゅぎょう]を中止[ちゅうし]した学校[がっこう]もあります。|En effet. Certaines écoles ont déjà annulé les cours de l'après-midi.
+A|ありがとうございました。新[あたら]しい情報[じょうほう]が入[はい]り次第[しだい]、お伝[つた]えします。|Merci. Nous vous informerons dès que nous en saurons plus.
+?午後[ごご]の天気[てんき]はどうなりますか。|雨[あめ]と風[かぜ]が強[つよ]くなる|晴[は]れる|雪[ゆき]が降[ふ]る
+?今[いま]、電車[でんしゃ]はどうですか。|いつも通[どお]り動[うご]いている|全部[ぜんぶ]止[と]まっている|少[すこ]し遅[おく]れている
+?学校[がっこう]について何[なん]と言[い]いましたか。|午後[ごご]の授業[じゅぎょう]をやめた学校[がっこう]がある|全部[ぜんぶ]の学校[がっこう]が休[やす]みだ|朝[あさ]の授業[じゅぎょう]が始[はじ]まらない
+!台風[たいふう]|注意[ちゅうい]|情報[じょうほう]|減[へ]らす

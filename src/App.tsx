@@ -6,6 +6,7 @@ import { go } from './lib/util.ts';
 import { Exam, ExamHome } from './screens/Exam.tsx';
 import { Expression, Expressions, Series, Theme } from './screens/Expressions.tsx';
 import { Home, Welcome } from './screens/Home.tsx';
+import { Bath, Immersion, Immersions } from './screens/Immersion.tsx';
 import { AlikePage, AlikeTest, RulePage, RuleTest } from './screens/KanaRules.tsx';
 import { Kanas, KanaSeries } from './screens/Kanas.tsx';
 import { Kanjis, KanjiSeries } from './screens/Kanjis.tsx';
@@ -47,6 +48,7 @@ const SCREENS: Record<string, (b: string, c: string) => ReactNode> = {
   verbe: (b) => <VerbPage key={b} jp={b} />,
   forme: (b) => <FormPage key={b} id={b} />,
   exercice: (b) => <Drill key={b} id={b} />,
+  immersion: (b, c) => (c ? <Bath key={c} of={c} /> : b ? <Immersion key={b} id={b} /> : <Immersions />),
   reviser: () => <ReviewHome />,
   examen: () => <ExamHome />,
   chercher: () => <Search />,

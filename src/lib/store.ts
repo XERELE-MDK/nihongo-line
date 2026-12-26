@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from 'react';
 import { next, isDue, dayOf, trackMiss } from './fsrs.ts';
-import { native, nativeCall } from './native.ts';
 import type { JournalEvent, LineId, Memory } from './types.ts';
 
 // ---------- settings
@@ -16,7 +15,6 @@ export interface Settings {
   cards: 'read' | 'mix' | 'listen';
   typing: boolean;
   rate: number;
-  server: string;
   token: string;
   user: string;
   cursor: number;
@@ -36,7 +34,6 @@ const DEF: Settings = {
   cards: 'mix',
   typing: true,
   rate: 1,
-  server: '',
   token: '',
   user: '',
   cursor: 0,
@@ -75,6 +72,9 @@ export const cards = new Map<string, Memory>(),
   days = new Map<number, number>(),
   misses = new Map<string, number>(),
   favs = new Set<string>();
+let listened = 0;
+/** Seconds of immersion. */
+export const heard = () => listened;
 const open = () =>
   new Promise<IDBDatabase>((ok, no) => {
     const r = indexedDB.open('jap', 1);
@@ -97,6 +97,7 @@ function rebuild() {
   days.clear();
   misses.clear();
   favs.clear();
+  listened = 0;
   for (const e of [...events.values()].sort(byTime)) apply(e);
 }
 function apply(e: JournalEvent) {
@@ -107,8 +108,10 @@ function apply(e: JournalEvent) {
   } // not study time
   if (e.k === 'r') cards.set(e.c!, next(cards.get(e.c!), e.g!, e.t));
   if (e.k === 'r' || e.k === 'p') trackMiss(misses, e as { c: string; g: number; t: number; p?: number });
-  if (e.k === 's') done.add(e.s!);
-  else if (e.k === 'x') exams.push(e);
+  if (e.k === 's') {
+    done.add(e.s!);
+    if (e.s!.startsWith('I-')) listened += Math.min(Math.max(e.n ?? 0, 0), 14400);
+  } else if (e.k === 'x') exams.push(e);
   const d = dayOf(e.t);
   days.set(d, (days.get(d) || 0) + 1);
 }
@@ -159,7 +162,6 @@ export function streak() {
 }
 
 // ---------- talking to the PC
-export const base = () => (native ? S.server : '');
 /** The PC answered, but said no. */
 export class Refused extends Error {
   status: number;
@@ -168,41 +170,22 @@ export class Refused extends Error {
     this.status = status;
   }
 }
-export async function request<T>(path: string, body?: unknown, server = base()): Promise<T> {
-  if (native && !server) throw new Error('Aucun PC associé.');
+export async function request<T>(path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = {
     'content-type': 'application/json',
     ...(S.token ? { authorization: 'Bearer ' + S.token } : {}),
   };
-  let status: number, text: string;
-  if (native)
-    ({ status, text } = await nativeCall(
-      'http',
-      body ? 'POST' : 'GET',
-      server + path,
-      JSON.stringify(headers),
-      body ? JSON.stringify(body) : '',
-    ));
-  else {
-    const r = await fetch(path, {
-      method: body ? 'POST' : 'GET',
-      headers,
-      body: body ? JSON.stringify(body) : undefined,
-    }).catch(() => {
-      throw new Error('Le PC ne répond pas.');
-    });
-    status = r.status;
-    text = await r.text();
-  }
-  let j;
-  try {
-    j = JSON.parse(text);
-  } catch {
+  const r = await fetch(path, {
+    method: body ? 'POST' : 'GET',
+    headers,
+    body: body ? JSON.stringify(body) : undefined,
+  }).catch(() => {
     throw new Error('Le PC ne répond pas.');
-  }
-  if (status !== 200) {
-    throw new Refused(j.error || 'Le PC a refusé la demande.', status);
-  }
+  });
+  const j = await r.json().catch(() => {
+    throw new Error('Le PC ne répond pas.');
+  });
+  if (r.status !== 200) throw new Refused(j.error || 'Le PC a refusé la demande.', r.status);
   return j;
 }
 let running: Promise<void> | null = null;
@@ -247,10 +230,10 @@ async function doSync() {
   }
 }
 /** Attach this device to a profile. What was studied before signing in is kept and sent. */
-export async function signIn(mode: 'register' | 'login', name: string, pin: string, server?: string) {
-  const r = await request<{ token: string; name: string }>('/api/' + mode, { name, pin }, server ?? base());
+export async function signIn(mode: 'register' | 'login', name: string, pin: string) {
+  const r = await request<{ token: string; name: string }>('/api/' + mode, { name, pin });
   await resend();
-  set({ token: r.token, user: r.name, cursor: 0, ...(server ? { server } : {}) });
+  set({ token: r.token, user: r.name, cursor: 0 });
   await sync();
 }
 export async function signOut() {

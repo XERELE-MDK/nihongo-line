@@ -140,11 +140,15 @@ export const Progress = ({ v }: { v: number }) => (
 /** Answer panel at the foot of a question. */
 export const Feedback = ({
   ok,
+  title = ok ? 'Exact !' : 'Pas encore',
   note,
+  next = 'Continuer',
   onNext,
   btn,
 }: {
   ok: boolean;
+  title?: string;
+  next?: string;
   note?: string | false;
   onNext: () => void;
   btn?: Ref<HTMLButtonElement>;
@@ -158,16 +162,14 @@ export const Feedback = ({
     <div className="-mt-1 flex items-center gap-3" role="status">
       <Kippu mood={ok ? 'happy' : 'sad'} s={62} />
       <div>
-        <b className={`block font-hd text-[23px] leading-tight font-bold ${ok ? 'text-good' : 'text-bad'}`}>
-          {ok ? 'Exact !' : 'Pas encore'}
-        </b>
+        <b className={`block font-hd text-[23px] leading-tight font-bold ${ok ? 'text-good' : 'text-bad'}`}>{title}</b>
         <p className="text-base leading-tight">
           {note || (ok ? 'Bien joué, on continue.' : 'La bonne réponse est affichée au-dessus.')}
         </p>
       </div>
     </div>
     <button className={`cta ${ok ? 'sure' : ''}`} ref={btn} onClick={onNext}>
-      Continuer
+      {next}
     </button>
   </motion.footer>
 );

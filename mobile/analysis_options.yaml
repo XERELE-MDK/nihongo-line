@@ -1,0 +1,12 @@
+include: package:flutter_lints/flutter.yaml
+
+formatter:
+  page_width: 200
+
+linter:
+  rules:
+    curly_braces_in_flow_control_structures: false
+    non_constant_identifier_names: false
+    constant_identifier_names: false
+    avoid_renaming_method_parameters: false
+    sort_child_properties_last: false

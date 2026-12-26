@@ -1,0 +1,38 @@
+name: nihongo_line
+description: Japanese flashcards, lessons and immersion sessions. Client of the Nihongo Line server.
+publish_to: none
+version: 3.0.0+14
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  ffi: ^2.2.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: fonts/Nunito-Regular.ttf
+        - asset: fonts/Nunito-Bold.ttf
+          weight: 700
+    - family: Baloo
+      fonts:
+        - asset: fonts/Baloo2-Bold.ttf
+          weight: 700
+        - asset: fonts/Baloo2-ExtraBold.ttf
+          weight: 800
+    - family: Zen
+      fonts:
+        - asset: fonts/zen-Medium.ttf
+          weight: 500
+        - asset: fonts/zen-Bold.ttf
+          weight: 700

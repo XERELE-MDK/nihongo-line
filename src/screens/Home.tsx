@@ -7,6 +7,7 @@ import type { LineId, Part, StationInfo } from '../lib/types.ts';
 import { go, pl } from '../lib/util.ts';
 import { Badge, Bubble, Icon, Kippu, Noren, Scene, Seal } from '../ui/parts.tsx';
 import { Pile } from './Expressions.tsx';
+import { NextScene } from './Immersion.tsx';
 import { NextKana } from './Kanas.tsx';
 import { NextKanji } from './Kanjis.tsx';
 import { NextWords } from './Words.tsx';
@@ -191,6 +192,7 @@ export function Home() {
               <Pile />
             </>
           )}
+          <NextScene />
           {S.level === 'K' ? (
             <NextKana />
           ) : (
