@@ -16,6 +16,7 @@ import { Kanji, Search, Word } from './screens/Search.tsx';
 import { Radicals, RadicalSeries } from './screens/Radicals.tsx';
 import { RadicalPage, Structure } from './screens/Structure.tsx';
 import { Videos } from './screens/Videos.tsx';
+import { Words, WordSeries } from './screens/Words.tsx';
 import { Drill, FormPage, Topic, VerbPage, Verbs } from './screens/Verbs.tsx';
 
 const TABS = [
@@ -35,6 +36,8 @@ const SCREENS: Record<string, (b: string, c: string) => ReactNode> = {
   confondre: (b, c) => (c ? <AlikeTest key={b} s={b} /> : <AlikePage key={b} s={b} />),
   kanjis: (b = '', c) => <Kanjis key={b + c} id={b} all={c === 'tous'} />,
   'serie-kanji': (b, c) => <KanjiSeries key={b + c} id={b} step={c} />,
+  mots: (b = '', c) => <Words key={b + c} id={b} all={c === 'tous'} />,
+  'serie-mots': (b, c) => <WordSeries key={b + c} id={b} step={c} />,
   structure: () => <Structure />,
   radicaux: (b) => <Radicals key={b} id={b} />,
   'serie-radicaux': (b, c) => <RadicalSeries key={b + c} id={b} step={c} />,
@@ -106,7 +109,7 @@ export function App() {
     return () => removeEventListener('hashchange', move);
   }, []);
   const known = a in SCREENS ? a : '',
-    at = ['kana', 'kanjis', 'verbes'].includes(known) ? 'expressions' : known, // one tab for all kinds of cards
+    at = ['mots', 'kana', 'kanjis', 'verbes'].includes(known) ? 'expressions' : known, // one tab for all kinds of cards
     tab = TABS.some(([p]) => p === at);
   return (
     <MotionConfig reducedMotion="user">

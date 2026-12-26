@@ -39,6 +39,7 @@ import {
   Voices,
 } from '../ui/parts.tsx';
 import { Watch } from '../ui/Watch.tsx';
+import { Example } from '../ui/WordFlash.tsx';
 import { SEAL } from './Home.tsx';
 
 const findStation = (id: string) => {
@@ -307,6 +308,7 @@ const WordCard = ({ w, line }: { w: Word; line: LineId }) => (
         </div>
       )}
     </Sign>
+    <Example w={w} className="panel px-4 py-3" />
     {!!w.en && <English />}
   </>
 );

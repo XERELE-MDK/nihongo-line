@@ -1,14 +1,15 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { canSay, play, stopAudio } from '../lib/audio.ts';
-import { D, isExpr, isGrammar, isKana, isKanji, isRadicalCard, isWord, lineOf } from '../lib/data.ts';
+import { D, isExpr, isGrammar, isKana, isKanji, isRadicalCard, isWord } from '../lib/data.ts';
 import { dayOf, ivLabel, next } from '../lib/fsrs.ts';
-import { KANJI_STEPS, RADICAL_STEPS, STEPS } from '../lib/series.ts';
+import { KANJI_STEPS, RADICAL_STEPS, STEPS, WORD_STEPS } from '../lib/series.ts';
 import { cards, due, favs, misses, review, S, useStore } from '../lib/store.ts';
 import type { Step } from '../lib/types.ts';
 import { go, pl } from '../lib/util.ts';
 import { Flash, type FlashHandle } from '../ui/Flash.tsx';
 import { KanjiFlash, wordFor } from '../ui/KanjiFlash.tsx';
 import { RadicalFlash } from '../ui/RadicalFlash.tsx';
+import { WordFlash } from '../ui/WordFlash.tsx';
 import { Bubble, Fav, Icon, J, Kippu, RunBar, Say, Seal, Sign, Top } from '../ui/parts.tsx';
 import { Aids } from '../ui/Show.tsx';
 
@@ -143,12 +144,11 @@ export function Cards() {
   const expr = x && isExpr(x) ? x : null,
     kanji = x && isKanji(x) ? x : null,
     rad = x && isRadicalCard(x) ? x : null,
-    flash = expr ?? kanji ?? rad,
+    vocab = x && isWord(x) ? x : null,
+    flash = expr ?? kanji ?? rad ?? vocab,
     turn = (1 + (visits % 3)) as Step,
     step: Step = kanji || rad ? turn : S.cards === 'listen' ? 2 : S.cards === 'read' ? 1 : turn;
-  const listen = expr
-    ? step === 2
-    : !!x && isWord(x) && (S.cards === 'listen' || (S.cards === 'mix' && visits % 3 === 2));
+  const listen = (expr || vocab) && step === 2;
   const example = x && isGrammar(x) ? x.e[visits % x.e.length] : null;
   const word = kanji && step === 2 ? wordFor(kanji) : null; // only the reading step says it aloud
   const voice =
@@ -216,14 +216,18 @@ export function Cards() {
       {flash ? (
         <>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <h1 className="ask">{(kanji ? KANJI_STEPS : rad ? RADICAL_STEPS : STEPS)[step].ask}</h1>
-            {(expr || (kanji && step !== 3)) && <Aids />}
+            <h1 className="ask">
+              {(kanji ? KANJI_STEPS : rad ? RADICAL_STEPS : vocab ? WORD_STEPS : STEPS)[step].ask}
+            </h1>
+            {(expr || vocab || (kanji && step !== 3)) && <Aids />}
           </div>
           <Fragment key={i}>
             {expr ? (
               <Flash x={expr} step={step} {...face} />
             ) : kanji ? (
               <KanjiFlash x={kanji} step={step} {...face} />
+            ) : vocab ? (
+              <WordFlash w={vocab} step={step} {...face} />
             ) : (
               <RadicalFlash x={rad!} step={step} {...face} />
             )}
@@ -246,13 +250,6 @@ export function Cards() {
               </div>
               {open && <p className="muted">{x.x}</p>}
             </>
-          ) : listen && !open && voice ? (
-            <>
-              <h2 className="ask">Écoutez et retrouvez le sens</h2>
-              <div className="hear">
-                <Say big {...voice} />
-              </div>
-            </>
           ) : isKana(x) ? (
             <Sign line="K" jp={x.c} hide={!open} ro={x.ro}>
               {open && voice && (
@@ -261,24 +258,7 @@ export function Cards() {
                 </div>
               )}
             </Sign>
-          ) : (
-            isWord(x) && (
-              <Sign
-                line={lineOf(x)}
-                jp={x.jp}
-                hide={!open}
-                kana={x.kana !== x.jp && x.kana}
-                ro={S.romaji && x.ro}
-                fr={x.fr}
-              >
-                {open && voice && (
-                  <div className="tools">
-                    <Say big {...voice} />
-                  </div>
-                )}
-              </Sign>
-            )
-          )}
+          ) : null}
         </div>
       )}
       <footer className="foot">

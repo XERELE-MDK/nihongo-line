@@ -1,6 +1,7 @@
 import { D } from '../lib/data.ts';
 import { formById, lessonOf } from '../lib/guide.ts';
 import { leave, useReturn } from '../lib/scroll.ts';
+import { wordDeck } from '../lib/series.ts';
 import { CHANNEL, COURSE, TERMS, type Video } from '../lib/videos.ts';
 import { Bar, Bubble, Icon, J, Seal } from '../ui/parts.tsx';
 import { Out, VideoRow } from '../ui/Watch.tsx';
@@ -10,6 +11,7 @@ function here({ on: [x] }: Video): string | undefined {
   if (!x) return;
   if (x === 'alike') return '#/confondre/hiragana';
   if (D.rules.some((r) => r.id === x)) return '#/regle/' + x;
+  if (wordDeck(x)) return '#/mots/' + x;
   if (x === 'groupes') return '#/verbes/' + x;
   return formById(x as never) ? '#/forme/' + x : lessonOf(x);
 }

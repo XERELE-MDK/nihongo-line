@@ -51,7 +51,7 @@ test('look-alikes: every sign has a drawing, and the coloured strokes exist in i
 
 // ---------- videos
 test('videos: well-formed addresses, no double, and each one leads to a lesson that exists', () => {
-  const all = COURSE.flatMap(c => c.v), known = new Set(['alike', 'groupes', ...core.rules.map(r => r.id), ...core.grammar.map(g => g.id), ...guide.forms.map(f => f.id)]);
+  const all = COURSE.flatMap(c => c.v), known = new Set(['alike', 'groupes', ...core.decks.map(d => d.id), ...Object.entries(core.lines).flatMap(([l, L]) => L.map((x, i) => `${l}-${i + 1}`)), ...core.rules.map(r => r.id), ...core.grammar.map(g => g.id), ...guide.forms.map(f => f.id)]);
   assert.equal(new Set(all.map(v => v.id)).size, all.length);
   for (const v of all) { assert.match(watchUrl(v), /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/); assert.ok(v.s > 60); for (const x of v.on) assert.ok(known.has(x), v.t + x); }
   const title = id => core.grammar.find(g => g.id === id).t;

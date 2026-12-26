@@ -7,28 +7,7 @@ SRC=ROOT/'content/src'; OUT=ROOT/'public/data'; random.seed(7)
 KJ=re.compile(r'[一-龯々]'); RUBY=re.compile(r'((?:[一-龯々〆ヶ]|か(?=月\[))+)\[([^\]]+)\]')
 warn=[]
 # ---------- romaji
-B=dict(zip('あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽゔぁぃぅぇぉ',
- 'a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa o n ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po vu a i u e o'.split()))
-def hira(s): return ''.join(chr(ord(c)-96) if 'ァ'<=c<='ヶ' else c for c in s)
-def romaji(s, verb=False):
-    s=hira(s); o=''; i=0
-    while i<len(s):
-        c=s[i]; n=s[i+1:i+2]
-        if c=='っ':
-            t=romaji(s[i+1:i+3])[:1]; o+= 't' if s[i+1:i+2]=='ち' else t; i+=1; continue
-        if c=='ー': o+= '\u0304' if o and o[-1] in 'aiueo' else ''; i+=1; continue
-        if n and n in 'ゃゅょ' and c in B:
-            b=B[c]; v={'ゃ':'a','ゅ':'u','ょ':'o'}[n]
-            o+= (b[:-1]+v) if b in('shi','chi','ji') else b[:-1]+'y'+v; i+=2; continue
-        if n and n in 'ぁぃぅぇぉ' and c in B:
-            o+= B[c][:-1]+('w' if c=='う' else '')+B[n]; i+=2; continue
-        if c=='ん' and n and n in 'あいうえおやゆよ': o+="n'"; i+=1; continue
-        o+=B.get(c,c); i+=1
-    tail=''
-    if verb and s.endswith('う'): o,tail=o[:-1],'u'
-    o=o.replace('ou','ō').replace('oo','ō').replace('uu','ū')+tail
-    import unicodedata; return unicodedata.normalize('NFC',o)
-def rom(e,r): return romaji(r, bool(KJ.search(e)) and e.endswith('う'))
+from romaji import B, hira, romaji, romaji_of as rom
 def plain(s): return RUBY.sub(r'\1',s)
 def kana_of(s): return RUBY.sub(r'\2',s)
 # ---------- audio
@@ -49,12 +28,13 @@ for w in json.load(open(next(RAW.glob('x_jmdict-examples-eng/*.json'))))['words'
         for r in w['kana']:
             if '*' in r['appliesToKanji'] or k['text'] in r['appliesToKanji']: READ.setdefault(k['text'],set()).add(r['text'])
 KD=json.load(open(RAW/'kanji.json'))
-FIX={'楽む':'楽しむ','終る':'終わる','曲る':'曲がる','真中':'真ん中','御飯':'ご飯','朝御飯':'朝ご飯','昼御飯':'昼ご飯','晩御飯':'晩ご飯','落す':'落とす','ラジオカセ':'ラジカセ'}
+FIX={'楽む':'楽しむ','終る':'終わる','曲る':'曲がる','真中':'真ん中','御飯':'ご飯','朝御飯':'朝ご飯','昼御飯':'昼ご飯','晩御飯':'晩ご飯','落す':'落とす','ラジオカセ':'ラジカセ','落る':'落ちる','堅':'固い'}
 def clean(e,r):
     e=re.sub(r'[(（].*?[)）]','',e); r=re.sub(r'[(（].*?[)）]','',r)
     e=re.split(r'[;；、/]',e)[0].strip().strip('～'); r=re.split(r'[;；、/]',r)[0].strip().strip('～')
     if r.endswith('する') and not e.endswith('する') and len(r)>2: r=r[:-2]
     e=FIX.get(e,e)
+    if (e,r)==('下る','さがる'): e='下がる'
     if e=='お金持ち': r='おかねもち'
     if e=='ラジカセ': r=e
     if e=='いただく': r=e
@@ -180,6 +160,10 @@ from build_expressions import themes as read_themes
 themes=read_themes(tts)
 from build_kana_rules import rules as read_rules
 rules=read_rules(tts)
+# ---------- examples and word themes: last, so that no word changes its number
+core={'words':words,'grammar':grammar,'themes':themes}
+from build_words import apply as add_words
+add_words(core,tts); words=core['words']
 # ---------- exams
 mix=[]
 SIM=['日目白百自','人入八','大太犬天','木本休体','土士王上','千干午牛','見貝員買','話語読詩','聞間問開閉','会合今','待持時特','東車乗','右石古左','母毎海','学字','名各夕','書事','来米','雨電雪','先生','水氷永','食飲飯館','新親','安女姉妹','少小','友反','早朝','国図園','外多','男町田','行待','高京','川州','長髪','前後','駅験','近遠送','兄弟','父母','手毛','足走起','思悪','火災','山出','力刀','銀鉄','作昨','度広店','明朝','赤青黒','春夏秋冬','着差','写号','肉内','週道','薬楽','野里','病院','歌','何同']
@@ -271,7 +255,7 @@ for n in (5,4):
     print(n,{k:len(v) for k,v in E.items()})
 # ---------- write
 def dump(name,o): (OUT/name).write_text(json.dumps(o,ensure_ascii=False,separators=(',',':')))
-dump('core.json',{'words':words,'kana':kana,'grammar':grammar,'themes':themes,'rules':rules,'lines':{'K':KS,**{f'N{n}':lines[n] for n in lines}}})
+dump('core.json',{'words':words,'kana':kana,'grammar':grammar,'themes':themes,'rules':rules,'ex':core['ex'],'decks':core['decks'],'lines':{'K':KS,**{f'N{n}':lines[n] for n in lines}}})
 dump('kanji.json',kanji); dump('exams.json',{f'N{n}':exams[n] for n in exams})
 (ROOT/'content/audio-jobs.json').write_text(json.dumps({'jobs':jobs,'mix':mix},ensure_ascii=False))
 print('mots',len(words),'fallback EN',sum(w[7] for w in words),'kanji',len(kanji),'kanji EN',sum('en' in k for k in kanji.values()),'audio',len(jobs),'mix',len(mix))

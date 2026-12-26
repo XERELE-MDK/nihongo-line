@@ -7,6 +7,7 @@ import { cards, review, S, useStore } from '../lib/store.ts';
 import type { Expr, LineId, Word as WordInfo } from '../lib/types.ts';
 import { fold, go, toast } from '../lib/util.ts';
 import { Badge, Bar, Bubble, Fav, Sign, Strokes, Top, Voices } from '../ui/parts.tsx';
+import { Example } from '../ui/WordFlash.tsx';
 import { List } from './Expressions.tsx';
 import { English, KanjiCard, WordRow } from './Lesson.tsx';
 
@@ -179,6 +180,11 @@ export function Word({ id }: { id: number }) {
         <Voices a={w.a} t={w.kana} />
       </Sign>
       {!!w.en && <English />}
+      {w.ex && (
+        <div className="panel px-4 py-3">
+          <Example w={w} />
+        </div>
+      )}
       <Add k={w.key} />
       {verbByName(w.jp) && (
         <button className="ghostb" onClick={() => go('#/verbe/' + w.jp)}>

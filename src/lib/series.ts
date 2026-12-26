@@ -2,7 +2,19 @@ import type { CSSProperties } from 'react';
 import { D } from './data.ts';
 import { cards, done, S } from './store.ts';
 import { hasAudio } from './audio.ts';
-import type { Expr, Kana, KanjiDeck, KanjiInfo, LineId, RadicalDeck, StationInfo, Step, Theme } from './types.ts';
+import type {
+  Expr,
+  Kana,
+  KanjiDeck,
+  KanjiInfo,
+  LineId,
+  RadicalDeck,
+  StationInfo,
+  Step,
+  Theme,
+  Word,
+  WordDeck,
+} from './types.ts';
 
 /** The three passes over a theme. Each one asks for the same expressions in a harder way. */
 export const STEPS: Record<Step, { seal: string; name: string; how: string; ask: string }> = {
@@ -78,6 +90,45 @@ export function nextDeck(l = kanjiLevel()): { d: KanjiDeck; step: Step } | undef
   const left = decksOf(l).filter((d) => !ALL_STEPS.every((s) => deckDone(d, s))),
     d = left.find((x) => ALL_STEPS.some((s) => deckDone(x, s))) ?? left[0];
   return d && { d, step: ALL_STEPS.find((s) => !deckDone(d, s))! };
+}
+
+// ---------- vocabulary
+export const WORD_STEPS: typeof STEPS = {
+  1: { seal: '読', name: 'Lire', how: 'Du japonais vers le sens', ask: 'Que veut dire ce mot ?' },
+  2: { seal: '聞', name: 'Écouter', how: 'La voix seule, sans texte', ask: 'Écoutez, puis retrouvez le sens' },
+  3: { seal: '話', name: 'Dire', how: 'Du français vers le japonais', ask: 'Dites-le en japonais' },
+};
+/** N5 and N4 words are grouped by subject. From N3 on, the lists only follow frequency: their series are numbered. */
+export const THEMED: LineId[] = ['N5', 'N4'];
+const wordLists = new Map<LineId, WordDeck[]>();
+export function wordDecks(l: LineId): WordDeck[] {
+  let list = wordLists.get(l);
+  if (!list) {
+    let from = 1;
+    list = D.lines[l]
+      .filter((s) => s.w?.length)
+      .map((s, n) => {
+        const ws = s.w!.map((i) => D.words[i]),
+          fr = THEMED.includes(l) ? s.fr : `Mots ${from} à ${from + ws.length - 1}`;
+        from += ws.length;
+        return { id: s.id, l, n, fr, jp: s.jp, c: [...s.jp].find((c) => D.kanji[c]) ?? s.jp[0], ws };
+      });
+    const extra = D.decks.filter((d) => `N${d.l}` === l);
+    list.push(...extra.map((d, i) => ({ ...d, l, n: list!.length + i, ws: d.w.map((j) => D.words[j]) }) as WordDeck));
+    wordLists.set(l, list);
+  }
+  return list;
+}
+export const isExtra = (d: WordDeck) => D.decks.some((x) => x.id === d.id);
+export const wordDeck = (id: string) => KANJI_LINES.flatMap(wordDecks).find((d) => d.id === id);
+export const wordsKey = (d: WordDeck, s: Step) => `W-${d.id}/${s}`;
+export const wordsDone = (d: WordDeck, s: Step) => done.has(wordsKey(d, s));
+export const wordsKnown = (ws: Word[]) => ws.filter((w) => cards.has(w.key)).length;
+/** The next series of words of a level: one already begun first. */
+export function nextWords(l = kanjiLevel()): { d: WordDeck; step: Step } | undefined {
+  const left = wordDecks(l).filter((d) => !ALL_STEPS.every((s) => wordsDone(d, s))),
+    d = left.find((x) => ALL_STEPS.some((s) => wordsDone(x, s))) ?? left[0];
+  return d && { d, step: ALL_STEPS.find((s) => !wordsDone(d, s))! };
 }
 
 // ---------- radicals

@@ -181,7 +181,7 @@ function questions(lv: LineId, type: string, n: number): Q[] {
 }
 /** N3 to N1 have vocabulary only, so their test is built from the word list. */
 function vocab(lv: LineId, n: number): Q[] {
-  const pool = D.words.filter((w) => 'N' + w.l === lv && !w.en),
+  const pool = D.words.filter((w) => 'N' + w.l === lv && !w.en && !w.x),
     pick = sample(
       pool.filter((w) => w.jp !== w.kana),
       n,

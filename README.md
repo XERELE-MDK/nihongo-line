@@ -52,6 +52,18 @@ Tap a card to turn it over, then slide it right if you knew it, left to see it a
 
 The expressions were written for this app and checked by script for readings and romaji. No native speaker has proofread them.
 
+### Vocabulary flashcards
+
+Under Flashcards, **Words** holds the vocabulary of every level in series of up to 21 cards. N5 and N4 words are grouped by theme (family, eating, colours, the house); N3 to N1 words follow frequency. Each series has three passes:
+
+1. **Read**: from the Japanese word to its meaning.
+2. **Listen**: the voice alone.
+3. **Say**: from the French, with a sentence to complete.
+
+The back shows the furigana, the voice at two speeds, the word used in a sentence and the meaning of each of its kanji. All N5 and N4 words have a sentence with its own voice; N3 to N1 words have none yet. Thirteen more themes cover daily life beyond the JLPT lists: months and dates, telling the time, counters, countries, fruit, vegetables, basic foods, animals, the body, appliances, toiletries, digital life and jobs. **All words** shows a whole level on one page. Studied words join the review schedule.
+
+The sentences were written for this app and their furigana checked by script. No native speaker has proofread them.
+
 ### Kana flashcards
 
 Hiragana and katakana have their own cards, in 28 series. Each series has three passes: reading the sign, recognizing it by ear, then writing it. The back gives the same sound in the other syllabary and a word that uses it. Lessons follow the series, each with its own exercise:
@@ -85,7 +97,7 @@ The choice and order of the verbs are the author's, not an official ranking. Ver
 
 ### Video lessons
 
-A page lists 47 videos of Julien Fontanier's free French course on YouTube, [Cours de japonais !](https://www.youtube.com/@coursdejaponais), in the order of his own plan: kana, particles, politeness, verbs. Where the app covers the same point, video and lesson are linked both ways, and his names for the verb bases are matched with the ones used here. The app only holds titles, lengths and links. The videos need Internet. This project is not affiliated with him.
+A page lists 85 videos of Julien Fontanier's free French course on YouTube, [Cours de japonais !](https://www.youtube.com/@coursdejaponais), in the order of his own plan: kana, particles, politeness, verbs, then numbers, dates and vocabulary by theme. Where the app covers the same point, video and lesson are linked both ways, and his names for the verb bases are matched with the ones used here. The app only holds titles, lengths and links. The videos need Internet. This project is not affiliated with him.
 
 ### Colour themes
 
@@ -139,7 +151,7 @@ The Android build needs the SDK (platform 36, build-tools) and a JDK, not Gradle
 
 ### Rebuilding the content
 
-For expressions and the kana rules, edit `content/src/expressions.txt` or `content/src/kana-rules.txt`, then run `tools/build_expressions.py` and `tools/build_audio.py`. For the kanji structure and the verbs, edit `radicals.txt`, `verbs.txt`, `forms.txt` or `variants.txt` in the same folder, then run `tools/build_guide.py <raw-dir>` and `tools/build_audio.py`. For everything else, edit `content/src/*.txt`, then run `tools/build_content.py <raw-dir>`, `tools/build_guide.py <raw-dir>`, `tools/build_audio.py` (needs `edge-tts` and `ffmpeg`) and `tools/build_fonts.sh`. The raw directory must contain `n1.csv` to `n5.csv` from open-anki-jlpt-decks, `kanji.json` from kanji-data, the KanjiVG XML, and the jmdict-simplified archives extracted to `x_jmdict-fre`, `x_jmdict-examples-eng` and `x_kanjidic2-all`.
+For expressions and the kana rules, edit `content/src/expressions.txt` or `content/src/kana-rules.txt`, then run `tools/build_expressions.py` and `tools/build_audio.py`. For the example sentences and the extra word themes, edit `n5-examples.txt`, `n4-examples.txt` or `word-themes.txt`, then run `tools/build_words.py`, `tools/build_audio.py` and `tools/build_fonts.sh`. For the kanji structure and the verbs, edit `radicals.txt`, `verbs.txt`, `forms.txt` or `variants.txt` in the same folder, then run `tools/build_guide.py <raw-dir>` and `tools/build_audio.py`. For everything else, edit `content/src/*.txt`, then run `tools/build_content.py <raw-dir>`, `tools/build_guide.py <raw-dir>`, `tools/build_audio.py` (needs `edge-tts` and `ffmpeg`) and `tools/build_fonts.sh`. The raw directory must contain `n1.csv` to `n5.csv` from open-anki-jlpt-decks, `kanji.json` from kanji-data, the KanjiVG XML, and the jmdict-simplified archives extracted to `x_jmdict-fre`, `x_jmdict-examples-eng` and `x_kanjidic2-all`.
 
 Voices are synthesized with Microsoft's online voices through `edge-tts`, an unofficial client. Check the terms before redistributing the audio files.
 

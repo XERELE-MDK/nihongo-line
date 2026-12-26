@@ -16,7 +16,10 @@ import type {
 } from './types.ts';
 
 type Core = {
-  words: [number, string, string, string, string, number, string, number?][];
+  words: [number, string, string, string, string, number, string, number?, number?][];
+  /** Example sentences, by word. */
+  ex: Record<string, NonNullable<Word['ex']>>;
+  decks: { id: string; jp: string; kana: string; fr: string; c: string; l: number; w: number[] }[];
   kana: [string, string, string, string[][], Kana['x']?][];
   grammar: Omit<Grammar, 'key'>[];
   rules: KanaRule[];
@@ -41,11 +44,30 @@ export const D = {
   guide: {} as Guide,
   radicals: [] as RadicalCard[],
   rules: [] as KanaRule[],
+  /** Themes of words beyond the JLPT lists. */
+  decks: [] as Core['decks'],
+};
+/** Words whose spelling was put right: their cards keep the name they were studied under. */
+const FORMER: Record<string, string> = {
+  '下がる|さがる': '下る|さがる',
+  '落ちる|おちる': '落る|おちる',
+  '固い|かたい': '堅|かたい',
 };
 
 /** Furigana notation: 漢字[かんじ]. */
 export const RUBY = /((?:[一-龯々〆ヶ]|か(?=月\[))+)\[([^\]]+)\]/g;
 export const plain = (s: string) => s.replace(RUBY, '$1').replace(/[*]|<\/?u>/g, '');
+
+/** Furigana over each kanji of a word: 食べ物, たべもの gives 食[た]べ物[もの]. */
+export function rubyOf({ jp, kana }: { jp: string; kana: string }): string {
+  if (jp === kana) return jp;
+  const parts = jp.match(/[一-龯々〆ヶ]+|[^一-龯々〆ヶ]+/g) ?? [jp],
+    kanji = (p: string) => /^[一-龯々〆ヶ]/.test(p);
+  const m = kana.match(new RegExp(`^${parts.map((p) => (kanji(p) ? '(.+?)' : p)).join('')}$`));
+  if (!m) return jp;
+  let i = 0;
+  return parts.map((p) => (kanji(p) ? `${p}[${m[++i]}]` : p)).join('');
+}
 
 export async function loadData() {
   const get = async <T>(n: string): Promise<T> => {
@@ -60,7 +82,7 @@ export async function loadData() {
     get<string[]>('audio'),
     get<Guide>('guide'),
   ]);
-  D.words = core.words.map(([id, jp, kana, ro, fr, l, a, en]) => ({
+  D.words = core.words.map(([id, jp, kana, ro, fr, l, a, en, x]) => ({
     id,
     jp,
     kana,
@@ -69,10 +91,13 @@ export async function loadData() {
     l,
     a,
     en,
-    key: `w:${jp}|${kana}`,
+    x,
+    ex: core.ex[id],
+    key: 'w:' + (FORMER[`${jp}|${kana}`] ?? `${jp}|${kana}`),
   }));
   D.kana = core.kana.map(([c, ro, a, s, x]) => ({ c, ro, a, s, x, key: 'a:' + c }));
   D.rules = core.rules;
+  D.decks = core.decks;
   D.grammar = core.grammar.map((g) => ({ ...g, key: 'g:' + g.id }));
   D.kanji = kanji;
   D.exams = exams;

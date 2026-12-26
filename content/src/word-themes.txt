@@ -1,0 +1,221 @@
+# 月|つき|Les mois et la date|月|5|mois
+一月|いちがつ|janvier|~は とても 寒いです。|Janvier est très froid.
+二月|にがつ|février|~は 短い 月です。|Février est un mois court.
+三月|さんがつ|mars|~に 学校が 終わります。|L'école se termine en mars.
+四月|しがつ|avril|~に 桜が 咲きます。|Les cerisiers fleurissent en avril.
+五月|ごがつ|mai|~は 暖かいです。|Il fait doux en mai.
+六月|ろくがつ|juin|~は 雨が 多いです。|Il pleut beaucoup en juin.
+七月|しちがつ|juillet|~に 夏休みが 始まります。|Les vacances d'été commencent en juillet.
+八月|はちがつ|août|~は とても 暑いです。|Il fait très chaud en août.
+九月|くがつ|septembre|~に 台風が 来ます。|Les typhons arrivent en septembre.
+十月|じゅうがつ|octobre|~は 涼しいです。|Il fait frais en octobre.
+十一月|じゅういちがつ|novembre|~に 京都へ 行きます。|Je vais à Kyoto en novembre.
+十二月|じゅうにがつ|décembre|~は 忙しいです。|On est occupé en décembre.
+何月|なんがつ|quel mois|誕生日は ~ですか。|En quel mois est votre anniversaire ?
+何日|なんにち|quel jour du mois|今日は ~ですか。|On est le combien aujourd'hui ?
+何曜日|なんようび|quel jour de la semaine|明日[あした]は ~ですか。|Quel jour serons-nous demain ?
+何年|なんねん|quelle année, combien d'années|~ 日本に いますか。|Depuis combien d'années êtes-vous au Japon ?
+# 時刻|じこく|Lire l'heure|時|5|heure
+一時|いちじ|une heure|~に 昼ご飯を 食べます。|Je déjeune à une heure.
+四時|よじ|quatre heures|~に 授業が 終わります。|Le cours finit à quatre heures.
+七時|しちじ|sept heures|~に 起きます。|Je me lève à sept heures.
+九時|くじ|neuf heures|仕事は ~からです。|Le travail commence à neuf heures.
+何時|なんじ|quelle heure|今、~ですか。|Quelle heure est-il ?
+一分|いっぷん|une minute|あと ~ 待って ください。|Attendez encore une minute.
+二分|にふん|deux minutes|駅まで ~です。|La gare est à deux minutes.
+三分|さんぷん|trois minutes|~で できます。|C'est prêt en trois minutes.
+四分|よんぷん|quatre minutes|電車は ~ 遅れました。|Le train a eu quatre minutes de retard.
+五分|ごふん|cinq minutes|~ 休みましょう。|Reposons-nous cinq minutes.
+六分|ろっぷん|six minutes|今、八時 ~です。|Il est huit heures six.
+八分|はっぷん|huit minutes|卵を ~ ゆでます。|Je fais cuire l'œuf huit minutes.
+十分|じゅっぷん|dix minutes|歩いて ~ かかります。|Il faut dix minutes à pied.
+十五分|じゅうごふん|quinze minutes, un quart d'heure|九時[くじ] ~に 会いましょう。|Voyons-nous à neuf heures et quart.
+何分|なんぷん|combien de minutes|ここから ~ですか。|C'est à combien de minutes d'ici ?
+一時間|いちじかん|une heure (durée)|毎日 ~ 勉強します。|J'étudie une heure par jour.
+# 助数詞|じょすうし|Les compteurs|個|5|compteurs
+一個|いっこ|une pièce, un petit objet|卵を ~ 使います。|J'utilise un œuf.
+一枚|いちまい|une feuille, un objet plat|切符を ~ ください。|Un billet, s'il vous plaît.
+一本|いっぽん|un objet long, une bouteille|傘を ~ 買いました。|J'ai acheté un parapluie.
+三本|さんぼん|trois objets longs|鉛筆が ~ あります。|Il y a trois crayons.
+一冊|いっさつ|un livre, un cahier|本を ~ 読みました。|J'ai lu un livre.
+一杯|いっぱい|un verre, une tasse, un bol|水を ~ ください。|Un verre d'eau, s'il vous plaît.
+三杯|さんばい|trois verres, trois tasses|コーヒーを ~ 飲みました。|J'ai bu trois cafés.
+一匹|いっぴき|un petit animal|猫が ~ います。|Il y a un chat.
+三匹|さんびき|trois petits animaux|犬を ~ 飼[か]って います。|J'ai trois chiens.
+一台|いちだい|une machine, un véhicule|車が ~ 止[と]まって います。|Une voiture est garée.
+一階|いっかい|le rez-de-chaussée|受付は ~です。|L'accueil est au rez-de-chaussée.
+三階|さんがい|le troisième niveau|部屋は ~に あります。|La chambre est au troisième niveau.
+一回|いっかい|une fois|週[しゅう]に ~ 泳ぎます。|Je nage une fois par semaine.
+一足|いっそく|une paire de chaussures|靴を ~ 買いました。|J'ai acheté une paire de chaussures.
+何本|なんぼん|combien (objets longs)|ペンは ~ 要りますか。|Combien de stylos faut-il ?
+何歳|なんさい|quel âge|弟さんは ~ですか。|Quel âge a votre petit frère ?
+# 国の名前|くにのなまえ|Les pays|国|5|pays
+日本|にほん|Japon|~へ 行きたいです。|Je veux aller au Japon.
+フランス||France|~から 来ました。|Je viens de France.
+中国|ちゅうごく|Chine|~の お茶は 有名です。|Le thé de Chine est célèbre.
+韓国|かんこく|Corée du Sud|~の 映画が 好きです。|J'aime les films coréens.
+イギリス||Royaume-Uni|~で 英語を 勉強しました。|J'ai étudié l'anglais au Royaume-Uni.
+ドイツ||Allemagne|~の 車は 丈夫です。|Les voitures allemandes sont solides.
+イタリア||Italie|~の 料理を 作ります。|Je cuisine italien.
+スペイン||Espagne|~は 今、何時ですか。|Quelle heure est-il en Espagne ?
+カナダ||Canada|~は とても 広い 国です。|Le Canada est un pays très vaste.
+ブラジル||Brésil|~は サッカーが 強いです。|Le Brésil est fort au football.
+インド||Inde|~の カレーは 辛いです。|Le curry indien est épicé.
+ロシア||Russie|~の 冬は 長いです。|L'hiver russe est long.
+オーストラリア||Australie|~は 今、夏です。|C'est l'été en Australie.
+エジプト||Égypte|~で ピラミッドを 見ました。|J'ai vu les pyramides en Égypte.
+モロッコ||Maroc|~の 町は きれいです。|Les villes du Maroc sont belles.
+セネガル||Sénégal|~は アフリカの 国です。|Le Sénégal est un pays d'Afrique.
+# 果物屋|くだものや|Les fruits|果|5|fruits
+りんご||pomme|~を 三つ ください。|Trois pommes, s'il vous plaît.
+みかん||mandarine|冬は ~を 食べます。|L'hiver, on mange des mandarines.
+オレンジ||orange|~ジュースを 飲みます。|Je bois un jus d'orange.
+バナナ||banane|朝、~を 一本[いっぽん] 食べます。|Le matin, je mange une banane.
+いちご||fraise|~の ケーキが 好きです。|J'aime le gâteau aux fraises.
+もも||pêche|この ~は 甘いですね。|Cette pêche est sucrée.
+梨|なし|poire japonaise|秋は ~が おいしいです。|En automne, les poires sont bonnes.
+柿|かき|kaki|庭に ~の 木が あります。|Il y a un plaqueminier dans le jardin.
+すいか||pastèque|夏は ~を 食べます。|L'été, on mange de la pastèque.
+メロン||melon|~は 少し 高いです。|Le melon est un peu cher.
+レモン||citron|紅茶に ~を 入れます。|Je mets du citron dans mon thé.
+さくらんぼ||cerise|~は 小さくて 赤いです。|Les cerises sont petites et rouges.
+パイナップル||ananas|~を 半分に 切ります。|Je coupe l'ananas en deux.
+マンゴー||mangue|~を 食べた ことが ありますか。|Avez-vous déjà mangé une mangue ?
+キウイ||kiwi|~は 緑の 果物です。|Le kiwi est un fruit vert.
+くり||châtaigne|秋に ~を 拾いました。|J'ai ramassé des châtaignes en automne.
+# 八百屋さん|やおやさん|Les légumes|菜|5|legumes
+にんじん||carotte|うさぎは ~が 好きです。|Les lapins aiment les carottes.
+じゃがいも||pomme de terre|~を 洗って ください。|Lave les pommes de terre.
+玉ねぎ|たまねぎ|oignon|~を 切ると、涙[なみだ]が 出ます。|Couper des oignons fait pleurer.
+トマト||tomate|~の サラダを 作ります。|Je fais une salade de tomates.
+きゅうり||concombre|冷たい ~は おいしいです。|Le concombre frais, c'est bon.
+なす||aubergine|~は 紫[むらさき]の 野菜です。|L'aubergine est un légume violet.
+キャベツ||chou|~を 半分 買いました。|J'ai acheté un demi-chou.
+レタス||laitue|サンドイッチに ~を 入れます。|Je mets de la laitue dans le sandwich.
+大根|だいこん|radis blanc géant|~は 白くて 長いです。|Le daikon est blanc et long.
+ほうれん草|ほうれんそう|épinards|~は 体に いいです。|Les épinards sont bons pour la santé.
+ねぎ||poireau, ciboule|ラーメンに ~を 入れます。|On met de la ciboule dans les ramen.
+とうもろこし||maïs|~は 夏の 野菜です。|Le maïs est un légume d'été.
+かぼちゃ||citrouille|~の スープを 飲みました。|J'ai mangé une soupe de citrouille.
+ピーマン||poivron vert|子供は ~が 嫌いです。|Les enfants n'aiment pas le poivron.
+きのこ||champignon|山で ~を 取りました。|J'ai cueilli des champignons en montagne.
+にんにく||ail|~を 少し 入れましょう。|Mettons un peu d'ail.
+# 和食|わしょく|La cuisine japonaise|食|5|aliments
+寿司|すし|sushi|お祝いに ~を 食べます。|On mange des sushis pour fêter ça.
+刺身|さしみ|poisson cru en tranches|~は 醤油で 食べます。|Le sashimi se mange avec de la sauce soja.
+天ぷら|てんぷら|beignets de légumes ou de poisson|野菜の ~を ください。|Des tempuras de légumes, s'il vous plaît.
+ラーメン||nouilles en bouillon|~を 一杯 食べました。|J'ai mangé un bol de ramen.
+うどん||nouilles épaisses de blé|温[あたた]かい ~が 好きです。|J'aime les udon bien chauds.
+おにぎり||boule de riz|昼ご飯に ~を 二つ 食べます。|Je mange deux boules de riz à midi.
+味噌汁|みそしる|soupe au miso|毎朝 ~を 飲みます。|Je prends de la soupe miso chaque matin.
+豆腐|とうふ|tofu|~は 白くて 柔らかいです。|Le tofu est blanc et tendre.
+納豆|なっとう|soja fermenté|~は 匂いが 強いです。|Le natto sent fort.
+焼き鳥|やきとり|brochettes de poulet|~を 五本[ごほん] ください。|Cinq brochettes, s'il vous plaît.
+お好み焼き|おこのみやき|galette garnie au chou|大阪で ~を 食べました。|J'ai mangé un okonomiyaki à Osaka.
+たこ焼き|たこやき|boulettes au poulpe|~は 熱いですよ。|Attention, les takoyaki sont brûlants.
+のり||algue séchée|おにぎりに ~を 巻[ま]きます。|J'enroule de l'algue autour de la boule de riz.
+わさび||raifort japonais|~は 入れないで ください。|Sans wasabi, s'il vous plaît.
+餅|もち|pâte de riz gluant|正月に ~を 食べます。|On mange du mochi au Nouvel An.
+和菓子|わがし|pâtisserie japonaise|お茶と ~を どうぞ。|Voici du thé et une pâtisserie japonaise.
+# 生き物|いきもの|Les animaux|獣|4|animaux
+馬|うま|cheval|~に 乗った ことが あります。|Je suis déjà monté à cheval.
+牛|うし|vache, bœuf|~が 草を 食べて います。|Une vache broute.
+豚|ぶた|cochon|この ~は とても 大きいです。|Ce cochon est très gros.
+羊|ひつじ|mouton|~の 毛で セーターを 作ります。|On fait des pulls avec la laine du mouton.
+鶏|にわとり|poule, coq|朝、~が 鳴きます。|Le coq chante le matin.
+うさぎ||lapin|~は 耳が 長いです。|Le lapin a de longues oreilles.
+ねずみ||souris|猫が ~を 捕まえました。|Le chat a attrapé une souris.
+猿|さる|singe|山で ~を 見ました。|J'ai vu des singes dans la montagne.
+熊|くま|ours|この 森には ~が います。|Il y a des ours dans cette forêt.
+きつね||renard|~は 犬に 似[に]て います。|Le renard ressemble au chien.
+象|ぞう|éléphant|動物園で ~を 見ました。|J'ai vu un éléphant au zoo.
+ライオン||lion|~は 昼間 寝て います。|Le lion dort dans la journée.
+とら||tigre|~は 泳ぐのが 上手です。|Le tigre nage bien.
+きりん||girafe|~は 首が 長いです。|La girafe a un long cou.
+かめ||tortue|~は ゆっくり 歩きます。|La tortue marche lentement.
+へび||serpent|~が 怖いです。|J'ai peur des serpents.
+# 体の部分|からだのぶぶん|Le corps en détail|身|4|corps
+肩|かた|épaule|~が 痛いです。|J'ai mal à l'épaule.
+胸|むね|poitrine|~が どきどきします。|J'ai le cœur qui bat.
+腰|こし|bas du dos, hanches|重い 荷物で ~が 痛いです。|J'ai mal aux reins à cause de charges lourdes.
+お尻|おしり|fesses|転[ころ]んで、~を 打ちました。|Je suis tombé sur les fesses.
+膝|ひざ|genou|猫が ~の 上で 寝て います。|Le chat dort sur mes genoux.
+肘|ひじ|coude|~を テーブルに 置かないで ください。|Ne mettez pas les coudes sur la table.
+足首|あしくび|cheville|~を けがしました。|Je me suis blessé à la cheville.
+手首|てくび|poignet|~に 時計を します。|Je porte une montre au poignet.
+爪|つめ|ongle|~を 短く 切ります。|Je me coupe les ongles court.
+額|ひたい|front|~に 汗[あせ]が 出ました。|J'ai le front en sueur.
+眉毛|まゆげ|sourcil|父は ~が 太いです。|Mon père a de gros sourcils.
+唇|くちびる|lèvre|冬は ~が 乾きます。|L'hiver, les lèvres se dessèchent.
+舌|した|langue (organe)|お茶が 熱くて、~を やけどしました。|Le thé était brûlant, je me suis brûlé la langue.
+頬|ほお|joue|赤ちゃんの ~は 柔らかいです。|Les joues du bébé sont douces.
+骨|ほね|os|魚の ~に 注意して ください。|Attention aux arêtes du poisson.
+肌|はだ|peau|祖母は ~が きれいです。|Ma grand-mère a une belle peau.
+# 家電|かでん|Les appareils de la maison|機|4|electro
+洗濯機|せんたくき|machine à laver|~が 壊れました。|La machine à laver est en panne.
+掃除機|そうじき|aspirateur|~を かけます。|Je passe l'aspirateur.
+電子レンジ|でんしレンジ|four à micro-ondes|~で お弁当を 温[あたた]めます。|Je réchauffe mon repas au micro-ondes.
+炊飯器|すいはんき|cuiseur à riz|~で ご飯を 炊[た]きます。|Je fais cuire le riz dans le cuiseur.
+エアコン||climatiseur|~を つけても いいですか。|Puis-je allumer le climatiseur ?
+扇風機|せんぷうき|ventilateur|暑いから、~を つけました。|Il fait chaud, j'ai allumé le ventilateur.
+ドライヤー||sèche-cheveux|~で 髪を 乾[かわ]かします。|Je me sèche les cheveux au sèche-cheveux.
+アイロン||fer à repasser|シャツに ~を かけます。|Je repasse ma chemise.
+オーブン||four|~で パンを 焼きます。|Je fais cuire le pain au four.
+トースター||grille-pain|~で パンを 二枚[にまい] 焼きました。|J'ai grillé deux tranches de pain.
+リモコン||télécommande|テレビの ~は どこですか。|Où est la télécommande de la télé ?
+コンセント||prise électrique|~は 机の 下に あります。|La prise est sous le bureau.
+充電器|じゅうでんき|chargeur|~を 貸して くれませんか。|Vous pouvez me prêter un chargeur ?
+電池|でんち|pile, batterie|時計の ~を 取り替[か]えました。|J'ai changé la pile de la montre.
+電球|でんきゅう|ampoule|トイレの ~が 切れました。|L'ampoule des toilettes a grillé.
+スイッチ||interrupteur|~を 押して ください。|Appuyez sur l'interrupteur.
+# 洗面所|せんめんじょ|L'hygiène|洗|4|hygiene
+歯ブラシ|はブラシ|brosse à dents|新しい ~を 買いました。|J'ai acheté une nouvelle brosse à dents.
+歯磨き粉|はみがきこ|dentifrice|~が もう ありません。|Il n'y a plus de dentifrice.
+タオル||serviette|~で 顔を 拭[ふ]きます。|Je m'essuie le visage avec une serviette.
+シャンプー||shampoing|この ~は いい 匂いが します。|Ce shampoing sent bon.
+くし||peigne|~で 髪を とかします。|Je me coiffe avec un peigne.
+かみそり||rasoir|~で ひげを 剃[そ]ります。|Je me rase au rasoir.
+トイレットペーパー||papier toilette|~を 買って きて ください。|Va acheter du papier toilette, s'il te plaît.
+ティッシュ||mouchoir en papier|~を 一枚[いちまい] ください。|Donnez-moi un mouchoir en papier.
+化粧|けしょう|maquillage|姉は 毎朝 ~を します。|Ma grande sœur se maquille chaque matin.
+香水|こうすい|parfum|母に ~を プレゼントしました。|J'ai offert du parfum à ma mère.
+マスク||masque|風邪なので、~を して います。|J'ai un rhume, je porte un masque.
+爪切り|つめきり|coupe-ongles|~は 引き出しの 中です。|Le coupe-ongles est dans le tiroir.
+日焼け止め|ひやけどめ|crème solaire|海で ~を 塗ります。|À la mer, je mets de la crème solaire.
+洗剤|せんざい|lessive, détergent|洗濯機に ~を 入れます。|Je mets de la lessive dans la machine.
+スポンジ||éponge|~で お皿を 洗います。|Je lave les assiettes avec une éponge.
+ばんそうこう||pansement|指に ~を 貼りました。|J'ai mis un pansement à mon doigt.
+# スマホ|スマホ|La vie numérique|電|4|numerique
+スマホ||smartphone|~で 写真を 撮ります。|Je prends des photos avec mon smartphone.
+アプリ||application|この ~は とても 便利です。|Cette application est très pratique.
+インターネット||Internet|~で 切符を 買いました。|J'ai acheté le billet sur Internet.
+メール||e-mail, message|後[あと]で ~を 送ります。|Je vous enverrai un mail plus tard.
+パスワード||mot de passe|~を 忘れて しまいました。|J'ai oublié mon mot de passe.
+画面|がめん|écran (d'un appareil)|スマホの ~が 割れました。|L'écran de mon téléphone s'est brisé.
+動画|どうが|vidéo|料理の ~を 見ます。|Je regarde des vidéos de cuisine.
+検索|けんさく|recherche (sur Internet)|言葉を ~します。|Je recherche un mot sur Internet.
+充電|じゅうでん|recharge (de batterie)|スマホを ~したいです。|Je voudrais recharger mon téléphone.
+ダウンロード||téléchargement|アプリを ~します。|Je télécharge une application.
+ゲーム||jeu vidéo|弟は ~ばかり して います。|Mon petit frère ne fait que jouer aux jeux vidéo.
+イヤホン||écouteurs|~で 音楽を 聞きます。|J'écoute de la musique avec des écouteurs.
+キーボード||clavier|~で 日本語を 打ちます。|Je tape en japonais au clavier.
+ファイル||fichier|~を 送って ください。|Envoyez-moi le fichier.
+保存|ほぞん|sauvegarde, conservation|写真を ~しました。|J'ai enregistré la photo.
+設定|せってい|réglage|~を 変えて ください。|Changez le réglage.
+# 職業|しょくぎょう|Les métiers|職|4|metiers
+会社員|かいしゃいん|employé de bureau|父は ~です。|Mon père est employé de bureau.
+教師|きょうし|enseignant|母は 高校の ~です。|Ma mère est enseignante au lycée.
+看護師|かんごし|infirmier, infirmière|~に なりたいです。|Je veux devenir infirmière.
+警察官|けいさつかん|agent de police|兄は ~に なりました。|Mon grand frère est devenu policier.
+消防士|しょうぼうし|pompier|~が 火を 消しました。|Les pompiers ont éteint le feu.
+弁護士|べんごし|avocat|~に 相談しました。|J'ai consulté un avocat.
+料理人|りょうりにん|cuisinier|彼は 有名な ~です。|C'est un cuisinier célèbre.
+美容師|びようし|coiffeur, coiffeuse|~に 髪を 切って もらいました。|Je me suis fait couper les cheveux par la coiffeuse.
+農家|のうか|agriculteur, ferme|祖父は ~です。|Mon grand-père est agriculteur.
+漁師|りょうし|pêcheur|~は 朝 早く 海に 出ます。|Les pêcheurs partent en mer tôt le matin.
+記者|きしゃ|journaliste|新聞の ~に 会いました。|J'ai rencontré un journaliste.
+作家|さっか|écrivain|好きな ~は 誰ですか。|Quel est votre écrivain préféré ?
+画家|がか|peintre|~の 家を 訪ねました。|J'ai visité la maison d'un peintre.
+歌手|かしゅ|chanteur, chanteuse|あの ~は 歌が 上手です。|Cette chanteuse chante bien.
+俳優|はいゆう|acteur, actrice|彼は 映画の ~です。|Il est acteur de cinéma.
+通訳|つうやく|interprète, interprétation|会議で ~を します。|Je fais l'interprète en réunion.

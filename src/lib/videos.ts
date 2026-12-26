@@ -6,7 +6,7 @@ export interface Video {
   t: string;
   /** Length in seconds. */
   s: number;
-  /** Grammar points, verb forms, verb topics or kana rules it goes with. */
+  /** Grammar points, verb forms, verb topics, kana rules or series of words it goes with. */
   on: string[];
 }
 const v = (id: string, s: number, t: string, on = ''): Video => ({ id, t, s, on: on.split(' ').filter(Boolean) });
@@ -49,7 +49,7 @@ export const COURSE: { seal: string; t: string; x: string; v: Video[] }[] = [
       v('-llzMDW1S4g', 775, 'La tournure explicative のだ', 'g436'),
       v('O_trUX_Q_3Q', 962, 'Poser une question', 'g505'),
       v('-ML1OqJxCz8', 1364, 'Les démonstratifs こ, そ, あ, ど', 'g504'),
-      v('qqTNLCU4Xxk', 1207, 'Les classificateurs numéraux', 'g535'),
+      v('qqTNLCU4Xxk', 1207, 'Les classificateurs numéraux', 'g535 compteurs'),
       v('knPj8V4arvE', 1028, 'Les connecteurs logiques', 'g538 g400 g401'),
       v('4veZs0wfaJQ', 1818, 'Récapitulatif des particules'),
     ],
@@ -84,6 +84,58 @@ export const COURSE: { seal: string; t: string; x: string; v: Video[] }[] = [
       v('7iZ7NzAITjA', 926, 'La forme suspensive', 'te ta'),
       v('B-_Qud-6q-E', 900, 'Le passé des verbes', 'ta nakatta'),
       v('HDN43JTpCHc', 1667, 'Utiliser la forme en て', 'te g523 g437'),
+    ],
+  },
+  {
+    seal: '数',
+    t: 'Compter, les dates et l’heure',
+    x: 'Les nombres, puis le calendrier.',
+    v: [
+      v('-a8A0Bf3sxo', 737, 'Les nombres japonais', 'N5-2'),
+      v('FZEA66Nj95c', 879, 'Compter jusqu’à 9 999', 'N5-2'),
+      v('ZfMI1K0PBQ4', 1201, 'Compter de 10 000 à l’infini', 'N5-2'),
+      v('UJ2w0ewAc9A', 419, 'Les nombres purement japonais', 'N5-3'),
+      v('NhE45HUldnw', 643, 'Formes alternatives des nombres'),
+      v('J8GyusqJ33s', 1099, 'Les unités de mesure', 'N5-36'),
+      v('MGaLjOtZ24o', 435, 'Les repères temporels', 'N5-7'),
+      v('tIUH1XqPR70', 710, 'Les jours de la semaine', 'N5-7'),
+      v('405O5Y32cr0', 635, 'Le numéro des jours', 'N5-8'),
+      v('jlpVohuPoeM', 432, 'Les mois de l’année', 'mois'),
+      v('OIyXdutT4pg', 871, 'Écrire une date', 'mois N5-8'),
+      v('eQ3EiIYqSvQ', 873, 'Lire l’heure', 'heure N5-9'),
+    ],
+  },
+  {
+    seal: '語',
+    t: 'Le vocabulaire par thème',
+    x: 'Une liste de mots par vidéo.',
+    v: [
+      v('KJak7DtVtwI', 586, 'Les membres de la famille', 'N5-4'),
+      v('q7UwqP7Woeo', 1266, 'La famille d’autrui', 'N5-4 N4-1'),
+      v('MvaEDg_Hwus', 548, 'Le nom des couleurs', 'N5-15'),
+      v('uIV4ZXmMn_8', 361, 'Le corps humain', 'corps N5-29'),
+      v('cEM7JyistYI', 483, 'Les vêtements du quotidien', 'N5-16 N4-18'),
+      v('JJgiP1OdRH4', 510, 'Les pièces de la maison', 'N5-18 N4-17'),
+      v('rSYYeS0xtx4', 403, 'Le matériel domestique', 'N5-19'),
+      v('ApZRbILoczM', 700, 'Les appareils électroménagers', 'electro'),
+      v('TAIFxpVwhIU', 415, 'Les produits d’hygiène', 'hygiene'),
+      v('yLB9AzPSFiM', 516, 'Les aliments de base', 'N5-11 aliments'),
+      v('bwJMQvUUq1E', 455, 'Les fruits du monde', 'fruits'),
+      v('BPBniJfgPbg', 626, 'Les légumes du potager', 'legumes'),
+      v('kvSUhd9sWKA', 484, 'Les animaux domestiques', 'N5-31 animaux'),
+      v('OjCaMRDPESU', 527, 'Les animaux sauvages', 'animaux'),
+      v('ladwZIoeYJg', 606, 'Les insectes et les reptiles', 'animaux'),
+      v('ks82dzOcmb8', 386, 'Les repères spatiaux', 'N5-21'),
+      v('hKKyDpSZ4HA', 431, 'Les bâtiments de la ville', 'N5-20 N4-11'),
+      v('VHgR4HCpCLk', 461, 'Les moyens de transport', 'N5-22 N4-10'),
+      v('l7T0cqOlcLk', 746, 'Le nom des pays', 'pays'),
+      v('JZitBZluUJw', 512, 'La carte du Japon'),
+      v('u2HeVB4JMko', 373, 'Les instruments de musique', 'N5-35'),
+      v('pwZxyJ_j1O4', 618, 'Les Jeux olympiques', 'N4-19'),
+      v('1xRwN6eYuAY', 601, 'Les vacances à la plage'),
+      v('glpbqc4MAS4', 560, 'La Saint-Valentin'),
+      v('gACmB1-rBa8', 646, 'Les monstres d’Halloween'),
+      v('oNK2cgwD004', 814, 'Le réveillon de Noël'),
     ],
   },
 ];

@@ -14,7 +14,21 @@ export interface Word {
   l: number;
   a: string;
   en?: number;
+  /** 1 for a word of the extra themes, which no JLPT list holds. */
+  x?: number;
+  /** The word in a sentence, between asterisks, its meaning and its voice. */
+  ex?: [string, string, string];
   key: string;
+}
+/** A series of vocabulary cards: a theme, or twenty words of a level by frequency. */
+export interface WordDeck {
+  id: string;
+  l: LineId;
+  n: number;
+  fr: string;
+  jp: string;
+  c: string;
+  ws: Word[];
 }
 export interface Kana {
   c: string;
