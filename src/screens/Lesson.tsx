@@ -38,6 +38,7 @@ import {
   Strokes,
   Voices,
 } from '../ui/parts.tsx';
+import { Watch } from '../ui/Watch.tsx';
 import { SEAL } from './Home.tsx';
 
 const findStation = (id: string) => {
@@ -124,7 +125,7 @@ export function Station({ id }: { id: string }) {
       <button className="cta" onClick={() => go(`#/lecon/${id}/${nextPart ?? ps[0]}`)}>
         {nextPart ? `Commencer : ${PART[nextPart].toLowerCase()}` : 'Refaire la station'}
       </button>
-      {st.w && (
+      {!!st.w?.length && (
         <>
           <h2>Les mots de la station</h2>
           <ul className="wl">
@@ -486,6 +487,7 @@ const GrammarCard = ({ g }: { g: Grammar }) => (
         </div>
       </div>
     ))}
+    <Watch on={g.id} />
   </div>
 );
 

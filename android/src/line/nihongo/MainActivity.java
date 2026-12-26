@@ -66,11 +66,10 @@ public class MainActivity extends Activity {
     private TextToSpeech tts;
     private volatile int ttsState = 0;   // 0 starting, 1 Japanese ready, -1 unavailable
     private SpeechRecognizer recognizer;
-    private int topInset = 0; private boolean night = false;
+    private int topInset = 0, sky = Color.parseColor("#86CBEB"), paper = Color.parseColor("#FFFEFA");
 
     /** Sky behind the status bar, tab-bar paper behind the navigation bar. */
     private void paintBars() {
-        int sky = Color.parseColor(night ? "#14143A" : "#86CBEB"), paper = Color.parseColor(night ? "#29294F" : "#FFFEFA");
         android.graphics.drawable.LayerDrawable d = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{new android.graphics.drawable.ColorDrawable(paper), new android.graphics.drawable.ColorDrawable(sky)});
         d.setLayerGravity(1, android.view.Gravity.TOP); d.setLayerHeight(1, topInset);
         frame.setBackground(d);
@@ -218,9 +217,21 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void askMic(String id) {
             runOnUiThread(() -> { if (micAllowed()) reply(id, "true"); else { micWaiting.add(id); requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC); } });
         }
-        @JavascriptInterface public void setDark(boolean dark) {
+        /** Leaves the app for a YouTube address, and for nothing else. */
+        @JavascriptInterface public void openVideo(String url) {
+            Uri u = Uri.parse(url);
+            if (!"https".equals(u.getScheme()) || !"www.youtube.com".equals(u.getHost())) return;
             runOnUiThread(() -> {
-                int c = Color.parseColor(dark ? "#1B1B3A" : "#FFF5E1"); night = dark; paintBars();
+                try { startActivity(new Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE)); }
+                catch (ActivityNotFoundException e) { android.widget.Toast.makeText(MainActivity.this, "Aucune application ne peut ouvrir YouTube sur ce téléphone.", android.widget.Toast.LENGTH_LONG).show(); }
+            });
+        }
+        /** Follows the colour theme of the page. */
+        @JavascriptInterface public void setColors(boolean dark, String top, String bottom, String page) {
+            runOnUiThread(() -> {
+                int c;
+                try { sky = Color.parseColor(top); paper = Color.parseColor(bottom); c = Color.parseColor(page); } catch (IllegalArgumentException e) { return; }
+                paintBars();
                 web.setBackgroundColor(c); getWindow().getDecorView().setBackgroundColor(c);
                 if (android.os.Build.VERSION.SDK_INT >= 30 && getWindow().getInsetsController() != null) {
                     int m = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;

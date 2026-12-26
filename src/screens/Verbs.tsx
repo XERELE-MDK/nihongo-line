@@ -22,6 +22,7 @@ import { go, pl, shuffle } from '../lib/util.ts';
 import { ROWS, TE, type FormId, type Group, type Verb } from '../lib/verbs.ts';
 import { Ask, FlashCard, Romaji, type FaceProps } from '../ui/Flash.tsx';
 import { Badge, Bar, Bubble, Icon, J, Say, Seal, Top, Voices } from '../ui/parts.tsx';
+import { Watch } from '../ui/Watch.tsx';
 import { CardPile, CardRun, Kinds, RunEnd } from '../ui/Series.tsx';
 import { Aids } from '../ui/Show.tsx';
 
@@ -53,7 +54,7 @@ function Coupled({ v, f, big }: { v: Verb; f: FormId; big?: boolean }) {
         <i className={`self-end bg-ink ${big ? 'mb-3.5 h-1 w-2.5' : 'mb-2 h-[3px] w-1.5'}`} aria-hidden />
       )}
       {end && (
-        <span className={`${car} border-cta bg-cta text-white`}>
+        <span className={`${car} border-cta bg-cta text-ctat`}>
           <J t={end} mode="all" />
         </span>
       )}
@@ -123,6 +124,7 @@ export function Topic({ id }: { id: string }) {
     <div className="page">
       <Bar title={t.title} />
       {t.page()}
+      <Watch on={id} />
     </div>
   );
 }
@@ -201,6 +203,7 @@ export function Verbs() {
         {Object.entries(TOPICS).map(([id, t]) => (
           <Row key={id} seal={t.seal} title={t.title} text={t.text} to={'#/verbes/' + id} />
         ))}
+        <Row seal="見" title="Cours en vidéo" text="Grammaire et verbes, par Julien Fontanier" to="#/videos" />
       </ul>
       <h2>Les formes à savoir d’abord</h2>
       <ul className="grid grid-cols-2 gap-2.5 min-[960px]:grid-cols-3">
@@ -288,6 +291,7 @@ export function FormPage({ id }: { id: string }) {
       {f.e.map((e) => (
         <Example key={e.j} {...e} />
       ))}
+      <Watch on={f.id} />
       {lesson && (
         <button className="ghostb" onClick={() => go(lesson)}>
           Leçon de grammaire sur ce point

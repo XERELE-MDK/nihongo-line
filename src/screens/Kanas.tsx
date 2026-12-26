@@ -1,10 +1,7 @@
-import type { ReactNode } from 'react';
 import { canSay, play } from '../lib/audio.ts';
-import { D } from '../lib/data.ts';
 import { leave, useReturn } from '../lib/scroll.ts';
 import {
   ALL_STEPS,
-  firstMeaning,
   KANA_STEPS,
   kanaDeck,
   kanaDecks,
@@ -20,7 +17,8 @@ import { cards, useStore } from '../lib/store.ts';
 import type { Kana, StationInfo, Step } from '../lib/types.ts';
 import { go, pl, shuffle } from '../lib/util.ts';
 import { KanaFlash, kanaTint } from '../ui/KanaFlash.tsx';
-import { Bar, Bubble, Say, Top } from '../ui/parts.tsx';
+import { Bar, Bubble, Top } from '../ui/parts.tsx';
+import { RuleList } from './KanaRules.tsx';
 import { CardPile, CardRun, Kinds, Rings, RunEnd, StepList } from '../ui/Series.tsx';
 
 const NAME: Record<Script, string> = { hiragana: 'Hiragana', katakana: 'Katakana' };
@@ -89,85 +87,6 @@ function End({ d, missed }: { d: StationInfo; missed: Kana[] }) {
   );
 }
 const lower = (s: string) => s[0].toLowerCase() + s.slice(1);
-
-/** Pairs that readers mix up, and the detail that settles it. */
-const ALIKE: Record<Script, [string, string][]> = {
-  katakana: [
-    [
-      'シツ',
-      'シ : petits traits empilés, le grand part du bas. ツ : petits traits côte à côte, le grand part du haut.',
-    ],
-    ['ンソ', 'ン : le grand trait monte. ソ : il descend.'],
-    ['クタケ', 'タ est un ク barré à l’intérieur. Dans ケ, la barre dépasse à droite.'],
-    ['スヌ', 'Dans ヌ, le petit trait traverse l’autre.'],
-    ['ウワ', 'ウ porte un petit trait au sommet.'],
-    ['アマ', 'ア finit par un trait qui descend à gauche, マ par un petit trait vers la droite.'],
-    ['コユ', 'Dans ユ, la barre du bas dépasse des deux côtés.'],
-  ],
-  hiragana: [
-    ['ねれわ', 'ね finit par une boucle, れ s’ouvre vers l’extérieur, わ se referme.'],
-    ['ぬめ', 'ぬ finit par une boucle.'],
-    ['るろ', 'る finit par une boucle.'],
-    ['はほ', 'ほ a une barre de plus.'],
-    ['さき', 'き a une barre de plus.'],
-    ['さち', 'さ s’arrondit à gauche, ち à droite.'],
-  ],
-};
-/** Spelling rules a chart does not show, each with a word to hear. */
-const RULES: Record<Script, [string, string, string][]> = {
-  katakana: [
-    ['ー', 'La barre allonge la voyelle.', 'コーヒー'],
-    ['ッ', 'Le petit tsu double la consonne qui suit.', 'ベッド'],
-    ['フォ', 'Une petite voyelle change le son : fu devient fo.', 'フォーク'],
-  ],
-  hiragana: [
-    ['っ', 'Le petit tsu double la consonne qui suit.', 'きっぷ'],
-    ['う', 'Après un son en o, u allonge la voyelle.', 'きのう'],
-    ['ゃ', 'Un petit ya, yu ou yo se fond dans le signe d’avant.', 'おちゃ'],
-  ],
-};
-const Row = ({ c, children }: { c: string; children: ReactNode }) => (
-  <li className="flex items-center gap-4 px-4 py-3">
-    <b className="w-[78px] flex-none text-center font-jp text-[26px] leading-tight font-bold" lang="ja">
-      {c}
-    </b>
-    <div className="min-w-0 flex-1 text-base leading-snug">{children}</div>
-  </li>
-);
-const Notes = ({ s }: { s: Script }) => (
-  <>
-    <h2>À ne pas confondre</h2>
-    <ul className="panel divide-y divide-rule overflow-hidden">
-      {ALIKE[s].map(([c, why]) => (
-        <Row key={c} c={c}>
-          {why}
-        </Row>
-      ))}
-    </ul>
-    <h2>Règles de lecture</h2>
-    <ul className="panel divide-y divide-rule overflow-hidden">
-      {RULES[s].map(([c, why, kana]) => {
-        const w = D.words.find((x) => x.kana === kana);
-        return (
-          <Row key={c} c={c}>
-            {why}
-            {w && (
-              <span className="mt-1.5 flex items-center gap-3">
-                <Say a={w.a} t={w.kana} />
-                <span>
-                  <b className="block font-jp text-xl leading-snug" lang="ja">
-                    {w.kana}
-                  </b>
-                  {w.ro}, {firstMeaning(w.fr)}
-                </span>
-              </span>
-            )}
-          </Row>
-        );
-      })}
-    </ul>
-  </>
-);
 
 /** Home page entry for a kana beginner. */
 export function NextKana() {
@@ -271,7 +190,8 @@ function All({ s }: { s: Script }) {
           </li>
         ))}
       </ul>
-      <Notes s={s} />
+      <h2>Bien lire les kana</h2>
+      <RuleList list={list} s={s} />
     </div>
   );
 }

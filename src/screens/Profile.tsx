@@ -21,6 +21,7 @@ import {
 import { applyTheme } from '../lib/theme.ts';
 import { go, pl, toast } from '../lib/util.ts';
 import { Badge, Bar, Icon, Kippu } from '../ui/parts.tsx';
+import { Palettes } from '../ui/Palettes.tsx';
 
 const local = !native && ['localhost', '127.0.0.1'].includes(location.hostname);
 const ago = (t: number) => {
@@ -218,7 +219,7 @@ export function Profile() {
           />
         </div>
         <div>
-          <span>Apparence</span>
+          <span>Clair ou sombre</span>
           <Seg
             k="theme"
             o={[
@@ -227,6 +228,10 @@ export function Profile() {
               ['dark', 'Sombre'],
             ]}
           />
+        </div>
+        <div>
+          <span>Thème de couleur</span>
+          <Palettes />
         </div>
       </div>
       {!native && (

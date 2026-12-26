@@ -1,6 +1,6 @@
 # Nihongo Line
 
-A JLPT trainer that runs on your own network. Your PC is the server, your phones are the clients, and everything keeps working when the phone is offline. The interface is in French. Each level is a train line, each lesson a station, and Kippu, a shiba stationmaster, guides the way. The landscape follows the season and the light or dark theme.
+A JLPT trainer that runs on your own network. Your PC is the server, your phones are the clients, and everything keeps working when the phone is offline. The interface is in French. Each level is a train line, each lesson a station, and Kippu, a shiba stationmaster, guides the way. The landscape follows the season, the light or dark mode and the colour theme.
 
 ## Start
 
@@ -34,7 +34,7 @@ If the phone cannot reach the PC, check that both are on the same Wi-Fi. Many ca
 |---|---|---|---|---|---|
 | Words | yes | yes | yes | yes | yes |
 | Kanji with stroke order | yes | yes | yes | yes | yes |
-| Grammar | 40 points | 36 points | no | no | no |
+| Grammar | 41 points | 39 points | no | no | no |
 | Timed mock exam | yes | yes | no | no | no |
 | Recorded voices | yes | yes | yes | phone voice | phone voice |
 
@@ -54,7 +54,10 @@ The expressions were written for this app and checked by script for readings and
 
 ### Kana flashcards
 
-Hiragana and katakana have their own cards, in 28 series. Each series has three passes: reading the sign, recognizing it by ear, then writing it. The back gives the same sound in the other syllabary and a word that uses it. Two short guides follow the series: the signs that look alike (シ and ツ, ソ and ン) and the spelling rules (ー, small ッ, small vowels).
+Hiragana and katakana have their own cards, in 28 series. Each series has three passes: reading the sign, recognizing it by ear, then writing it. The back gives the same sound in the other syllabary and a word that uses it. Lessons follow the series, each with its own exercise:
+
+- **Long vowels**, **the small っ**, **voiced sounds** and **combined sounds**: every way to write them, the traps, and pairs of words that only this sound tells apart (おばさん, aunt, and おばあさん, grandmother), cut into beats and spoken.
+- **Look-alikes**: 25 groups of signs (シ and ツ, ね, れ and わ), with the stroke that settles it in colour, plus the katakana that have a kanji for double.
 
 ### Kanji flashcards
 
@@ -79,6 +82,14 @@ Radical numbers and readings come from KANJIDIC2, shapes from KanjiVG. The Japan
 The Verbs section covers 60 common verbs and 20 forms, from ます to the causative passive. It explains the three groups, transitive and intransitive pairs, respectful and humble verbs, and spoken contractions. Each form has its rule for each group, examples and a flashcard drill with one verb of every kind. Drills stay out of the review schedule.
 
 The choice and order of the verbs are the author's, not an official ranking. Verb groups are checked against JMdict, and the conjugations against a hand-written table in the tests.
+
+### Video lessons
+
+A page lists 47 videos of Julien Fontanier's free French course on YouTube, [Cours de japonais !](https://www.youtube.com/@coursdejaponais), in the order of his own plan: kana, particles, politeness, verbs. Where the app covers the same point, video and lesson are linked both ways, and his names for the verb bases are matched with the ones used here. The app only holds titles, lengths and links. The videos need Internet. This project is not affiliated with him.
+
+### Colour themes
+
+Eight themes, in Profile: Vermilion, Sakura, Matcha, Indigo, Maple, Wisteria, Lagoon and Ink. Each has a light and a dark version and recolours the landscape too. The tests check that every theme is complete and that its text stays readable.
 
 ### Furigana and romaji
 
@@ -128,7 +139,7 @@ The Android build needs the SDK (platform 36, build-tools) and a JDK, not Gradle
 
 ### Rebuilding the content
 
-For expressions, edit `content/src/expressions.txt`, then run `tools/build_expressions.py` and `tools/build_audio.py`. For the kanji structure and the verbs, edit `radicals.txt`, `verbs.txt`, `forms.txt` or `variants.txt` in the same folder, then run `tools/build_guide.py <raw-dir>` and `tools/build_audio.py`. For everything else, edit `content/src/*.txt`, then run `tools/build_content.py <raw-dir>`, `tools/build_guide.py <raw-dir>`, `tools/build_audio.py` (needs `edge-tts` and `ffmpeg`) and `tools/build_fonts.sh`. The raw directory must contain `n1.csv` to `n5.csv` from open-anki-jlpt-decks, `kanji.json` from kanji-data, the KanjiVG XML, and the jmdict-simplified archives extracted to `x_jmdict-fre`, `x_jmdict-examples-eng` and `x_kanjidic2-all`.
+For expressions and the kana rules, edit `content/src/expressions.txt` or `content/src/kana-rules.txt`, then run `tools/build_expressions.py` and `tools/build_audio.py`. For the kanji structure and the verbs, edit `radicals.txt`, `verbs.txt`, `forms.txt` or `variants.txt` in the same folder, then run `tools/build_guide.py <raw-dir>` and `tools/build_audio.py`. For everything else, edit `content/src/*.txt`, then run `tools/build_content.py <raw-dir>`, `tools/build_guide.py <raw-dir>`, `tools/build_audio.py` (needs `edge-tts` and `ffmpeg`) and `tools/build_fonts.sh`. The raw directory must contain `n1.csv` to `n5.csv` from open-anki-jlpt-decks, `kanji.json` from kanji-data, the KanjiVG XML, and the jmdict-simplified archives extracted to `x_jmdict-fre`, `x_jmdict-examples-eng` and `x_kanjidic2-all`.
 
 Voices are synthesized with Microsoft's online voices through `edge-tts`, an unofficial client. Check the terms before redistributing the audio files.
 

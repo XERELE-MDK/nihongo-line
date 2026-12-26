@@ -179,7 +179,7 @@ export const Bubble = ({ mood, children }: { mood?: Mood; children: ReactNode })
 /** Vermilion name stamp. Its colour comes from --k. */
 export const Seal = ({ c, k = '', small }: { c: string; k?: string; small?: boolean }) => (
   <span
-    className={`${k && 'k-' + k} grid flex-none -rotate-4 place-items-center rounded-xl bg-[var(--k,var(--cta))] font-jp leading-none font-bold text-white ${small ? 'size-10 text-[23px]' : 'size-11 text-[25px]'}`}
+    className={`${k && 'k-' + k} grid flex-none -rotate-4 place-items-center rounded-xl bg-[var(--k,var(--seal))] font-jp leading-none font-bold text-white ${small ? 'size-10 text-[23px]' : 'size-11 text-[25px]'}`}
     lang="ja"
     aria-hidden
   >

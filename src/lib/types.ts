@@ -25,6 +25,24 @@ export interface Kana {
   x?: [string, string, string, string];
   key: string;
 }
+/** Kana, romaji, meaning, voice. */
+export type RuleWord = [string, string, string, string];
+/** A reading rule of kana: long vowels, the small っ… */
+export interface KanaRule {
+  id: string;
+  c: string;
+  t: string;
+  s: string;
+  /** Introduction. */
+  x: string[];
+  /** Each way to write it, with words. */
+  r: { k: string; x: string; w: RuleWord[] }[];
+  /** Words that only this sound tells apart. */
+  p: [RuleWord, RuleWord][];
+  n: string[];
+  /** Question, voice, right spelling, then the wrong ones. */
+  q: string[][];
+}
 export interface GrammarExample {
   j: string;
   f: string;

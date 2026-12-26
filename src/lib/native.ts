@@ -1,7 +1,10 @@
 /** Bridge to the Android shell. Absent in a browser. */
 interface Shell {
   stopSpeak(): void;
-  setDark(dark: boolean): void;
+  /** Colours of the status bar, the navigation bar and the page behind, as #rrggbb. */
+  setColors(dark: boolean, sky: string, paper: string, page: string): void;
+  /** Opens a YouTube address outside the app. */
+  openVideo(url: string): void;
   openVoiceSettings(): void;
   http(id: string, method: string, url: string, headers: string, body: string): void;
   discover(id: string): void;

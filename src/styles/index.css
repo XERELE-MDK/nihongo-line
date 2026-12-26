@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './components.css';
+@import './palettes.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
@@ -41,7 +42,8 @@
 }
 
 /* Paper, ink, vermilion. The sky and hills have their own tokens so the scene can turn to night. */
-:root {
+:root,
+[data-palette='shu'] {
   --bg: #fff5e1;
   --surface: #fffefa;
   --ink: #33243a;
@@ -50,6 +52,7 @@
   --edge: #dcc59b;
   --soft: #fbe9c8;
   --cta: #d63e26;
+  --seal: #d63e26;
   --ctae: #a3270f;
   --ctat: #fff;
   --good: #3f7a1f;
@@ -75,6 +78,8 @@
   --win: #4c6a97;
   --cloud: #fff;
   --glass: #fffefae8;
+  --night: #33244f;
+  --nighte: #1c1230;
   --ui: Nunito, Baloo, Zen, system-ui, sans-serif;
   --hd: Baloo, Zen, Nunito, sans-serif;
   --jp: Zen, 'Noto Sans CJK JP', 'Noto Sans JP', 'Hiragino Sans', sans-serif;
@@ -91,6 +96,7 @@
   --edge: #12122b;
   --soft: #37376a;
   --cta: #e5523a;
+  --seal: #e5523a;
   --ctae: #96291a;
   --ctat: #fff;
   --good: #a6db78;
@@ -114,6 +120,8 @@
   --win: #ffd257;
   --cloud: #6f5a9766;
   --glass: #29294fe8;
+  --night: #33244f;
+  --nighte: #1c1230;
   color-scheme: dark;
 }
 
@@ -126,6 +134,9 @@
   --color-edge: var(--edge);
   --color-soft: var(--soft);
   --color-cta: var(--cta);
+  --color-ctat: var(--ctat);
+  --color-night: var(--night);
+  --color-nighte: var(--nighte);
   --color-good: var(--good);
   --color-goodbg: var(--goodbg);
   --color-goode: var(--goode);

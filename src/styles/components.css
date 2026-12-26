@@ -633,8 +633,8 @@
     gap: 14px;
   }
   .live {
-    background: #33244f;
-    box-shadow: 0 5px 0 #1c1230;
+    background: var(--night);
+    box-shadow: 0 5px 0 var(--nighte);
   }
   .waves {
     display: flex;

@@ -1,0 +1,160 @@
+# allongements|長|Les allongements|Tenir une voyelle deux temps
+> Une voyelle longue se tient deux temps au lieu d'un. Ce n'est pas un effet de style : elle change le mot.
+> Comptez les temps en tapant du doigt. おばさん, « tante », en a quatre : o, ba, sa, n. おばあさん, « grand-mère », en a cinq : o, ba, a, sa, n.
+= ああ|Après un son en a, on ajoute あ.
+- おかあさん|okāsan|mère
+- おばあさん|obāsan|grand-mère
+- まあまあ|māmā|couci-couça
+= いい|Après un son en i, on ajoute い.
+- おじいさん|ojiisan|grand-père
+- ちいさい|chiisai|petit
+- おいしい|oishii|délicieux
+= うう|Après un son en ou, on ajoute う.
+- くうき|kūki|air
+- ゆうがた|yūgata|fin d'après-midi
+- すうじ|sūji|chiffre
+= えい|Après un son en é, on écrit presque toujours い, et on tient le é : せんせい s'entend « sennséé ».
+- せんせい|sensei|professeur
+- とけい|tokei|montre
+- えいが|eiga|film
+= ええ|Quelques mots seulement s'écrivent avec え.
+- おねえさん|onēsan|grande sœur
+- ええ|ē|oui
+= おう|Après un son en o, on écrit presque toujours う, et on tient le o. Le う ne se prononce pas « ou ».
+- がっこう|gakkō|école
+- おとうさん|otōsan|père
+- ありがとう|arigatō|merci
+= おお|Quelques mots courants s'écrivent avec お. Ils s'apprennent par cœur.
+- おおきい|ōkii|grand
+- とおい|tōi|loin
+- こおり|kōri|glace
+- おおい|ōi|nombreux
+- とおり|tōri|rue
+= ょう ゅう|Un son combiné s'allonge aussi avec う.
+- きょう|kyō|aujourd'hui
+- ぎゅうにゅう|gyūnyū|lait
+- びょうき|byōki|maladie
+= ー|En katakana, une seule barre suffit, quelle que soit la voyelle. Dans un texte vertical, elle devient verticale.
+- コーヒー|kōhī|café
+- ケーキ|kēki|gâteau
+- スーパー|sūpā|supermarché
+~ おばさん|obasan|tante|おばあさん|obāsan|grand-mère
+~ おじさん|ojisan|oncle|おじいさん|ojiisan|grand-père
+~ ゆき|yuki|neige|ゆうき|yūki|courage
+~ ここ|koko|ici|こうこう|kōkō|lycée
+~ とる|toru|prendre|とおる|tōru|passer
+~ くろ|kuro|noir|くろう|kurō|peine, effort
+~ ビル|biru|immeuble|ビール|bīru|bière
+~ ちず|chizu|carte|チーズ|chīzu|fromage
+! おもう, « penser », n'a pas de voyelle longue. Son う est la terminaison du verbe, on dit omo-u.
+! En rōmaji, un trait marque la longueur : ā, ū, ē, ō. Le i long s'écrit ii en hiragana et ī en katakana.
+! Pour taper une voyelle longue, suivez les kana et non le son : gakkou pour がっこう, ookii pour おおきい.
+? gakkō, école|がっこう|がっこお|がっこ
+? ōkii, grand|おおきい|おうきい|おきい
+? sensei, professeur|せんせい|せんせえ|せんせ
+? onēsan, grande sœur|おねえさん|おねいさん|おねさん
+? kōri, glace|こおり|こうり|こり
+? kūki, air|くうき|くき|くうきい
+? kēki, gâteau|ケーキ|ケイキ|ケキー
+# pause|促|La petite pause|っ et ッ, un temps de silence
+> Le petit っ n'a pas de son. Il marque un temps de silence, bouche déjà prête pour la consonne qui suit.
+> Sa taille compte : つ en grand se lit tsu, っ en petit est une pause. En rōmaji, on double la consonne.
+= っ + k|La gorge se ferme un temps, puis le k éclate.
+- がっこう|gakkō|école
+- けっこん|kekkon|mariage
+= っ + s|Pas de silence complet ici : on tient le s.
+- ざっし|zasshi|magazine
+- まっすぐ|massugu|tout droit
+= っ + t|La langue reste collée un temps derrière les dents.
+- きって|kitte|timbre
+- ちょっと|chotto|un peu
+= っ + ch|En rōmaji, on écrit t devant ch.
+- まっちゃ|matcha|thé vert en poudre
+- こっち|kotchi|par ici
+= っ + p|Les lèvres restent fermées un temps.
+- きっぷ|kippu|billet
+- いっぱい|ippai|plein
+= ッ|Même règle en katakana. Les mots étrangers doublent aussi le d ou le g.
+- ベッド|beddo|lit
+- コップ|koppu|verre
+- サッカー|sakkā|football
+~ きて|kite|viens|きって|kitte|timbre
+~ かこ|kako|passé|かっこ|kakko|parenthèse
+~ おと|oto|bruit|おっと|otto|mari
+~ さき|saki|avant, devant|さっき|sakki|tout à l'heure
+~ ぶか|buka|subordonné|ぶっか|bukka|coût de la vie
+~ いた|ita|planche|いった|itta|est allé
+! Devant n et m, la pause s'écrit ん et non っ : こんにちは, あんまり.
+! Entre amis, un っ final coupe le mot net, comme un cri : あっ !
+? kitte, timbre|きって|きて|きつて
+? zasshi, magazine|ざっし|ざし|ざしい
+? matcha, thé vert en poudre|まっちゃ|まちゃ|まつちゃ
+? beddo, lit|ベッド|ベド|ベツド
+? chotto, un peu|ちょっと|ちょと|ちょうと
+# voiles|濁|Les sons voilés|゛ et ゜, les accents des kana
+> Deux petits traits en haut à droite, ゛, font vibrer la gorge. Posez la main sur votre cou : rien ne bouge pour か, tout vibre pour が.
+> Le petit rond, ゜, ne se pose que sur la série H. Il donne le son P.
+= か → が|K devient G, toujours dur, comme dans « gare ».
+- かぎ|kagi|clé
+- ごはん|gohan|repas, riz
+= さ → ざ|S devient Z. し devient じ, ji.
+- みず|mizu|eau
+- かぜ|kaze|vent
+- じかん|jikan|temps, heure
+= た → だ|T devient D.
+- だれ|dare|qui
+- でんわ|denwa|téléphone
+= は → ば|H devient B.
+- かばん|kaban|sac
+- たべる|taberu|manger
+= は → ぱ|Avec le rond, H devient P.
+- えんぴつ|enpitsu|crayon
+- さんぽ|sanpo|promenade
+= ぢ づ|Ils se prononcent comme じ et ず. On les voit surtout quand un mot se répète ou s'attache à un autre.
+- つづく|tsuzuku|continuer
+- はなぢ|hanaji|saignement de nez
+~ かき|kaki|kaki, le fruit|かぎ|kagi|clé
+~ また|mata|encore|まだ|mada|pas encore
+~ ふた|futa|couvercle|ぶた|buta|cochon
+~ てんき|tenki|temps qu'il fait|でんき|denki|électricité
+~ こま|koma|toupie|ごま|goma|sésame
+~ ばん|ban|soir|パン|pan|pain
+! Quand deux mots se collent, le second se voile souvent : て, « main », et かみ, « papier », donnent てがみ, « lettre ».
+! Pour taper ぢ et づ, écrivez di et du.
+? kagi, clé|かぎ|かき|がき
+? mizu, eau|みず|みづ|みす
+? tsuzuku, continuer|つづく|つずく|つつく
+? enpitsu, crayon|えんぴつ|えんびつ|えんひつ
+? denwa, téléphone|でんわ|てんわ|でんは
+# combines|拗|Les sons combinés|きゃ, しゅ, ちょ et les petites voyelles
+> Un signe en i suivi d'un petit ゃ, ゅ ou ょ se lit d'un seul coup : き et ゃ donnent きゃ, kya, un seul temps.
+> Écrit en grand, や reste à part : きや se lit ki-ya, en deux temps.
+= ゃ|Le i laisse la place à a.
+- きゃく|kyaku|client
+- おちゃ|ocha|thé
+- しゃしん|shashin|photo
+= ゅ|Le i laisse la place à ou.
+- しゅみ|shumi|loisir
+- じゅく|juku|cours du soir
+= ょ|Le i laisse la place à o.
+- りょこう|ryokō|voyage
+- じしょ|jisho|dictionnaire
+= しゃ ちゃ じゃ|Avec し, ち et じ, le rōmaji n'écrit pas de y : sha, cha, ja.
+- いしゃ|isha|médecin
+- ちゃいろ|chairo|marron
+= ファ ティ チェ|En katakana, une petite voyelle remplace celle du signe d'avant : フ, fu, et ォ donnent フォ, fo.
+- フォーク|fōku|fourchette
+- パーティー|pātī|fête
+- カフェ|kafe|café, le lieu
+~ びよういん|biyōin|salon de coiffure|びょういん|byōin|hôpital
+~ じゆう|jiyū|liberté|じゅう|jū|dix
+~ きやく|kiyaku|règlement|きゃく|kyaku|client
+~ いしや|ishiya|tailleur de pierre|いしゃ|isha|médecin
+~ ひやく|hiyaku|bond en avant|ひゃく|hyaku|cent
+! Un son combiné peut s'allonger : きょ dure un temps, きょう deux.
+! La petite voyelle se dessine en bas à gauche de sa case, plus petite que les autres signes.
+? shashin, photo|しゃしん|しやしん|さしん
+? ryokō, voyage|りょこう|りよこう|りょこ
+? ocha, thé|おちゃ|おちや|おっちゃ
+? fōku, fourchette|フォーク|フオーク|ホーク
+? byōin, hôpital|びょういん|びよういん|びょいん

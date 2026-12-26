@@ -157,6 +157,7 @@ station(1,'外来音 2',['うぃ','うぇ','うぉ','しぇ','じぇ','ちぇ','
 def check(s,where):
     if KJ.search(RUBY.sub('',s)): warn.append((where,s))
 grammar=[]
+EXTRA={'よ, ね, よね':('よね','よね','Le petit mot de la fin'),'たり…たり':('例','れい','Citer des exemples'),'始める, 続ける, 終わる':('始終','しじゅう','Du début à la fin')}
 for n in (5,4):
     cur=None; gs=[]
     for l in open(SRC/f'n{n}-grammar.txt').read().strip().split('\n'):
@@ -168,12 +169,17 @@ for n in (5,4):
             if len(set(ds+[ans]))!=4: warn.append(('distracteurs',l))
             v='FM'[len(cur['e'])%2]
             cur['e'].append({'j':jp,'f':fr,'d':ds,'a':tts(jp,v,-20 if n==5 else -12)})
-    for i,g in enumerate(gs): lines[n][i]['g']=[g['id']]
+    for i,g in enumerate(gs):
+        # Past the last station of words, a point gets a station of its own: the others keep their place, and progress with them.
+        if i==len(lines[n]): h=EXTRA[g['t']]; lines[n].append({'jp':h[0],'kana':h[1],'ro':romaji(h[1]).capitalize(),'fr':h[2],'w':[],'k':[]})
+        lines[n][i]['g']=[g['id']]
     for s in lines[n][len(gs):]: s['g']=[]
     grammar+=gs
 # ---------- expressions
 from build_expressions import themes as read_themes
 themes=read_themes(tts)
+from build_kana_rules import rules as read_rules
+rules=read_rules(tts)
 # ---------- exams
 mix=[]
 SIM=['日目白百自','人入八','大太犬天','木本休体','土士王上','千干午牛','見貝員買','話語読詩','聞間問開閉','会合今','待持時特','東車乗','右石古左','母毎海','学字','名各夕','書事','来米','雨電雪','先生','水氷永','食飲飯館','新親','安女姉妹','少小','友反','早朝','国図園','外多','男町田','行待','高京','川州','長髪','前後','駅験','近遠送','兄弟','父母','手毛','足走起','思悪','火災','山出','力刀','銀鉄','作昨','度広店','明朝','赤青黒','春夏秋冬','着差','写号','肉内','週道','薬楽','野里','病院','歌','何同']
@@ -265,7 +271,7 @@ for n in (5,4):
     print(n,{k:len(v) for k,v in E.items()})
 # ---------- write
 def dump(name,o): (OUT/name).write_text(json.dumps(o,ensure_ascii=False,separators=(',',':')))
-dump('core.json',{'words':words,'kana':kana,'grammar':grammar,'themes':themes,'lines':{'K':KS,**{f'N{n}':lines[n] for n in lines}}})
+dump('core.json',{'words':words,'kana':kana,'grammar':grammar,'themes':themes,'rules':rules,'lines':{'K':KS,**{f'N{n}':lines[n] for n in lines}}})
 dump('kanji.json',kanji); dump('exams.json',{f'N{n}':exams[n] for n in exams})
 (ROOT/'content/audio-jobs.json').write_text(json.dumps({'jobs':jobs,'mix':mix},ensure_ascii=False))
 print('mots',len(words),'fallback EN',sum(w[7] for w in words),'kanji',len(kanji),'kanji EN',sum('en' in k for k in kanji.values()),'audio',len(jobs),'mix',len(mix))

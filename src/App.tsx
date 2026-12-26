@@ -6,6 +6,7 @@ import { go } from './lib/util.ts';
 import { Exam, ExamHome } from './screens/Exam.tsx';
 import { Expression, Expressions, Series, Theme } from './screens/Expressions.tsx';
 import { Home, Welcome } from './screens/Home.tsx';
+import { AlikePage, AlikeTest, RulePage, RuleTest } from './screens/KanaRules.tsx';
 import { Kanas, KanaSeries } from './screens/Kanas.tsx';
 import { Kanjis, KanjiSeries } from './screens/Kanjis.tsx';
 import { Deck, Lesson, Practice, Station } from './screens/Lesson.tsx';
@@ -14,6 +15,7 @@ import { Cards, ReviewHome } from './screens/Review.tsx';
 import { Kanji, Search, Word } from './screens/Search.tsx';
 import { Radicals, RadicalSeries } from './screens/Radicals.tsx';
 import { RadicalPage, Structure } from './screens/Structure.tsx';
+import { Videos } from './screens/Videos.tsx';
 import { Drill, FormPage, Topic, VerbPage, Verbs } from './screens/Verbs.tsx';
 
 const TABS = [
@@ -29,6 +31,8 @@ const SCREENS: Record<string, (b: string, c: string) => ReactNode> = {
   expressions: (b) => (b ? <Theme key={b} id={b} /> : <Expressions />),
   kana: (b) => <Kanas key={b} id={b} />,
   'serie-kana': (b, c) => <KanaSeries key={b + c} id={b} step={c} />,
+  regle: (b, c) => (c ? <RuleTest key={b} id={b} /> : <RulePage key={b} id={b} />),
+  confondre: (b, c) => (c ? <AlikeTest key={b} s={b} /> : <AlikePage key={b} s={b} />),
   kanjis: (b = '', c) => <Kanjis key={b + c} id={b} all={c === 'tous'} />,
   'serie-kanji': (b, c) => <KanjiSeries key={b + c} id={b} step={c} />,
   structure: () => <Structure />,
@@ -36,6 +40,7 @@ const SCREENS: Record<string, (b: string, c: string) => ReactNode> = {
   'serie-radicaux': (b, c) => <RadicalSeries key={b + c} id={b} step={c} />,
   radical: (b) => <RadicalPage key={b} n={+b} />,
   verbes: (b) => (b ? <Topic key={b} id={b} /> : <Verbs />),
+  videos: () => <Videos />,
   verbe: (b) => <VerbPage key={b} jp={b} />,
   forme: (b) => <FormPage key={b} id={b} />,
   exercice: (b) => <Drill key={b} id={b} />,
@@ -72,7 +77,7 @@ function Tabs({ at }: { at: string }) {
           onClick={() => go('#/' + p)}
         >
           <span
-            className={`relative grid h-[38px] w-10 place-items-center rounded-xl font-jp text-[25px] leading-none font-bold transition-transform duration-150 ${at === p ? '-rotate-4 bg-cta text-white' : ''}`}
+            className={`relative grid h-[38px] w-10 place-items-center rounded-xl font-jp text-[25px] leading-none font-bold transition-transform duration-150 ${at === p ? '-rotate-4 bg-cta text-ctat' : ''}`}
             lang="ja"
           >
             {seal}

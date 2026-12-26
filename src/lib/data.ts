@@ -4,6 +4,7 @@ import type {
   Guide,
   Item,
   Kana,
+  KanaRule,
   KanjiInfo,
   LineId,
   Part,
@@ -18,6 +19,7 @@ type Core = {
   words: [number, string, string, string, string, number, string, number?][];
   kana: [string, string, string, string[][], Kana['x']?][];
   grammar: Omit<Grammar, 'key'>[];
+  rules: KanaRule[];
   lines: Record<LineId, Omit<StationInfo, 'id' | 'line' | 'i'>[]>;
   themes: (Omit<Theme, 'n' | 'p'> & {
     p: (Pick<Expr, 'j' | 'a' | 'pol' | 'sit' | 'n' | 'rep'> & { r: string; f: string })[];
@@ -38,6 +40,7 @@ export const D = {
   byKey: new Map<string, Item>(),
   guide: {} as Guide,
   radicals: [] as RadicalCard[],
+  rules: [] as KanaRule[],
 };
 
 /** Furigana notation: 漢字[かんじ]. */
@@ -69,6 +72,7 @@ export async function loadData() {
     key: `w:${jp}|${kana}`,
   }));
   D.kana = core.kana.map(([c, ro, a, s, x]) => ({ c, ro, a, s, x, key: 'a:' + c }));
+  D.rules = core.rules;
   D.grammar = core.grammar.map((g) => ({ ...g, key: 'g:' + g.id }));
   D.kanji = kanji;
   D.exams = exams;

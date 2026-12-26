@@ -25,7 +25,7 @@ export const Romaji = ({ children }: { children: ReactNode }) => (
 );
 export const Politeness = ({ p }: { p: Expr['pol'] }) => (
   <span
-    className={`inline-block rounded-[9px] px-[11px] py-[3px] text-[15px] font-bold ${p === 'T' ? 'bg-[#33244F] text-[#FFF3DC]' : p === 'F' ? 'bg-goldbg text-ink' : 'bg-soft text-ink'}`}
+    className={`inline-block rounded-[9px] px-[11px] py-[3px] text-[15px] font-bold ${p === 'T' ? 'bg-night text-[#FFF3DC]' : p === 'F' ? 'bg-goldbg text-ink' : 'bg-soft text-ink'}`}
   >
     {POLITENESS[p]}
   </span>

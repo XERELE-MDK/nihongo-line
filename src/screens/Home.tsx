@@ -193,7 +193,7 @@ export function Home() {
           {S.level === 'K' ? <NextKana /> : <NextKanji />}
           {n > 0 && (
             <button
-              className="flex w-full items-center gap-3.5 rounded-[18px] bg-[#33244F] px-4 py-2.5 text-lg leading-tight font-bold text-[#FFF3DC] shadow-[0_5px_0_#1C1230]"
+              className="flex w-full items-center gap-3.5 rounded-[18px] bg-night px-4 py-2.5 text-lg leading-tight font-bold text-[#FFF3DC] shadow-[0_5px_0_var(--nighte)]"
               onClick={() => go('#/cartes')}
             >
               <b className="pt-1 font-hd text-[34px] leading-none font-extrabold">{n}</b>

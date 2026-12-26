@@ -1,4 +1,4 @@
-"""Compile content/src/expressions.txt into public/data/core.json and the audio job list, without the raw dictionaries.
+"""Compile content/src/expressions.txt and kana-rules.txt into public/data/core.json and the audio job list, without the raw dictionaries.
 Usage: python tools/build_expressions.py   then build_audio.py for the new voices.
 
 # title|French name|id|seal kanji|JLPT level
@@ -35,7 +35,8 @@ def main():
     def tts(text,voice='F',rate=-10,pitch=0):   # same key as build_content.py
         text=plain(text).replace(' ','').replace('*',''); k=hashlib.sha1(f'{voice}{rate}{pitch}{text}'.encode()).hexdigest()[:12]
         jobs['jobs'][k]={'t':text,'v':voice,'r':rate,'p':pitch}; return k
-    core['themes']=themes(tts)
+    from build_kana_rules import rules
+    core['themes']=themes(tts); core['rules']=rules(tts)
     C.write_text(json.dumps(core,ensure_ascii=False,separators=(',',':'))); J.write_text(json.dumps(jobs,ensure_ascii=False))
     print(len(core['themes']),'themes',sum(len(t['p']) for t in core['themes']),'expressions')
 if __name__=='__main__': main()

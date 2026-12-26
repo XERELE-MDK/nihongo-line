@@ -11,6 +11,8 @@ export interface Settings {
   furiWas: 'all' | 'smart' | 'tap' | 'none';
   romaji: boolean;
   theme: 'auto' | 'light' | 'dark';
+  /** Colour theme: one of PALETTES in theme.ts. */
+  palette: string;
   cards: 'read' | 'mix' | 'listen';
   typing: boolean;
   rate: number;
@@ -28,6 +30,7 @@ const DEF: Settings = {
   furiWas: 'smart',
   romaji: true,
   theme: 'auto',
+  palette: 'shu',
   cards: 'mix',
   typing: true,
   rate: 1,

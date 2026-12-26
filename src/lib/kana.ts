@@ -176,3 +176,16 @@ export function toRomaji(kana: string) {
   }
   return out.replace(/ou|oo/g, 'ō').replace(/uu/g, 'ū');
 }
+/** A word cut into beats: a small ゃ joins the sign before it; っ, ん and ー each last one. */
+export const beats = (kana: string) => kana.match(/.[ゃゅょぁぃぅぇぉャュョァィゥェォ]?/gu) ?? [];
+/** The beats of two close words that tell them apart, once their common start and end are set aside. */
+export function differs(a: string, b: string): [number[], number[]] {
+  const x = beats(a),
+    y = beats(b);
+  let i = 0,
+    j = 0;
+  while (i < Math.min(x.length, y.length) && x[i] === y[i]) i++;
+  while (j < Math.min(x.length, y.length) - i && x.at(-1 - j) === y.at(-1 - j)) j++;
+  const range = (n: number) => Array.from({ length: Math.max(0, n - i - j) }, (_, k) => i + k);
+  return [range(x.length), range(y.length)];
+}

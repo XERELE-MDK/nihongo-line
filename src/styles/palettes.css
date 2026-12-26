@@ -1,0 +1,372 @@
+/* Colour themes. The first one, vermilion, lives in index.css. Every other one redefines the same tokens, once for
+   light and once for dark; test/look.test.js checks that none is missing and that text stays readable. The doubled selector outweighs :root, which comes later. */
+[data-palette='sakura'][data-palette] {
+  --seal: #c02e63;
+  --bg: #fff0f3;
+  --surface: #fffafb;
+  --ink: #3d1f33;
+  --muted: #7b5168;
+  --rule: #f3cdd8;
+  --edge: #e3aebf;
+  --soft: #fde0e7;
+  --cta: #c02e63;
+  --ctae: #8c1c46;
+  --ctat: #fff;
+  --goldbg: #fdeccb;
+  --sky1: #f3b3cb;
+  --sky2: #fdeef1;
+  --skyt: #4a1f3a;
+  --sun: #fff1c4;
+  --fuji: #a58ac0;
+  --hill1: #9cc07a;
+  --hill2: #c5d99a;
+  --tree: #e58fb0;
+  --night: #5a2346;
+  --nighte: #3c1530;
+  --glass: #fffafbe8;
+}
+[data-palette='sakura'][data-theme='dark'] {
+  --seal: #9a3560;
+  --bg: #2a1628;
+  --surface: #3d2239;
+  --ink: #ffeaf1;
+  --muted: #d3b0c6;
+  --rule: #603a58;
+  --edge: #1b0c19;
+  --soft: #4c2b46;
+  --cta: #ee6d98;
+  --ctae: #9a3560;
+  --ctat: #2a0e1c;
+  --goldbg: #54403f;
+  --sky1: #241030;
+  --sky2: #8a4469;
+  --skyt: #ffeaf1;
+  --sun: #ffe6c9;
+  --fuji: #4a2f5c;
+  --hill1: #3a3355;
+  --hill2: #4a3352;
+  --tree: #8c4a72;
+  --night: #6a2f58;
+  --nighte: #1b0c19;
+  --glass: #3d2239e8;
+}
+[data-palette='matcha'][data-palette] {
+  --seal: #9c3434;
+  --bg: #eff3dd;
+  --surface: #fcfdf4;
+  --ink: #26331f;
+  --muted: #57664a;
+  --rule: #cfdab0;
+  --edge: #b4c48c;
+  --soft: #e0e8c4;
+  --cta: #9c3434;
+  --ctae: #6d2020;
+  --ctat: #fff;
+  --goldbg: #f7ecc0;
+  --sky1: #b5d9bd;
+  --sky2: #eef5dc;
+  --skyt: #22351f;
+  --sun: #ffe08a;
+  --fuji: #7fa08f;
+  --hill1: #7fae4c;
+  --hill2: #aecb74;
+  --tree: #3f7a3a;
+  --night: #2c4427;
+  --nighte: #1a2c17;
+  --glass: #fcfdf4e8;
+}
+[data-palette='matcha'][data-theme='dark'] {
+  --seal: #8d463d;
+  --bg: #16241a;
+  --surface: #223528;
+  --ink: #f1f5de;
+  --muted: #b4c6a8;
+  --rule: #3b543d;
+  --edge: #0c160f;
+  --soft: #2b4231;
+  --cta: #e08a7e;
+  --ctae: #8d463d;
+  --ctat: #2a0f0b;
+  --goldbg: #4a4a2e;
+  --sky1: #0f1f1a;
+  --sky2: #2f5a48;
+  --skyt: #f1f5de;
+  --sun: #fff0bf;
+  --fuji: #27473d;
+  --hill1: #24452c;
+  --hill2: #2d5236;
+  --tree: #3a6b3c;
+  --night: #3a5a35;
+  --nighte: #0c160f;
+  --glass: #223528e8;
+}
+[data-palette='ai'][data-palette] {
+  --seal: #22549c;
+  --bg: #e9f0f7;
+  --surface: #fbfdff;
+  --ink: #16294a;
+  --muted: #50617f;
+  --rule: #c5d5e7;
+  --edge: #a4bbd5;
+  --soft: #d8e5f1;
+  --cta: #22549c;
+  --ctae: #143566;
+  --ctat: #fff;
+  --goldbg: #fbeec6;
+  --sky1: #5fa6d8;
+  --sky2: #dcecf6;
+  --skyt: #10254a;
+  --sun: #ffe08a;
+  --fuji: #4d6fae;
+  --hill1: #5f9fa3;
+  --hill2: #9cc5c0;
+  --tree: #2f7487;
+  --night: #1b3565;
+  --nighte: #0f2145;
+  --glass: #fbfdffe8;
+}
+[data-palette='ai'][data-theme='dark'] {
+  --seal: #3a62a0;
+  --bg: #0e1a33;
+  --surface: #182a4d;
+  --ink: #e8f1fd;
+  --muted: #a5b9d8;
+  --rule: #2b4474;
+  --edge: #070e1e;
+  --soft: #22396a;
+  --cta: #7fb0f5;
+  --ctae: #3a62a0;
+  --ctat: #0a1a36;
+  --goldbg: #3d4148;
+  --sky1: #081226;
+  --sky2: #254a80;
+  --skyt: #e8f1fd;
+  --sun: #fff0bf;
+  --fuji: #1d3866;
+  --hill1: #16405a;
+  --hill2: #1d4f66;
+  --tree: #236078;
+  --night: #2c5290;
+  --nighte: #070e1e;
+  --glass: #182a4de8;
+}
+[data-palette='momiji'][data-palette] {
+  --seal: #a8480f;
+  --bg: #fdf0dc;
+  --surface: #fffbf4;
+  --ink: #3e2115;
+  --muted: #7a5641;
+  --rule: #ecd0a8;
+  --edge: #d8b27c;
+  --soft: #f9e0bd;
+  --cta: #a8480f;
+  --ctae: #742d05;
+  --ctat: #fff;
+  --goldbg: #fdeab0;
+  --sky1: #f0b77a;
+  --sky2: #fdeccd;
+  --skyt: #47230f;
+  --sun: #ffd25e;
+  --fuji: #a07a8c;
+  --hill1: #c99a3c;
+  --hill2: #e2bf63;
+  --tree: #c8501e;
+  --night: #5e2a18;
+  --nighte: #3c180c;
+  --glass: #fffbf4e8;
+}
+[data-palette='momiji'][data-theme='dark'] {
+  --seal: #994a1c;
+  --bg: #24140f;
+  --surface: #3a231a;
+  --ink: #ffeeda;
+  --muted: #dabba2;
+  --rule: #5c3b2b;
+  --edge: #140a07;
+  --soft: #4d3024;
+  --cta: #f58e52;
+  --ctae: #994a1c;
+  --ctat: #2a0f04;
+  --goldbg: #553f22;
+  --sky1: #1d0f16;
+  --sky2: #6e3324;
+  --skyt: #ffeeda;
+  --sun: #ffe0a0;
+  --fuji: #4a2a35;
+  --hill1: #4a3320;
+  --hill2: #5e4026;
+  --tree: #8f3d1c;
+  --night: #7a3a22;
+  --nighte: #140a07;
+  --glass: #3a231ae8;
+}
+[data-palette='fuji'][data-palette] {
+  --seal: #6a3fb0;
+  --bg: #f3effa;
+  --surface: #fdfcff;
+  --ink: #2c2148;
+  --muted: #675a86;
+  --rule: #d8cdea;
+  --edge: #bcaddb;
+  --soft: #e8e0f5;
+  --cta: #6a3fb0;
+  --ctae: #472680;
+  --ctat: #fff;
+  --goldbg: #fbeec6;
+  --sky1: #a9a4e4;
+  --sky2: #efe9fa;
+  --skyt: #2a1d50;
+  --sun: #ffe79a;
+  --fuji: #7a78bd;
+  --hill1: #84b08a;
+  --hill2: #b5d1a8;
+  --tree: #9a78cc;
+  --night: #3e2b70;
+  --nighte: #281a4d;
+  --glass: #fdfcffe8;
+}
+[data-palette='fuji'][data-theme='dark'] {
+  --seal: #65479f;
+  --bg: #1a1430;
+  --surface: #2a2149;
+  --ink: #f2ecff;
+  --muted: #bfb2dd;
+  --rule: #443769;
+  --edge: #0e0a1d;
+  --soft: #3a2f60;
+  --cta: #b795f2;
+  --ctae: #65479f;
+  --ctat: #1d1038;
+  --goldbg: #473c46;
+  --sky1: #130d2a;
+  --sky2: #553d8c;
+  --skyt: #f2ecff;
+  --sun: #fff0bf;
+  --fuji: #3a2f6d;
+  --hill1: #2b3a5c;
+  --hill2: #38406e;
+  --tree: #65509a;
+  --night: #50408c;
+  --nighte: #0e0a1d;
+  --glass: #2a2149e8;
+}
+[data-palette='umi'][data-palette] {
+  --seal: #0c6a70;
+  --bg: #e6f5f1;
+  --surface: #fafefc;
+  --ink: #14373a;
+  --muted: #4a686a;
+  --rule: #bfe0d9;
+  --edge: #9ccbc3;
+  --soft: #d3ece6;
+  --cta: #0c6a70;
+  --ctae: #06474b;
+  --ctat: #ffffff;
+  --goldbg: #fbeec6;
+  --sky1: #7fd3d0;
+  --sky2: #e3f6ef;
+  --skyt: #0d3f44;
+  --sun: #ffe08a;
+  --fuji: #6f97b5;
+  --hill1: #7dbb8f;
+  --hill2: #b4dcae;
+  --tree: #2d8a78;
+  --night: #14474c;
+  --nighte: #0a2c30;
+  --glass: #fafefce8;
+}
+[data-palette='umi'][data-theme='dark'] {
+  --seal: #2f7f7c;
+  --bg: #0c2226;
+  --surface: #15353a;
+  --ink: #e6f8f4;
+  --muted: #a4c8c6;
+  --rule: #285057;
+  --edge: #06151a;
+  --soft: #1f464c;
+  --cta: #6fd6cd;
+  --ctae: #2f7f7c;
+  --ctat: #06282a;
+  --goldbg: #3d4a3a;
+  --sky1: #081b22;
+  --sky2: #1d5560;
+  --skyt: #e6f8f4;
+  --sun: #fff0bf;
+  --fuji: #1b4452;
+  --hill1: #174a48;
+  --hill2: #205a54;
+  --tree: #2a6e62;
+  --night: #1f5a5e;
+  --nighte: #06151a;
+  --glass: #15353ae8;
+}
+[data-palette='sumi'][data-palette] {
+  --seal: #2f2d2b;
+  --bg: #f1efea;
+  --surface: #fdfcfa;
+  --ink: #1f1e1d;
+  --muted: #605d58;
+  --rule: #d6d2c9;
+  --edge: #b9b4a8;
+  --soft: #e4e0d8;
+  --cta: #2f2d2b;
+  --ctae: #0e0d0d;
+  --ctat: #fff;
+  --goldbg: #efe6c8;
+  --sky1: #cfccc5;
+  --sky2: #f2f0eb;
+  --skyt: #1f1e1d;
+  --sun: #e2574c;
+  --fuji: #9a9791;
+  --hill1: #8c8983;
+  --hill2: #b6b3ac;
+  --tree: #5d5a55;
+  --night: #34322f;
+  --nighte: #1a1918;
+  --glass: #fdfcfae8;
+}
+[data-palette='sumi'][data-theme='dark'] {
+  --seal: #6b675f;
+  --bg: #181817;
+  --surface: #262624;
+  --ink: #f3f0e9;
+  --muted: #b5b1a8;
+  --rule: #41403c;
+  --edge: #0b0b0b;
+  --soft: #353431;
+  --cta: #e9e4d8;
+  --ctae: #98948a;
+  --ctat: #1b1a18;
+  --goldbg: #45412f;
+  --sky1: #0f0f0f;
+  --sky2: #3e3d3a;
+  --skyt: #f3f0e9;
+  --sun: #e2574c;
+  --fuji: #34332f;
+  --hill1: #2a2926;
+  --hill2: #393834;
+  --tree: #4b4944;
+  --night: #45433e;
+  --nighte: #0b0b0b;
+  --glass: #262624e8;
+}
+/* Ink wash: the landscape follows, whatever the season. */
+[data-palette='sumi'] .scene {
+  --hill1: #a5a29b;
+  --hill2: #c6c3bc;
+  --tree: #5d5a55;
+  --fuji: #8f8c86;
+}
+[data-palette='sumi'][data-theme='dark'] .scene {
+  --hill1: #2f2e2b;
+  --hill2: #3b3a36;
+  --tree: #55534d;
+  --fuji: #34332f;
+}
+/* Snow at night takes the colour of the sky. The default theme keeps its own blue. */
+[data-palette][data-theme='dark']:not([data-palette='shu'], [data-palette='sumi']) .winter {
+  --hill1: color-mix(in srgb, var(--sky2) 62%, #e6e9f5);
+  --hill2: color-mix(in srgb, var(--sky2) 82%, #e6e9f5);
+  --tree: color-mix(in srgb, var(--sky2) 35%, #eef0fa);
+  --fuji: color-mix(in srgb, var(--sky2) 45%, var(--sky1));
+}

@@ -61,7 +61,7 @@ export function ReviewHome() {
       ) : (
         <>
           {n ? (
-            <section className="grid grid-cols-[1fr_auto] items-end gap-x-3 gap-y-1 rounded-[22px] bg-[#33244F] px-[18px] pt-4 pb-[18px] text-[#FFF3DC] shadow-[0_5px_0_#1C1230]">
+            <section className="grid grid-cols-[1fr_auto] items-end gap-x-3 gap-y-1 rounded-[22px] bg-night px-[18px] pt-4 pb-[18px] text-[#FFF3DC] shadow-[0_5px_0_var(--nighte)]">
               <div>
                 <b className="block font-hd text-[66px] leading-[.95] font-extrabold">{n}</b>
                 <p className="text-lg leading-tight font-bold">{n > 1 ? 'cartes à revoir' : 'carte à revoir'}</p>

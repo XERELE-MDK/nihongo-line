@@ -106,7 +106,7 @@ export function Anatomy({ k }: { k: KanjiInfo }) {
               )}
               <span className="min-w-0 flex-1 leading-snug">
                 <b className="block">{r.fr}</b>
-                <Tag className="bg-cta text-white">Radical</Tag>
+                <Tag className="bg-cta text-ctat">Radical</Tag>
               </span>
               <Icon n="next" s={20} />
             </button>
@@ -125,7 +125,7 @@ export function Anatomy({ k }: { k: KanjiInfo }) {
                   {fr || 'Élément sans nom propre'}
                   {p[1] && <span className="font-normal text-muted">, {PLACE[p[1]]}</span>}
                 </b>
-                {rad && <Tag className="bg-cta text-white">Radical</Tag>}
+                {rad && <Tag className="bg-cta text-ctat">Radical</Tag>}
                 {p[3] && (
                   <span className="text-[15px]">
                     Se lit aussi{' '}

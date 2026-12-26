@@ -158,3 +158,8 @@
 日本[にほん]へ *行[い]った* ことが あります。|Je suis déjà allé au Japon.|行[い]って,行[い]きた,行[い]きます
 すしを 食[た]べた *こと*が ありますか。|As-tu déjà mangé des sushis ?|もの,とき,ところ
 薬[くすり]を 飲[の]んだ *ほう*が いいですよ。|Tu ferais mieux de prendre un médicament.|こと,もの,とき
+# よ, ね, よね|phrase よ / ね / よね|よ apprend quelque chose à l'autre. ね cherche son accord : « n'est-ce pas ? ». よね vérifie ce que l'on croit savoir. À l'écrit soigné, on s'en passe.
+すみません、財布[さいふ]が 落[お]ちました*よ*。|Excusez-moi, votre portefeuille est tombé !|か,を,に
+今日[きょう]は 寒[さむ]いです*ね*。|Il fait froid aujourd'hui, n'est-ce pas ?|よ,か,から
+会議[かいぎ]は 三時[さんじ]からです*よね*。|La réunion est bien à trois heures, non ?|よ,か,から
+この 店[みせ]の ラーメンは おいしいです*よ*。|Les rāmen de ce restaurant sont bons, vous verrez.|か,が,で

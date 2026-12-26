@@ -142,3 +142,15 @@
 社長[しゃちょう]は もう *お帰[かえ]りに なりました*。|Le président est déjà rentré.|お帰[かえ]りしました,お帰[かえ]って しました,お帰[かえ]りに しました
 重[おも]そうですね。私[わたし]が *お持[も]ちします*。|Cela a l'air lourd. Je vais le porter pour vous.|お持[も]ちに なります,お持[も]って します,お持[も]ちしなります
 先生[せんせい]、明日[あした] 何時[なんじ]に *いらっしゃいますか*。|Professeur, à quelle heure viendrez-vous demain ?|まいりますか,おりますか,うかがいますか
+# んです|forme familière + んです|Donne ou demande une explication : « c'est que… ». Devant んです, un nom ou un adjectif en な prend な. À l'écrit : のです.
+どうして 遅[おく]れた*んですか*。|Pourquoi êtes-vous en retard ? Que s'est-il passé ?|ですか,ますか,ませんか
+頭[あたま]が *痛[いた]いんです*。|C'est que j'ai mal à la tête.|痛[いた]いなんです,痛[いた]んです,痛[いた]いだんです
+今日[きょう]は *休[やす]みなんです*。|C'est qu'aujourd'hui, je suis en congé.|休[やす]みんです,休[やす]みだんです,休[やす]みいんです
+# たり…たり|V たり、V たり します|Cite quelques actions parmi d'autres, sans ordre. La forme en て, elle, les enchaîne dans l'ordre. La phrase finit par する.
+日曜日[にちようび]は 本[ほん]を *読[よ]んだり*、音楽[おんがく]を 聞[き]いたり します。|Le dimanche, je lis, j'écoute de la musique, ce genre de choses.|読[よ]みたり,読[よ]むたり,読[よ]ったり
+昨日[きのう]は 掃除[そうじ]を したり、買[か]い物[もの]に 行[い]ったり *しました*。|Hier, j'ai fait le ménage, des courses, etc.|ありました,なりました,いました
+空[そら]が *暗[くら]くなったり*、明[あか]るくなったり しています。|Le ciel s'assombrit, puis s'éclaircit, tour à tour.|暗[くら]くなりたり,暗[くら]くなるたり,暗[くら]いなったり
+# 始める, 続ける, 終わる|V ます + 始める / 続ける / 終わる|Attachés à la base en ます, ils disent où en est l'action : se mettre à, continuer de, finir de.
+去年[きょねん]から 日本語[にほんご]を 習[なら]い*始[はじ]めました*。|Je me suis mis au japonais l'an dernier.|終[お]わりました,すぎました,にくいです
+雨[あめ]が 三日間[みっかかん] *降[ふ]り続[つづ]けました*。|Il a plu trois jours sans s'arrêter.|降[ふ]る続[つづ]けました,降[ふ]って続[つづ]けました,降[ふ]った続[つづ]けました
+この 本[ほん]を *読[よ]み終[お]わったら*、貸[か]して ください。|Quand tu auras fini ce livre, prête-le-moi.|読[よ]む終[お]わったら,読[よ]んで終[お]わったら,読[よ]んだ終[お]わったら
