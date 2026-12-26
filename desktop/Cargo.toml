@@ -3,6 +3,7 @@ name = "nihongo-desktop"
 version = "0.1.0"
 edition = "2021"
 publish = false
+license = "MIT"
 description = "Prototype: the flashcards of Nihongo Line in a native window, written in Rust with Slint."
 
 [lib]

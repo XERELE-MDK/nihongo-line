@@ -2,6 +2,7 @@
   "name": "nihongo-line",
   "version": "3.0.0",
   "private": true,
+  "license": "MIT",
   "description": "JLPT trainer served from your own PC, with offline phone clients and voice.",
   "type": "module",
   "engines": {

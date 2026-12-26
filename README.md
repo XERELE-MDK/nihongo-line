@@ -2,6 +2,29 @@
 
 A JLPT trainer that runs on your own network. Your PC is the server, your phones are the clients, and everything keeps working when the phone is offline. The interface is in French. Each level is a train line, each lesson a station, and Kippu, a shiba stationmaster, guides the way. The landscape follows the season, the light or dark mode and the colour theme.
 
+## Screenshots
+
+In a PC browser:
+
+![Home page in a PC browser, with the expressions of the day and the N5 line](docs/screenshots/web-home.png)
+
+In the Android app (pictures drawn by the real app on a PC, at phone size):
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-card.png" alt="Back of a card: meaning, when to say it, usual reply"><br>Flashcards of expressions</td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-immersion.png" alt="A dialogue at the konbini, all in Japanese"><br>Immersion</td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-kanji.png" alt="Page of the kanji 時, with its strokes and its parts"><br>Kanji</td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-structure.png" alt="The radical in red, the part that gives the reading in blue"><br>Kanji structure</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-lookalikes.png" alt="シ and ツ, with the strokes that differ in red"><br>Look-alike kana</td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-verb.png" alt="The verb 食べる and its first forms"><br>Verbs</td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-exam.png" alt="A timed question on the reading of a word"><br>Mock exam</td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-night.png" alt="Home page at night: the train passes in front of a dark mountain"><br>Night, Indigo theme</td>
+  </tr>
+</table>
+
 ## Start
 
 Requires Node 22.18 or newer and OpenSSL. Install and build once, and build again after each change to the code:
@@ -193,6 +216,8 @@ The phone app needs Flutter 3.44, Rust with the `aarch64-linux-android` and `arm
 
 `desktop/` is a trial of a PC app written entirely in Rust, with Slint for the window. It has the first step (read) of the 32 expression series, with furigana, the recorded voices and the same journal format and review schedule as the phone: it uses `mobile/rust/` directly. It needs Rust and, on Linux, the ALSA development files.
 
+![Window of the prototype: the list of series on the left, a turned card on the right](docs/screenshots/desktop-prototype.png)
+
 ```bash
 npm run desktop
 ```
@@ -214,3 +239,10 @@ Voices are synthesized with Microsoft's online voices through `edge-tts`, an uno
 ## Credits
 
 JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0), KanjiVG (Ulrich Apel, CC BY-SA 3.0), open-anki-jlpt-decks (MIT), kanji-data (MIT), React, Vite, Tailwind CSS, Motion and qrcode-generator (MIT), Lucide (ISC), Flutter (BSD 3-Clause), Rust, Slint (Royalty-free License 2.0), rodio (MIT or Apache-2.0), Nunito, Baloo 2 and Zen Kaku Gothic New (OFL).
+
+## License
+
+The code and the lessons written for this app are under the [MIT license](LICENSE). It does not cover what comes from others:
+
+- Dictionary data, kanji strokes, word lists and fonts keep the licenses named in the credits. Data drawn from JMdict, KANJIDIC2 and KanjiVG stays under CC BY-SA: name the source and share changes to it under the same license.
+- The voices in `public/audio/` were made with Microsoft's online voices. Their reuse depends on Microsoft's terms.

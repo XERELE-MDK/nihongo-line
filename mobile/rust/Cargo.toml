@@ -3,6 +3,7 @@ name = "nihongo_core"
 version = "3.0.0"
 edition = "2021"
 publish = false
+license = "MIT"
 description = "Engine of the Nihongo Line mobile app: journal, reviews, sync, readings, search and questions."
 
 [lib]
