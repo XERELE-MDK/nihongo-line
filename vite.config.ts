@@ -37,9 +37,9 @@ export default defineConfig({
     copyPublicDir: false,
     rolldownOptions: { input: ['index.html', 'install.html'] },
   },
-  // The phone app builds under mobile/: thousands of files that are no business of the page.
+  // The phone and desktop apps build under mobile/ and desktop/: thousands of files that are no business of the page.
   server: {
-    watch: { ignored: ['**/mobile/**', '**/data/**'] },
+    watch: { ignored: ['**/mobile/**', '**/desktop/**', '**/data/**'] },
     proxy: { '/api': 'http://localhost:5858', '/app.apk': 'http://localhost:5858' },
   },
 });

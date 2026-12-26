@@ -1,0 +1,204 @@
+import { Skin } from "skin.slint";
+
+export struct Piece { text: string, reading: string, japanese: bool }
+export struct Group { pieces: [Piece] }
+
+// Japanese with its furigana, or French with a little Japanese in it.
+export component Ruby inherits Rectangle {
+    in property <[Group]> groups;
+    in property <length> size: 20px;
+    in property <bool> furigana: true;
+    // Space between groups: words of French have one, Japanese has none.
+    in property <length> gap: 0px;
+    in property <int> weight: 700;
+    in property <color> text-color: Skin.ink;
+    in property <bool> centred: true;
+    // Room for the readings above the line.
+    in property <bool> room: true;
+    in property <string> label;
+    accessible-role: text;
+    accessible-label: root.label;
+    FlexboxLayout {
+        padding: 0px;
+        spacing-horizontal: root.gap;
+        spacing-vertical: root.room ? root.size * 0.12 : 0px;
+        alignment: root.centred ? center : start;
+        for g in root.groups: HorizontalLayout {
+            for p in g.pieces: VerticalLayout {
+                if root.room: Text {
+                    text: root.furigana ? p.reading : "";
+                    height: root.size * 0.5;
+                    font-family: Skin.jp;
+                    font-weight: 500;
+                    font-size: max(11px, root.size * 0.36);
+                    color: Skin.muted;
+                    horizontal-alignment: center;
+                    vertical-alignment: bottom;
+                }
+                Text {
+                    text: p.text;
+                    font-family: p.japanese ? Skin.jp : Skin.ui;
+                    font-weight: root.weight;
+                    font-size: root.size;
+                    color: root.text-color;
+                    horizontal-alignment: center;
+                }
+            }
+        }
+    }
+}
+
+// The split curtain hung above each card, as at a shop door.
+export component Noren inherits Rectangle {
+    in property <color> tint;
+    height: 16px;
+    clip: true;
+    Rectangle { y: 0; height: 5px; background: root.tint; }
+    for i in ceil(root.width / 24px): Rectangle {
+        x: i * 24px; y: 4px; width: 21px; height: 12px;
+        background: root.tint;
+    }
+}
+
+export component Seal inherits Rectangle {
+    in property <string> text;
+    in property <color> tint;
+    in property <length> size: 46px;
+    width: size;
+    height: size;
+    Rectangle {
+        border-radius: root.size * 0.27;
+        background: root.tint;
+        transform-rotation: -4deg;
+        Text {
+            text: root.text;
+            font-family: Skin.jp;
+            font-weight: 700;
+            font-size: root.size * 0.56;
+            color: white;
+        }
+    }
+}
+
+// A button with a thick edge that sinks when pressed. `keys` tells its shortcut.
+export component Button inherits Rectangle {
+    in property <string> text;
+    in property <string> keys;
+    in property <color> face: Skin.cta;
+    in property <color> edge: Skin.cta-edge;
+    in property <color> text-color: white;
+    in property <color> line: transparent;
+    callback clicked;
+    property <bool> down: touch.pressed;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { root.clicked(); }
+    height: 60px;
+    horizontal-stretch: 1;
+    min-width: label.preferred-width + 40px;
+    Rectangle {
+        y: 5px; height: parent.height - 5px;
+        border-radius: 17px;
+        background: root.edge;
+    }
+    Rectangle {
+        y: root.down ? 4px : 0px;
+        height: parent.height - 5px;
+        border-radius: 17px;
+        border-width: 2px;
+        border-color: root.line;
+        background: touch.has-hover ? root.face.brighter(8%) : root.face;
+        animate y { duration: 70ms; }
+        label := HorizontalLayout {
+            alignment: center;
+            spacing: 12px;
+            Text { text: root.text; font-family: Skin.hd; font-weight: 700; font-size: 21px; color: root.text-color; vertical-alignment: center; }
+            Text { text: root.keys; font-family: Skin.ui; font-weight: 700; font-size: 15px; color: root.text-color.with-alpha(0.8); vertical-alignment: center; }
+        }
+    }
+    // Shown to those who move with Tab.
+    Rectangle {
+        x: -4px; y: -4px; width: parent.width + 8px; height: parent.height + 8px;
+        border-radius: 21px;
+        border-width: focus.has-focus ? 3px : 0px;
+        border-color: Skin.sound;
+    }
+    focus := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => {
+            if (e.text == " " || e.text == Key.Return) { root.clicked(); return accept; }
+            reject
+        }
+    }
+    touch := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
+}
+
+// A setting that is on or off.
+export component Toggle inherits Rectangle {
+    in property <string> text;
+    in property <bool> on;
+    callback toggled;
+    accessible-role: switch;
+    accessible-checkable: true;
+    accessible-checked: root.on;
+    accessible-label: root.text;
+    accessible-action-default => { root.toggled(); }
+    height: 40px;
+    horizontal-stretch: 0;
+    border-radius: 12px;
+    border-width: focus.has-focus ? 3px : 2px;
+    border-color: focus.has-focus ? Skin.sound : root.on ? Skin.gold : Skin.rule;
+    background: root.on ? Skin.gold-bg : touch.has-hover ? Skin.soft : Skin.surface;
+    HorizontalLayout {
+        padding-left: 13px;
+        padding-right: 14px;
+        spacing: 9px;
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 14px; height: 14px; border-radius: 7px;
+                border-width: 3px;
+                border-color: root.on ? Skin.good : Skin.muted;
+                background: root.on ? Skin.good : transparent;
+            }
+        }
+        Text { text: root.text; font-family: Skin.ui; font-weight: 700; font-size: 16px; color: Skin.ink; vertical-alignment: center; }
+    }
+    focus := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => {
+            if (e.text == " " || e.text == Key.Return) { root.toggled(); return accept; }
+            reject
+        }
+    }
+    touch := TouchArea { mouse-cursor: pointer; clicked => { root.toggled(); } }
+}
+
+// Plays the voice of the card.
+export component Speaker inherits Rectangle {
+    callback clicked;
+    width: 50px;
+    height: 50px;
+    accessible-role: button;
+    accessible-label: "Écouter";
+    accessible-action-default => { root.clicked(); }
+    Rectangle {
+        border-radius: 25px;
+        background: touch.has-hover ? Skin.sound.brighter(12%) : Skin.sound;
+        transform-scale: touch.pressed ? 0.94 : 1;
+        Path {
+            width: 25px; height: 25px;
+            viewbox-width: 24; viewbox-height: 24;
+            commands: "M4 9.5v5h3.6l5.4 4.5V5L7.600 9.500z";
+            fill: Skin.dark ? Skin.night : white;
+        }
+        Path {
+            width: 25px; height: 25px;
+            viewbox-width: 24; viewbox-height: 24;
+            commands: "M16 8.600q3.200 3.400 0 6.800M18.600 6q5.600 6 0 12";
+            stroke: Skin.dark ? Skin.night : white;
+            stroke-width: 2.4px;
+        }
+    }
+    touch := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
+}

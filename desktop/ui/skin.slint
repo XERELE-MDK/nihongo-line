@@ -1,0 +1,37 @@
+// Colours of the « Vermillon » theme, by day and by night: the same values as src/styles/index.css.
+import "../../mobile/fonts/zen-Medium.ttf";
+import "../../mobile/fonts/zen-Bold.ttf";
+import "../../mobile/fonts/Nunito-Regular.ttf";
+import "../../mobile/fonts/Nunito-Bold.ttf";
+import "../../mobile/fonts/Baloo2-Bold.ttf";
+
+export global Skin {
+    in-out property <bool> dark;
+    out property <string> jp: "Zen Kaku Gothic New";
+    out property <string> ui: "Nunito";
+    out property <string> hd: "Baloo 2";
+    out property <color> bg: dark ? #1b1b3a : #fff5e1;
+    out property <color> surface: dark ? #29294f : #fffefa;
+    out property <color> ink: dark ? #fff3dc : #33243a;
+    out property <color> muted: dark ? #bdb6d6 : #6f5f72;
+    out property <color> rule: dark ? #43427a : #e8d6b6;
+    out property <color> edge: dark ? #12122b : #dcc59b;
+    out property <color> soft: dark ? #37376a : #fbe9c8;
+    out property <color> cta: dark ? #e5523a : #d63e26;
+    out property <color> cta-edge: dark ? #96291a : #a3270f;
+    out property <color> good: dark ? #a6db78 : #3f7a1f;
+    out property <color> bad: dark ? #ffa799 : #b72a24;
+    out property <color> bad-edge: dark ? #7d3a4b : #edb0a2;
+    out property <color> sound: dark ? #8db4ff : #2f5bb7;
+    out property <color> gold: #ffc845;
+    out property <color> gold-bg: dark ? #4a3f45 : #fff0c2;
+    out property <color> sky1: dark ? #14143a : #86cbeb;
+    out property <color> sky2: dark ? #5b3e78 : #e6f5f3;
+    out property <color> sky-text: dark ? #fff3dc : #24304f;
+    out property <color> sun: dark ? #fff0bf : #ffdd6b;
+    out property <color> fuji: dark ? #3a3a75 : #7c93c4;
+    out property <color> snow: dark ? #d9d6ee : #ffffff;
+    out property <color> hill: dark ? #27395a : #8dbb56;
+    out property <color> night: #33244f;
+    out property <color> cream: #fff3dc;
+}

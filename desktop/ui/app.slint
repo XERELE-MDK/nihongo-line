@@ -1,0 +1,296 @@
+import { ListView, ScrollView, Palette } from "std-widgets.slint";
+import { Skin } from "skin.slint";
+import { Ruby, Group, Piece, Seal, Button, Toggle } from "parts.slint";
+import { Card, Face } from "card.slint";
+
+export { Skin }
+
+export struct ThemeRow { name: string, seal: string, level: string, tint: color, known: int, total: int, done: bool }
+export struct Missed { japanese: string, french: string }
+
+component ThemeLine inherits Rectangle {
+    in property <ThemeRow> theme;
+    in property <bool> current;
+    callback chosen;
+    height: 62px;
+    accessible-role: button;
+    accessible-label: theme.name + ", " + theme.known + " sur " + theme.total;
+    accessible-action-default => { root.chosen(); }
+    Rectangle {
+        x: 10px; y: 3px; width: parent.width - 20px; height: parent.height - 6px;
+        border-radius: 14px;
+        background: root.current ? Skin.surface : touch.has-hover ? Skin.soft : transparent;
+        border-width: root.current ? 2px : 0px;
+        border-color: root.theme.tint;
+        HorizontalLayout {
+            padding-left: 10px; padding-right: 14px; spacing: 12px;
+            VerticalLayout { alignment: center; Seal { text: root.theme.seal; tint: root.theme.tint; size: 38px; } }
+            VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 1;
+                Text { text: root.theme.name; font-family: Skin.hd; font-weight: 700; font-size: 17px; color: Skin.ink; overflow: elide; }
+                Text {
+                    text: root.theme.done ? "Série finie" : root.theme.known > 0 ? root.theme.known + " sur " + root.theme.total + " vues" : root.theme.total + " expressions";
+                    font-family: Skin.ui; font-size: 14px; color: Skin.muted; overflow: elide;
+                }
+            }
+            Text { text: root.theme.level; font-family: Skin.hd; font-weight: 700; font-size: 14px; color: Skin.muted; vertical-alignment: center; }
+        }
+    }
+    touch := TouchArea { mouse-cursor: pointer; clicked => { root.chosen(); } }
+}
+
+// Mount Fuji, with the stationmaster in front.
+component Scenery inherits Rectangle {
+    clip: true;
+    height: 148px;
+    background: @linear-gradient(180deg, Skin.sky1 0%, Skin.sky2 100%);
+    Rectangle { x: 26px; y: 58px; width: 34px; height: 34px; border-radius: 17px; background: Skin.sun; }
+    Path {
+        width: 300px; height: 148px; viewbox-width: 300; viewbox-height: 148;
+        commands: "M40 148 Q104 116 132 62 Q150 54 168 62 Q196 116 270 148z";
+        fill: Skin.fuji;
+    }
+    Path {
+        width: 300px; height: 148px; viewbox-width: 300; viewbox-height: 148;
+        commands: "M132 62 Q150 54 168 62 Q174 74 181 85 L170 80 L161 91 L150 80 L139 91 L130 80 L119 85 Q126 74 132 62z";
+        fill: Skin.snow;
+    }
+    Path {
+        width: 300px; height: 148px; viewbox-width: 300; viewbox-height: 148;
+        commands: "M0 148 V130 Q70 112 150 128 T300 122 V148z";
+        fill: Skin.hill;
+    }
+    Image { x: parent.width - 98px; y: 62px; width: 88px; height: 88px; source: @image-url("kippu-calm.svg"); }
+    Text { x: 18px; y: 14px; text: "日本語ライン"; font-family: Skin.jp; font-weight: 700; font-size: 26px; color: Skin.sky-text; }
+}
+
+export component App inherits Window {
+    title: "Nihongo Line";
+    icon: @image-url("../../public/icons/icon-192.png");
+    preferred-width: 1120px;
+    preferred-height: 780px;
+    // Small enough for a tiled desktop.
+    min-width: 440px;
+    min-height: 420px;
+    background: Skin.bg;
+    default-font-family: Skin.ui;
+
+    in property <[ThemeRow]> themes;
+    in property <int> current;
+    in property <Face> face;
+    // Changes with each card.
+    in property <int> card;
+    in property <string> count;
+    in property <float> progress;
+    in property <string> figures;
+    in-out property <string> notice;
+    in property <bool> finished;
+    in property <string> score;
+    in property <string> praise;
+    in property <[Missed]> missed;
+    in property <string> next-name;
+    in-out property <bool> open;
+    in-out property <bool> furigana: true;
+    in-out property <bool> romaji: true;
+    property <int> leaving;
+    property <bool> roomy: root.width >= 900px;
+
+    callback choose(int);
+    callback flipped;
+    callback speak;
+    callback graded(bool);
+    callback settings-changed;
+    callback again;
+    callback next;
+
+    init => { keys.focus(); Palette.color-scheme = Skin.dark ? ColorScheme.dark : ColorScheme.light; }
+    // The theme being studied stays in sight, for example when the next one begins.
+    changed current => {
+        if (root.current * 62px + list.content-y < 0px || (root.current + 1) * 62px + list.content-y > list.visible-height) {
+            list.content-y = -clamp((root.current - 1) * 62px, 0px, max(0px, root.themes.length * 62px - list.visible-height));
+        }
+    }
+    changed notice => { if (root.notice != "") { hide.running = false; hide.running = true; } }
+
+    function flip() {
+        if (root.finished || root.leaving != 0) { return; }
+        root.open = !root.open;
+        root.flipped();
+    }
+    function send(known: bool) {
+        if (root.finished || !root.open || root.leaving != 0) { return; }
+        root.leaving = known ? 1 : -1;
+        leave.running = true;
+    }
+    function night() {
+        Skin.dark = !Skin.dark;
+        Palette.color-scheme = Skin.dark ? ColorScheme.dark : ColorScheme.light;
+        root.settings-changed();
+    }
+    leave := Timer {
+        interval: 210ms;
+        running: false;
+        triggered => {
+            self.running = false;
+            root.graded(root.leaving > 0);
+            root.leaving = 0;
+        }
+    }
+    hide := Timer {
+        interval: 5s;
+        running: false;
+        triggered => { self.running = false; root.notice = ""; }
+    }
+
+    keys := FocusScope {
+        key-pressed(e) => {
+            if (e.text == " " || e.text == Key.Return) {
+                if (root.finished) { root.next(); } else { root.flip(); }
+                return accept;
+            }
+            if (e.text == Key.RightArrow || e.text == "2") { root.send(true); return accept; }
+            if (e.text == Key.LeftArrow || e.text == "1") { root.send(false); return accept; }
+            if (e.text == Key.PageDown && root.current < root.themes.length - 1) { root.choose(root.current + 1); return accept; }
+            if (e.text == Key.PageUp && root.current > 0) { root.choose(root.current - 1); return accept; }
+            if (e.text == "r" || e.text == "R") { if (root.open) { root.speak(); } return accept; }
+            if (e.text == "f" || e.text == "F") { root.furigana = !root.furigana; root.settings-changed(); return accept; }
+            reject
+        }
+        HorizontalLayout {
+            // Placed by hand: the layout depends on the size of the window, never the other way round.
+            x: 0; y: 0; width: root.width; height: root.height;
+            // The themes. In a narrow window they give way to the card, and Page up and Page down still change theme.
+            Rectangle {
+                visible: root.roomy;
+                width: root.roomy ? 300px : 0px;
+                background: Skin.soft.mix(Skin.bg, 0.5);
+                clip: true;
+                VerticalLayout {
+                    width: 300px;
+                    if root.height >= 560px: Scenery { }
+                    list := ListView {
+                        vertical-stretch: 1;
+                        for t[i] in root.themes: ThemeLine {
+                            theme: t;
+                            current: i == root.current;
+                            chosen => { root.choose(i); keys.focus(); }
+                        }
+                    }
+                    Rectangle { height: 2px; background: Skin.rule; }
+                    Text {
+                        height: 52px;
+                        text: root.figures;
+                        font-family: Skin.ui; font-weight: 700; font-size: 15px; color: Skin.muted;
+                        horizontal-alignment: center; vertical-alignment: center;
+                    }
+                }
+            }
+            VerticalLayout {
+                padding: root.roomy ? 26px : 16px;
+                padding-top: root.roomy ? 20px : 14px;
+                spacing: root.height < 560px ? 12px : 18px;
+                HorizontalLayout {
+                    spacing: 10px;
+                    if root.width >= 640px: Text {
+                        text: root.finished ? "Série finie" : "Quel est le sens ?";
+                        font-family: Skin.hd; font-weight: 700; font-size: 27px; color: Skin.ink;
+                        vertical-alignment: center; horizontal-stretch: 1; overflow: elide;
+                    }
+                    Toggle { text: "Furigana"; on: root.furigana; toggled => { root.furigana = !root.furigana; root.settings-changed(); } }
+                    Toggle { text: "Rōmaji"; on: root.romaji; toggled => { root.romaji = !root.romaji; root.settings-changed(); } }
+                    Toggle { text: "Nuit"; on: Skin.dark; toggled => { root.night(); } }
+                }
+                HorizontalLayout {
+                    spacing: 14px;
+                    VerticalLayout {
+                        alignment: center;
+                        horizontal-stretch: 1;
+                        Rectangle {
+                            height: 12px; border-radius: 6px;
+                            background: Skin.rule;
+                            clip: true;
+                            accessible-role: progress-indicator;
+                            accessible-label: "Avancement de la série";
+                            accessible-value: root.count;
+                            Rectangle {
+                                x: 0; width: parent.width * root.progress; border-radius: 6px;
+                                background: root.face.tint;
+                                animate width { duration: 200ms; easing: ease-out; }
+                            }
+                        }
+                    }
+                    Text { text: root.count; font-family: Skin.hd; font-weight: 700; font-size: 17px; color: Skin.muted; vertical-alignment: center; }
+                }
+                stage := Rectangle {
+                    vertical-stretch: 1;
+                    // Two instances in turn: a new card never starts from the state of the one before.
+                    if !root.finished && root.card.mod(2) == 0: Card {
+                        x: (parent.width - self.width) / 2; width: min(parent.width, 680px);
+                        face: root.face; open: root.open; furigana: root.furigana; romaji: root.romaji; leaving: root.leaving;
+                        flip => { root.flip(); keys.focus(); } speak => { root.speak(); keys.focus(); }
+                    }
+                    if !root.finished && root.card.mod(2) != 0: Card {
+                        x: (parent.width - self.width) / 2; width: min(parent.width, 680px);
+                        face: root.face; open: root.open; furigana: root.furigana; romaji: root.romaji; leaving: root.leaving;
+                        flip => { root.flip(); keys.focus(); } speak => { root.speak(); keys.focus(); }
+                    }
+                    if root.finished: VerticalLayout {
+                        x: (parent.width - self.width) / 2; width: min(parent.width, 680px);
+                        spacing: 16px;
+                        HorizontalLayout {
+                            spacing: 18px;
+                            Image { width: 120px; height: 120px; source: @image-url("kippu-happy.svg"); }
+                            VerticalLayout {
+                                alignment: center;
+                                Text { text: root.score; font-family: Skin.hd; font-weight: 700; font-size: 28px; color: Skin.ink; wrap: word-wrap; }
+                                Text { text: root.praise; font-family: Skin.ui; font-size: 18px; color: Skin.muted; wrap: word-wrap; }
+                            }
+                        }
+                        ListView {
+                            vertical-stretch: 1;
+                            for m in root.missed: Rectangle {
+                                height: 66px;
+                                VerticalLayout {
+                                    alignment: center;
+                                    Text { text: m.japanese; font-family: Skin.jp; font-weight: 700; font-size: 21px; color: Skin.ink; overflow: elide; }
+                                    Text { text: m.french; font-family: Skin.ui; font-size: 16px; color: Skin.muted; overflow: elide; }
+                                }
+                                Rectangle { y: parent.height - 2px; height: 2px; background: Skin.rule; }
+                            }
+                        }
+                    }
+                }
+                Rectangle {
+                    height: 60px;
+                    HorizontalLayout {
+                        x: (parent.width - self.width) / 2;
+                        width: min(680px, parent.width);
+                        spacing: 14px;
+                        if !root.finished && !root.open: Button { text: "Retourner la carte"; keys: "Espace"; clicked => { root.flip(); } }
+                        if !root.finished && root.open: Button {
+                            text: "À revoir"; keys: "←";
+                            face: Skin.surface; edge: Skin.edge; text-color: Skin.bad; line: Skin.bad-edge;
+                            clicked => { root.send(false); }
+                        }
+                        if !root.finished && root.open: Button { text: "Je sais"; keys: "→"; face: #4b8a24; edge: #2f5d12; clicked => { root.send(true); } }
+                        if root.finished: Button {
+                            text: "Recommencer";
+                            face: Skin.surface; edge: Skin.edge; text-color: Skin.ink; line: Skin.rule;
+                            clicked => { root.again(); keys.focus(); }
+                        }
+                        if root.finished && root.next-name != "": Button { text: root.next-name; keys: "Espace"; clicked => { root.next(); keys.focus(); } }
+                    }
+                }
+            }
+        }
+    }
+    if root.notice != "": Rectangle {
+        y: parent.height - self.height - 110px;
+        width: min(parent.width - 80px, said.preferred-width + 48px);
+        height: 52px;
+        border-radius: 16px;
+        background: Skin.night;
+        said := Text { text: root.notice; font-family: Skin.ui; font-weight: 700; font-size: 17px; color: Skin.cream; }
+    }
+}

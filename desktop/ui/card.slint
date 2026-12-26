@@ -1,0 +1,157 @@
+import { ScrollView } from "std-widgets.slint";
+import { Skin } from "skin.slint";
+import { Ruby, Group, Noren, Seal, Speaker } from "parts.slint";
+
+export struct Face {
+    seal: string, theme: string, tint: color,
+    japanese: [Group], plain: string, letters: int, romaji: string, french: string,
+    politeness: string, politeness-name: string,
+    when: [Group], when-readings: bool, note: [Group], note-readings: bool, reply: [Group], reply-french: string,
+}
+
+component Sheet inherits Rectangle {
+    in property <Face> face;
+    background: Skin.edge;
+    border-radius: 26px;
+    Rectangle {
+        height: parent.height - 6px; y: 0;
+        border-radius: 26px;
+        border-width: 2px;
+        border-color: Skin.rule;
+        background: Skin.surface;
+        clip: true;
+        Noren { y: 0; tint: root.face.tint; }
+        Seal { x: 24px; y: 34px; text: root.face.seal; tint: root.face.tint; }
+        @children
+    }
+}
+
+// One line of explanation: its name, then the text.
+component Term inherits HorizontalLayout {
+    in property <string> name;
+    spacing: 18px;
+    Text {
+        text: root.name;
+        width: 92px;
+        font-family: Skin.ui; font-weight: 700; font-size: 17px;
+        color: Skin.muted;
+        vertical-alignment: top;
+    }
+    @children
+}
+
+component Romaji inherits Text {
+    font-family: Skin.hd; font-weight: 700; font-size: 21px;
+    color: Skin.muted;
+    horizontal-alignment: center;
+    wrap: word-wrap;
+}
+
+// The card itself. Each new card is a new Card, so that it never shows the answer of the one before.
+export component Card inherits Rectangle {
+    in property <Face> face;
+    in property <bool> open;
+    in property <bool> furigana;
+    in property <bool> romaji;
+    // -1 leaves on the left to come back later, 1 on the right because it is known.
+    in property <int> leaving;
+    callback flip;
+    callback speak;
+    property <float> turn: root.open ? 1 : 0;
+    property <bool> turned: root.turn > 0.5;
+    property <bool> here: false;
+    // As large as the card allows: short expressions on one line, long ones on two or three.
+    property <length> largest: root.face.letters < 13 ? min(76px, (root.width - 84px) / max(1, root.face.letters)) : root.face.letters < 20 ? 40px : 34px;
+    property <length> size: clamp(min(root.largest, root.height * (root.face.letters < 13 ? 0.16 : 0.1)), 23px, 76px);
+    // In a low window the top of the card takes less room.
+    property <length> top: root.height < 380px ? 80px : 88px;
+    init => { root.here = true; }
+    animate turn { duration: 340ms; easing: ease-in-out; }
+
+    accessible-role: groupbox;
+    accessible-label: root.turned ? root.face.plain + ", " + root.face.french : root.face.plain;
+
+    moving := Rectangle {
+        x: root.leaving * 620px;
+        y: root.here ? 0px : 20px;
+        opacity: root.leaving != 0 || !root.here ? 0 : 1;
+        transform-rotation: root.leaving * 9deg;
+        transform-scale-x: max(0.02, abs(cos(root.turn * 180deg)));
+        animate x, opacity, transform-rotation { duration: 200ms; easing: ease-in; }
+        animate y { duration: 200ms; easing: ease-out; }
+
+        touch := TouchArea { mouse-cursor: pointer; clicked => { root.flip(); } }
+
+        if !root.turned: Sheet {
+            face: root.face;
+            Text {
+                x: parent.width - self.width - 26px; y: 44px;
+                text: root.face.theme;
+                font-family: Skin.ui; font-weight: 700; font-size: 17px; color: Skin.muted;
+            }
+            VerticalLayout {
+                padding: 40px; padding-top: root.top; padding-bottom: root.height < 300px ? 16px : 48px;
+                alignment: center;
+                spacing: root.height < 380px ? 8px : 20px;
+                Ruby { groups: root.face.japanese; size: root.size; furigana: root.furigana; label: root.face.plain; }
+                if root.romaji: Romaji { text: root.face.romaji; }
+            }
+            if root.height >= 300px: Text {
+                y: parent.height - self.height - 16px;
+                text: "Cliquez sur la carte, ou appuyez sur Espace";
+                font-family: Skin.ui; font-size: 16px; color: Skin.muted;
+            }
+        }
+        if root.turned: Sheet {
+            face: root.face;
+            Speaker { x: parent.width - self.width - 24px; y: 32px; clicked => { root.speak(); } }
+            Rectangle {
+                x: parent.width - self.width - 88px; y: 41px;
+                width: polite.preferred-width + 24px; height: 32px;
+                border-radius: 10px;
+                background: root.face.politeness == "T" ? Skin.night : root.face.politeness == "F" ? Skin.gold-bg : Skin.soft;
+                polite := Text {
+                    text: root.face.politeness-name;
+                    font-family: Skin.ui; font-weight: 700; font-size: 16px;
+                    color: root.face.politeness == "T" ? Skin.cream : Skin.ink;
+                }
+            }
+            scroll := ScrollView {
+                x: 4px; y: root.top; width: parent.width - 8px; height: parent.height - root.top - 6px;
+                content-width: self.visible-width;
+                content-height: max(self.visible-height, answer.preferred-height);
+                // The scroll area lies above the card: a click on it must still turn the card.
+                TouchArea { width: scroll.content-width; height: scroll.content-height; mouse-cursor: pointer; clicked => { root.flip(); } }
+                answer := VerticalLayout {
+                    width: scroll.visible-width;
+                    padding-left: 36px; padding-right: 36px; padding-bottom: 22px;
+                    alignment: center;
+                    spacing: 12px;
+                    Ruby { groups: root.face.japanese; size: min(44px, root.size); furigana: root.furigana; label: root.face.plain; }
+                    if root.romaji: Romaji { text: root.face.romaji; }
+                    Text {
+                        text: root.face.french;
+                        font-family: Skin.ui; font-weight: 700; font-size: 27px; color: Skin.ink;
+                        horizontal-alignment: center; wrap: word-wrap;
+                    }
+                    Rectangle { height: 2px; background: Skin.rule; }
+                    Term {
+                        name: "Quand";
+                        Ruby { groups: root.face.when; size: 17px; weight: 400; gap: 4.5px; centred: false; room: root.face.when-readings; }
+                    }
+                    if root.face.note.length > 0: Term {
+                        name: "À savoir";
+                        Ruby { groups: root.face.note; size: 17px; weight: 400; gap: 4.5px; centred: false; room: root.face.note-readings; }
+                    }
+                    if root.face.reply.length > 0: Term {
+                        name: "On répond";
+                        VerticalLayout {
+                            Ruby { groups: root.face.reply; size: 21px; centred: false; furigana: root.furigana; }
+                            Text { text: root.face.reply-french; font-family: Skin.ui; font-size: 17px; color: Skin.ink; wrap: word-wrap; }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

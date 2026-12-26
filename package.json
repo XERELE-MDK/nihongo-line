@@ -11,6 +11,7 @@
     "start": "node --disable-warning=ExperimentalWarning server/server.js",
     "restore": "node --disable-warning=ExperimentalWarning server/backup.js",
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "desktop": "cargo run --release --manifest-path desktop/Cargo.toml",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",

@@ -1,0 +1,28 @@
+[package]
+name = "nihongo-desktop"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Prototype: the flashcards of Nihongo Line in a native window, written in Rust with Slint."
+
+[lib]
+name = "nihongo_desktop"
+
+[[bin]]
+name = "nihongo-desktop"
+path = "src/main.rs"
+
+[dependencies]
+nihongo_core = { path = "../mobile/rust" }
+rodio = { version = "0.23", default-features = false, features = ["playback", "mp3"] }
+serde_json = "1"
+slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-femtovg", "renderer-software", "accessibility"] }
+
+[build-dependencies]
+slint-build = "1.19"
+
+# One profile is enough for a prototype, and the disk is thanked: `cargo run --release`, `cargo test --release`.
+[profile.release]
+opt-level = 2
+debug = false
+strip = true

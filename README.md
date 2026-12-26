@@ -189,6 +189,22 @@ Build the APK, written to `dist/nihongo-line.apk`:
 
 The phone app needs Flutter 3.44, Rust with the `aarch64-linux-android` and `armv7-linux-androideabi` targets, and the Android SDK (platform 36, build-tools, NDK). Its colour themes, look-alike kana and video list come from `src/`: after changing them, run `node tools/build_mobile_data.mjs`.
 
+### Desktop prototype
+
+`desktop/` is a trial of a PC app written entirely in Rust, with Slint for the window. It has the first step (read) of the 32 expression series, with furigana, the recorded voices and the same journal format and review schedule as the phone: it uses `mobile/rust/` directly. It needs Rust and, on Linux, the ALSA development files.
+
+```bash
+npm run desktop
+```
+
+Space turns the card, the right arrow means known, the left arrow brings it back later, R plays the voice again, F hides the furigana, Page up and Page down change series. The window adapts to small tiles, where the list of series gives way to the card.
+
+It does not talk to the server yet: its answers stay in `~/.local/share/nihongo-line/desktop` and are not part of the backups. `NIHONGO_HOME` chooses another folder. Its tests go through a whole series in a window drawn in memory:
+
+```bash
+cargo test --release --manifest-path desktop/Cargo.toml
+```
+
 ### Rebuilding the content
 
 For expressions and the kana rules, edit `content/src/expressions.txt` or `content/src/kana-rules.txt`, then run `tools/build_expressions.py` and `tools/build_audio.py`. For the immersion scenes, edit `immersion.txt`, then run `tools/build_immersion.py`, `tools/build_audio.py` and `tools/build_fonts.sh`. For the example sentences and the extra word themes, edit `n5-examples.txt`, `n4-examples.txt` or `word-themes.txt`, then run `tools/build_words.py`, `tools/build_audio.py` and `tools/build_fonts.sh`. For the kanji structure and the verbs, edit `radicals.txt`, `verbs.txt`, `forms.txt` or `variants.txt` in the same folder, then run `tools/build_guide.py <raw-dir>` and `tools/build_audio.py`. For everything else, edit `content/src/*.txt`, then run `tools/build_content.py <raw-dir>`, `tools/build_guide.py <raw-dir>`, `tools/build_audio.py` (needs `edge-tts` and `ffmpeg`) and `tools/build_fonts.sh`. The raw directory must contain `n1.csv` to `n5.csv` from open-anki-jlpt-decks, `kanji.json` from kanji-data, the KanjiVG XML, and the jmdict-simplified archives extracted to `x_jmdict-fre`, `x_jmdict-examples-eng` and `x_kanjidic2-all`.
@@ -197,4 +213,4 @@ Voices are synthesized with Microsoft's online voices through `edge-tts`, an uno
 
 ## Credits
 
-JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0), KanjiVG (Ulrich Apel, CC BY-SA 3.0), open-anki-jlpt-decks (MIT), kanji-data (MIT), React, Vite, Tailwind CSS, Motion and qrcode-generator (MIT), Lucide (ISC), Flutter (BSD 3-Clause), Rust, Nunito, Baloo 2 and Zen Kaku Gothic New (OFL).
+JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0), KanjiVG (Ulrich Apel, CC BY-SA 3.0), open-anki-jlpt-decks (MIT), kanji-data (MIT), React, Vite, Tailwind CSS, Motion and qrcode-generator (MIT), Lucide (ISC), Flutter (BSD 3-Clause), Rust, Slint (Royalty-free License 2.0), rodio (MIT or Apache-2.0), Nunito, Baloo 2 and Zen Kaku Gothic New (OFL).
