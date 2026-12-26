@@ -6,6 +6,7 @@ import { go } from './lib/util.ts';
 import { Exam, ExamHome } from './screens/Exam.tsx';
 import { Expression, Expressions, Series, Theme } from './screens/Expressions.tsx';
 import { Home, Welcome } from './screens/Home.tsx';
+import { Kanas, KanaSeries } from './screens/Kanas.tsx';
 import { Kanjis, KanjiSeries } from './screens/Kanjis.tsx';
 import { Deck, Lesson, Practice, Station } from './screens/Lesson.tsx';
 import { Profile, SignIn } from './screens/Profile.tsx';
@@ -26,6 +27,8 @@ const TABS = [
 const SCREENS: Record<string, (b: string, c: string) => ReactNode> = {
   '': () => <Home />,
   expressions: (b) => (b ? <Theme key={b} id={b} /> : <Expressions />),
+  kana: (b) => <Kanas key={b} id={b} />,
+  'serie-kana': (b, c) => <KanaSeries key={b + c} id={b} step={c} />,
   kanjis: (b = '', c) => <Kanjis key={b + c} id={b} all={c === 'tous'} />,
   'serie-kanji': (b, c) => <KanjiSeries key={b + c} id={b} step={c} />,
   structure: () => <Structure />,
@@ -98,7 +101,7 @@ export function App() {
     return () => removeEventListener('hashchange', move);
   }, []);
   const known = a in SCREENS ? a : '',
-    at = known === 'kanjis' || known === 'verbes' ? 'expressions' : known, // one tab for all kinds of cards
+    at = ['kana', 'kanjis', 'verbes'].includes(known) ? 'expressions' : known, // one tab for all kinds of cards
     tab = TABS.some(([p]) => p === at);
   return (
     <MotionConfig reducedMotion="user">

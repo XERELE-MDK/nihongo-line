@@ -318,3 +318,195 @@
 もう寝[ね]るね。|Mō neru ne.|Bon, je vais dormir.|F|La conversation par messages dure, il est tard.||おやすみ。=Bonne nuit.
 また後[あと]でね。|Mata ato de ne.|On se reparle plus tard.|F|Vous devez poser votre téléphone.||
 久[ひさ]しぶり！|Hisashiburi!|Ça fait longtemps !|F|Vous réécrivez à un ami perdu de vue.|Poli : お久しぶりです.|
+# 家族[かぞく]|Parler de sa famille|famille|族|5
+家族[かぞく]は四人[よにん]です。|Kazoku wa yonin desu.|Nous sommes quatre dans la famille.|P|On vous demande si votre famille est nombreuse.|四人[よにん] a une lecture à part : on ne dit pas « yonnin ».|
+兄弟[きょうだい]はいますか。|Kyōdai wa imasu ka.|Avez-vous des frères et sœurs ?|P|Vous faites connaissance avec un collègue.|兄弟[きょうだい] compte aussi les sœurs.|はい、妹[いもうと]が一人[ひとり]います。=Oui, j'ai une petite sœur.
+妹[いもうと]が一人[ひとり]います。|Imōto ga hitori imasu.|J'ai une petite sœur.|P|On vous demande si vous avez des frères et sœurs.|Grande sœur : 姉[あね]. Petit frère : 弟[おとうと]. Grand frère : 兄[あに].|
+一人[ひとり]っ子[こ]です。|Hitorikko desu.|Je suis enfant unique.|P|On vous demande si vous avez des frères et sœurs, et vous n'en avez pas.||
+両親[りょうしん]はフランスに住[す]んでいます。|Ryōshin wa Furansu ni sunde imasu.|Mes parents vivent en France.|P|On vous demande où est votre famille.|Remplacez par votre pays.|
+ご家族[かぞく]はお元気[げんき]ですか。|Gokazoku wa ogenki desu ka.|Comment va votre famille ?|T|Vous retrouvez une personne dont vous connaissez les proches.|ご家族[かぞく] pour la famille des autres, 家族[かぞく] pour la sienne.|はい、みんな元気[げんき]です。=Oui, tout le monde va bien.
+母[はは]は看護師[かんごし]です。|Haha wa kangoshi desu.|Ma mère est infirmière.|P|On vous demande ce que fait votre mère.|母[はは] pour sa propre mère, お母[かあ]さん pour celle des autres.|
+父[ちち]は料理[りょうり]が得意[とくい]です。|Chichi wa ryōri ga tokui desu.|Mon père cuisine bien.|P|On vous demande qui prépare les repas chez vous.|父[ちち] pour son propre père, お父[とう]さん pour celui des autres.|
+子供[こども]が二人[ふたり]います。|Kodomo ga futari imasu.|J'ai deux enfants.|P|On vous demande si vous avez des enfants.|Pour les personnes : 一人[ひとり], 二人[ふたり], puis 三人[さんにん].|
+お子[こ]さんは何歳[なんさい]ですか。|Okosan wa nansai desu ka.|Quel âge a votre enfant ?|T|Vous discutez avec un parent au parc.||三歳[さんさい]です。=Il a trois ans.
+結婚[けっこん]しています。|Kekkon shite imasu.|Je suis marié.|P|On vous demande si vous êtes célibataire.|La forme en ている décrit ici un état, pas une action en cours.|
+犬[いぬ]を飼[か]っています。|Inu o katte imasu.|J'ai un chien.|P|La conversation passe aux animaux de compagnie.|Pour un chat : 猫[ねこ]を飼[か]っています.|
+家族[かぞく]に会[あ]いたいです。|Kazoku ni aitai desu.|Ma famille me manque.|P|Vous vivez loin de chez vous depuis des mois.|Mot à mot : « je veux voir ma famille ».|
+これは家族[かぞく]の写真[しゃしん]です。|Kore wa kazoku no shashin desu.|Voici une photo de ma famille.|P|Vous montrez l'écran de votre téléphone.||
+お父[とう]さんに似[に]ていますね。|Otōsan ni nite imasu ne.|Vous ressemblez à votre père.|P|On vous montre une photo de famille.||
+# 好[す]きです|Parler de ses goûts|gouts|好|5
+日本[にほん]の音楽[おんがく]が好[す]きです。|Nihon no ongaku ga suki desu.|J'aime la musique japonaise.|P|On vous demande ce que vous écoutez.|Ce que l'on aime est suivi de が, pas de を.|
+何[なに]が好[す]きですか。|Nani ga suki desu ka.|Qu'est-ce que vous aimez ?|P|Vous cherchez un sujet de conversation.||
+どんな映画[えいが]が好[す]きですか。|Donna eiga ga suki desu ka.|Quel genre de films aimez-vous ?|P|Vous allez choisir un film avec quelqu'un.||
+一番[いちばん]好[す]きな食[た]べ物[もの]は何[なん]ですか。|Ichiban suki na tabemono wa nan desu ka.|Quel est votre plat préféré ?|P|Vous parlez cuisine avec un ami de fraîche date.|一番[いちばん], « numéro un », sert à dire « le plus ».|ラーメンです。=Les rāmen.
+猫[ねこ]と犬[いぬ]と、どっちが好[す]き？|Neko to inu to, dotchi ga suki?|Tu préfères les chats ou les chiens ?|F|Vous discutez d'animaux avec un ami.|Plus poli : どちらが好[す]きですか.|猫[ねこ]！=Les chats !
+私[わたし]も好[す]きです。|Watashi mo suki desu.|Moi aussi, j'aime ça.|P|Quelqu'un partage votre passion.|も, « aussi », remplace は ou が.|
+あまり好[す]きじゃないです。|Amari suki ja nai desu.|Je n'aime pas beaucoup ça.|P|On vous demande si vous aimez un plat, et la réponse est plutôt non.|あまり va toujours avec un verbe ou un adjectif au négatif.|
+辛[から]いものは苦手[にがて]です。|Karai mono wa nigate desu.|J'ai du mal avec les plats épicés.|P|On vous propose un curry très fort.|苦手[にがて] est plus doux que 嫌[きら]い, « détester ».|
+魚[さかな]は食[た]べますか。|Sakana wa tabemasu ka.|Mangez-vous du poisson ?|P|Vous préparez un repas pour un invité.||はい、大好[だいす]きです。=Oui, j'adore ça.
+肉[にく]は食[た]べません。|Niku wa tabemasen.|Je ne mange pas de viande.|P|Vous êtes invité à dîner et vous prévenez votre hôte.||
+お酒[さけ]は飲[の]みません。|Osake wa nomimasen.|Je ne bois pas d'alcool.|P|On veut vous servir une bière.|お酒[さけ] désigne tous les alcools, pas seulement le saké.|
+甘[あま]いものに目[め]がないです。|Amai mono ni me ga nai desu.|Je raffole des sucreries.|P|On vous demande si vous voulez un dessert.|Mot à mot : « devant le sucré, je n'ai pas d'yeux ».|
+食[た]べてみたいです。|Tabete mitai desu.|J'aimerais goûter.|P|On vous décrit la spécialité de la région.|てみる : faire quelque chose pour essayer.|
+お寿司[すし]を食[た]べたことがありますか。|Osushi o tabeta koto ga arimasu ka.|Avez-vous déjà mangé des sushis ?|P|Vous parlez cuisine japonaise avec un étranger.|たことがある : avoir déjà fait.|はい、あります。=Oui, déjà.
+これ、気[き]に入[い]りました。|Kore, ki ni irimashita.|Ça me plaît.|P|Vous essayez une veste et elle vous va bien.||
+# 天気[てんき]|Le temps qu'il fait|meteo|天|5
+いい天気[てんき]ですね。|Ii tenki desu ne.|Il fait beau.|P|Vous croisez votre voisin un matin de soleil.|Parler du temps est la façon la plus simple d'engager la conversation.|そうですね。=Oui, c'est vrai.
+今日[きょう]は暑[あつ]いですね。|Kyō wa atsui desu ne.|Il fait chaud aujourd'hui.|P|Vous attendez le bus en plein soleil avec quelqu'un.||本当[ほんとう]に暑[あつ]いですね。=Oui, vraiment chaud.
+寒[さむ]くなりましたね。|Samuku narimashita ne.|Il commence à faire froid.|P|Vous sortez votre manteau pour la première fois de l'année.||
+雨[あめ]が降[ふ]っています。|Ame ga futte imasu.|Il pleut.|P|Vous regardez par la fenêtre avant de sortir.|En japonais, la pluie « tombe ».|
+雨[あめ]が降[ふ]りそうです。|Ame ga furisō desu.|On dirait qu'il va pleuvoir.|P|Le ciel se couvre de nuages noirs.|そう après la base en ます : « on dirait que ».|
+傘[かさ]を持[も]っていったほうがいいですよ。|Kasa o motte itta hō ga ii desu yo.|Vous devriez prendre un parapluie.|P|Un collègue part alors que le ciel est noir.||
+明日[あした]の天気[てんき]はどうですか。|Ashita no tenki wa dō desu ka.|Quel temps fera-t-il demain ?|P|Vous préparez une excursion.||晴[は]れるそうです。=Il paraît qu'il fera beau.
+雪[ゆき]だ！|Yuki da!|Il neige !|F|Vous ouvrez les rideaux et tout est blanc.||
+風[かぜ]が強[つよ]いですね。|Kaze ga tsuyoi desu ne.|Il y a beaucoup de vent.|P|Votre parapluie vient de se retourner.|Même son que 風邪[かぜ], « le rhume ».|
+蒸[む]し暑[あつ]いですね。|Mushiatsui desu ne.|Il fait lourd.|P|Vous sortez du train à Tokyo en juillet.|L'été japonais est chaud et très humide.|
+台風[たいふう]が来[く]るそうです。|Taifū ga kuru sō desu.|Il paraît qu'un typhon arrive.|P|Vous venez d'entendre la météo à la radio.||
+やっと晴[は]れましたね。|Yatto haremashita ne.|Le soleil est enfin revenu.|P|Il a plu toute la semaine.||
+涼[すず]しくて気持[きも]ちがいいです。|Suzushikute kimochi ga ii desu.|Il fait frais, c'est agréable.|P|Vous vous promenez un soir de septembre.||
+桜[さくら]がきれいですね。|Sakura ga kirei desu ne.|Les cerisiers sont beaux.|P|Vous traversez un parc en fleurs au printemps.|Aller pique-niquer sous les cerisiers se dit お花見[はなみ].|
+紅葉[こうよう]はいつ見[み]られますか。|Kōyō wa itsu miraremasu ka.|Quand peut-on voir les feuilles d'automne ?|P|Vous préparez un voyage à Kyoto.|Les érables se lisent aussi 紅葉[もみじ].|十一月[じゅういちがつ]ごろです。=Vers novembre.
+# 何時[なんじ]？|L'heure et les dates|heure|時|5
+今[いま]、何時[なんじ]ですか。|Ima, nanji desu ka.|Quelle heure est-il ?|P|Votre téléphone est éteint.||三時半[さんじはん]です。=Il est trois heures et demie.
+七時[しちじ]に起[お]きます。|Shichiji ni okimasu.|Je me lève à sept heures.|P|On vous demande comment commence votre journée.|Trois heures à retenir : 四時[よじ], 七時[しちじ], 九時[くじ].|
+今日[きょう]は何曜日[なんようび]ですか。|Kyō wa nan'yōbi desu ka.|Quel jour sommes-nous ?|P|Vous avez perdu le fil de la semaine.||金曜日[きんようび]です。=Vendredi.
+誕生日[たんじょうび]はいつですか。|Tanjōbi wa itsu desu ka.|C'est quand, votre anniversaire ?|P|Vous voulez noter la date.||五月五日[ごがついつか]です。=Le 5 mai.
+毎日[まいにち]日本語[にほんご]を勉強[べんきょう]します。|Mainichi nihongo o benkyō shimasu.|J'étudie le japonais tous les jours.|P|On vous demande le secret de vos progrès.||
+時間[じかん]がありません。|Jikan ga arimasen.|Je n'ai pas le temps.|P|On vous propose une pause, mais vous êtes pressé.||
+まだ早[はや]いです。|Mada hayai desu.|Il est encore tôt.|P|Quelqu'un veut déjà partir à la gare.||
+もうこんな時間[じかん]！|Mō konna jikan!|Déjà cette heure-là !|F|Vous regardez l'horloge et il est presque minuit.||
+もう遅[おそ]いから、帰[かえ]ります。|Mō osoi kara, kaerimasu.|Il est tard, je rentre.|P|La soirée se prolonge et vous travaillez demain.|から après la raison : « comme il est tard ».|
+急[いそ]いでください。|Isoide kudasai.|Dépêchez-vous, s'il vous plaît.|P|Vous montez dans un taxi, votre train part bientôt.||
+間[ま]に合[あ]いますか。|Ma ni aimasu ka.|Est-ce qu'on sera à l'heure ?|P|Vous courez vers le quai avec un ami.||ぎりぎり間[ま]に合[あ]います。=Oui, de justesse.
+あと五分[ごふん]です。|Ato gofun desu.|Plus que cinq minutes.|P|On vous demande si le film commence bientôt.||
+ちょうどいい時間[じかん]です。|Chōdo ii jikan desu.|C'est pile la bonne heure.|P|Vous arrivez juste quand la visite commence.||
+来週[らいしゅう]の土曜日[どようび]は空[あ]いていますか。|Raishū no doyōbi wa aite imasu ka.|Êtes-vous libre samedi de la semaine prochaine ?|P|Vous cherchez une date pour vous revoir.||はい、空[あ]いています。=Oui, je suis libre.
+休[やす]みはいつからですか。|Yasumi wa itsu kara desu ka.|Les vacances commencent quand ?|P|Vous organisez un voyage avec un collègue.||
+# コンビニで|Au konbini|konbini|店|4
+お弁当[べんとう]、温[あたた]めますか。|Obentō, atatamemasu ka.|Je vous réchauffe le repas ?|P|Vous tenez la caisse, un client pose un bentō.|En client, vous l'entendrez presque à chaque fois.|はい、お願[ねが]いします。=Oui, s'il vous plaît.
+温[あたた]めてください。|Atatamete kudasai.|Réchauffez-le, s'il vous plaît.|P|Vous achetez un plat froid et vous voulez le manger chaud.||
+お箸[はし]をつけてください。|Ohashi o tsukete kudasai.|Avec des baguettes, s'il vous plaît.|P|Vous achetez un bentō et il manque de quoi manger.|Pour une cuillère : スプーンをつけてください.|
+袋[ふくろ]はご利用[りよう]ですか。|Fukuro wa goriyō desu ka.|Voulez-vous un sac ?|T|Vous tenez la caisse, un client a plusieurs articles.|Les sacs en plastique sont payants depuis 2020.|はい、一枚[いちまい]お願[ねが]いします。=Oui, un, s'il vous plaît.
+そのままで大丈夫[だいじょうぶ]です。|Sono mama de daijōbu desu.|C'est bon comme ça.|P|On vous propose un sac pour une seule bouteille.|大丈夫[だいじょうぶ]です sert souvent à refuser poliment.|
+ポイントカードはお持[も]ちですか。|Pointo kādo wa omochi desu ka.|Avez-vous la carte de fidélité ?|T|Vous tenez la caisse et le client va payer.||いいえ、持[も]っていません。=Non, je n'en ai pas.
+いいえ、持[も]っていません。|Iie, motte imasen.|Non, je n'en ai pas.|P|À la caisse, on vous demande votre carte de fidélité.||
+タッチ決済[けっさい]は使[つか]えますか。|Tatchi kessai wa tsukaemasu ka.|Peut-on payer sans contact ?|P|Vous sortez votre carte ou votre téléphone à la caisse.||
+スイカで払[はら]います。|Suika de haraimasu.|Je paie avec Suica.|P|Le caissier vous demande comment vous réglez.|Suica est une carte de transport qui sert aussi à payer. スイカ veut aussi dire « pastèque ».|
+おにぎりはどこにありますか。|Onigiri wa doko ni arimasu ka.|Où sont les onigiri ?|P|Vous cherchez un rayon dans le magasin.||
+ホットコーヒーを一[ひと]つください。|Hotto kōhī o hitotsu kudasai.|Un café chaud, s'il vous plaît.|P|Vous commandez un café à la caisse.|Avec des glaçons : アイスコーヒー.|
+トイレを借[か]りてもいいですか。|Toire o karite mo ii desu ka.|Puis-je utiliser les toilettes ?|P|Vous entrez dans un konbini avec une urgence.|En japonais, on demande à « emprunter » les toilettes.|どうぞ。=Je vous en prie.
+コピー機[き]の使[つか]い方[かた]を教[おし]えてください。|Kopīki no tsukaikata o oshiete kudasai.|Montrez-moi comment marche la photocopieuse, s'il vous plaît.|P|L'écran de la machine est entièrement en japonais.||
+チケットを受[う]け取[と]りたいです。|Chiketto o uketoritai desu.|Je voudrais retirer un billet.|P|Vous avez acheté une place de concert en ligne.|Au konbini, on retire aussi des billets de bus et de musée.|
+お次[つぎ]の方[かた]、どうぞ。|Otsugi no kata, dōzo.|Personne suivante, s'il vous plaît.|T|Vous tenez la caisse et la file avance.|En client, c'est le signal pour vous avancer.|
+# 病院[びょういん]で|Chez le médecin|medecin|病|4
+どうしましたか。|Dō shimashita ka.|Qu'est-ce qui ne va pas ?|P|Quelqu'un a l'air souffrant.|C'est aussi la première question du médecin.|頭[あたま]が痛[いた]いです。=J'ai mal à la tête.
+頭[あたま]が痛[いた]いです。|Atama ga itai desu.|J'ai mal à la tête.|P|Le médecin vous demande ce qui ne va pas.|Changez le premier mot : 歯[は], les dents, 背中[せなか], le dos.|
+喉[のど]が痛[いた]いです。|Nodo ga itai desu.|J'ai mal à la gorge.|P|Vous avez du mal à avaler.||
+風邪[かぜ]をひきました。|Kaze o hikimashita.|J'ai attrapé un rhume.|P|On vous demande pourquoi vous portez un masque.||お大事[だいじ]に。=Soignez-vous bien.
+咳[せき]が止[と]まりません。|Seki ga tomarimasen.|Je n'arrête pas de tousser.|P|Vous expliquez vos symptômes à la pharmacie.||
+めまいがします。|Memai ga shimasu.|J'ai des vertiges.|P|Tout tourne quand vous vous levez.||
+ここが痛[いた]みます。|Koko ga itamimasu.|J'ai mal ici.|P|Vous montrez au médecin l'endroit douloureux.||
+いつからですか。|Itsu kara desu ka.|Depuis quand ?|P|Un ami vous dit qu'il a mal au dos.|Le médecin vous le demandera aussi.|昨日[きのう]からです。=Depuis hier.
+三日前[みっかまえ]からです。|Mikkamae kara desu.|Depuis trois jours.|P|Le médecin vous demande depuis quand vous êtes malade.||
+初[はじ]めて来[き]ました。|Hajimete kimashita.|C'est ma première visite.|P|L'accueil de la clinique vous demande si vous êtes déjà venu.||
+保険[ほけん]に入[はい]っています。|Hoken ni haitte imasu.|J'ai une assurance.|P|L'accueil de l'hôpital vous demande comment vous serez couvert.||
+薬[くすり]のアレルギーがあります。|Kusuri no arerugī ga arimasu.|Je suis allergique à un médicament.|P|Le médecin s'apprête à écrire une ordonnance.||
+この薬[くすり]はいつ飲[の]みますか。|Kono kusuri wa itsu nomimasu ka.|Quand faut-il prendre ce médicament ?|P|Le pharmacien vous tend une boîte.|En japonais, on « boit » les médicaments, même les cachets.|食後[しょくご]に飲[の]んでください。=Après le repas.
+少[すこ]し良[よ]くなりました。|Sukoshi yoku narimashita.|Je vais un peu mieux.|P|On prend de vos nouvelles après deux jours au lit.||
+早[はや]く治[なお]るといいですね。|Hayaku naoru to ii desu ne.|J'espère que vous guérirez vite.|P|Un collègue vous dit qu'il est malade.||
+# 家[いえ]で|À la maison|maison|居|4
+ご飯[はん]ができたよ。|Gohan ga dekita yo.|C'est prêt, à table !|F|Vous venez de finir de cuisiner.|ご飯[はん] veut dire « riz » et aussi « repas ».|はーい！=J'arrive !
+起[お]きて！|Okite!|Réveille-toi !|F|Le réveil a sonné et votre frère dort encore.||あと五分[ごふん]だけ。=Encore cinq minutes.
+あと五分[ごふん]だけ。|Ato gofun dake.|Encore cinq minutes.|F|On vous réveille et vous voulez rester au lit.||
+お風呂[ふろ]に入[はい]る？|Ofuro ni hairu?|Tu prends ton bain ?|F|L'eau est chaude et vous proposez la place.|On se lave avant d'entrer dans l'eau, que toute la famille partage.|うん、入[はい]る。=Oui, j'y vais.
+お風呂[ふろ]が沸[わ]きました。|Ofuro ga wakimashita.|Le bain est prêt.|P|Vous avez fait chauffer l'eau pour votre invité.|Beaucoup de baignoires japonaises l'annoncent à voix haute.|
+電気[でんき]を消[け]して。|Denki o keshite.|Éteins la lumière.|F|Vous êtes déjà au lit.||
+窓[まど]を開[あ]けてもいい？|Mado o akete mo ii?|Je peux ouvrir la fenêtre ?|F|Il fait chaud dans la pièce.||うん、いいよ。=Oui, vas-y.
+皿洗[さらあら]いは私[わたし]がやるよ。|Saraarai wa watashi ga yaru yo.|Je m'occupe de la vaisselle.|F|Votre ami a cuisiné, vous voulez aider.||
+掃除[そうじ]しなきゃ。|Sōji shinakya.|Il faut que je fasse le ménage.|F|Des amis arrivent dans une heure et tout est en désordre.|なきゃ est le raccourci de なければならない, « il faut ».|
+ゴミの日[ひ]はいつですか。|Gomi no hi wa itsu desu ka.|C'est quel jour, les poubelles ?|P|Vous venez d'emménager et vous interrogez un voisin.|Le tri est strict : chaque type de déchets a son jour.|火曜日[かようび]と金曜日[きんようび]です。=Le mardi et le vendredi.
+リモコンはどこ？|Rimokon wa doko?|Où est la télécommande ?|F|Vous voulez changer de chaîne.|リモコン vient de l'anglais « remote control », raccourci.|
+鍵[かぎ]、閉[し]めた？|Kagi, shimeta?|Tu as fermé à clé ?|F|Vous partez en vacances avec votre famille.||うん、閉[し]めたよ。=Oui, c'est fermé.
+何時[なんじ]ごろ帰[かえ]る？|Nanji goro kaeru?|Tu rentres vers quelle heure ?|F|Quelqu'un de votre famille s'apprête à sortir.||七時[しちじ]ごろ。=Vers sept heures.
+隣[となり]に引[ひ]っ越[こ]してきました。|Tonari ni hikkoshite kimashita.|Je viens d'emménager à côté.|P|Vous sonnez chez vos nouveaux voisins.|On apporte souvent un petit cadeau.|
+静[しず]かにしてもらえますか。|Shizuka ni shite moraemasu ka.|Pourriez-vous faire moins de bruit ?|P|Il est minuit et vos voisins font la fête.||
+# 趣味[しゅみ]|Loisirs et sorties|loisirs|遊|4
+暇[ひま]なとき、何[なに]をしますか。|Hima na toki, nani o shimasu ka.|Que faites-vous de votre temps libre ?|P|Vous faites connaissance avec un collègue au déjeuner.||
+写真[しゃしん]を撮[と]るのが好[す]きです。|Shashin o toru no ga suki desu.|J'aime prendre des photos.|P|On remarque votre appareil autour du cou.|Un verbe suivi de のが好[す]き : aimer faire quelque chose.|
+よく漫画[まんが]を読[よ]みます。|Yoku manga o yomimasu.|Je lis souvent des mangas.|P|On vous demande comment vous avez appris le japonais.||
+趣味[しゅみ]は山登[やまのぼ]りです。|Shumi wa yamanobori desu.|Mon loisir, c'est la randonnée en montagne.|P|On vous demande ce que vous aimez faire.||
+ギターが弾[ひ]けます。|Gitā ga hikemasu.|Je sais jouer de la guitare.|P|On cherche un musicien pour la soirée.|弾[ひ]く pour le piano et les cordes, 吹[ふ]く pour la flûte.|
+サッカーをしています。|Sakkā o shite imasu.|Je fais du foot.|P|On vous demande si vous faites du sport.||
+最近[さいきん]、料理[りょうり]にはまっています。|Saikin, ryōri ni hamatte imasu.|En ce moment, je suis à fond dans la cuisine.|P|Un ami vous demande ce que vous devenez.|にはまる : être pris de passion pour quelque chose.|
+ゲームばかりしています。|Gēmu bakari shite imasu.|Je passe mon temps à jouer aux jeux vidéo.|P|On vous demande à quoi vous occupez vos vacances.|ばかり : « rien que », souvent avec un reproche.|
+映画[えいが]を見[み]に行[い]こうよ。|Eiga o mi ni ikō yo.|Si on allait au cinéma ?|F|Il pleut et vous vous ennuyez avec un ami.||いいね、行[い]こう。=Bonne idée, allons-y.
+チケットを二枚[にまい]ください。|Chiketto o nimai kudasai.|Deux billets, s'il vous plaît.|P|Vous êtes au guichet du cinéma.|枚[まい] compte les objets plats.|
+カラオケに行[い]ったことがありますか。|Karaoke ni itta koto ga arimasu ka.|Êtes-vous déjà allé au karaoké ?|P|Vous cherchez une idée de sortie.||いいえ、まだです。=Non, pas encore.
+歌[うた]うのは得意[とくい]じゃないです。|Utau no wa tokui ja nai desu.|Chanter n'est pas mon fort.|P|On vous tend le micro au karaoké.||
+どっちが勝[か]ってる？|Dotchi ga katteru?|Qui est en train de gagner ?|F|Vous arrivez au milieu d'un match.|勝[か]ってる est le raccourci de 勝[か]っている.|
+もう一回[いっかい]！|Mō ikkai!|Encore une fois !|F|Vous venez de perdre une partie de justesse.||
+すごく面白[おもしろ]かったです。|Sugoku omoshirokatta desu.|C'était vraiment bien.|P|Vous sortez du cinéma, on vous demande votre avis.||
+# 観光[かんこう]|Visites et onsen|visites|泉|4
+観光[かんこう]で来[き]ました。|Kankō de kimashita.|Je suis venu en touriste.|P|À l'aéroport, on vous demande le motif du voyage.|Pour le travail : 仕事[しごと]で来[き]ました.|
+おすすめの場所[ばしょ]はありますか。|Osusume no basho wa arimasu ka.|Avez-vous un endroit à me recommander ?|P|Vous entrez à l'office du tourisme.||
+地図[ちず]をもらえますか。|Chizu o moraemasu ka.|Puis-je avoir un plan ?|P|Vous êtes à l'office du tourisme.||はい、どうぞ。=Oui, voici.
+入場料[にゅうじょうりょう]はいくらですか。|Nyūjōryō wa ikura desu ka.|Combien coûte l'entrée ?|P|Vous arrivez au guichet d'un château.||
+中[なか]に入[はい]ってもいいですか。|Naka ni haitte mo ii desu ka.|Peut-on entrer ?|P|La porte d'un temple est entrouverte.||
+靴[くつ]を脱[ぬ]いでください。|Kutsu o nuide kudasai.|Enlevez vos chaussures, s'il vous plaît.|P|Un visiteur va marcher sur les tatamis de votre maison.|Dans les temples, cherchez les casiers à l'entrée.|
+写真[しゃしん]を撮[と]ってもらえますか。|Shashin o totte moraemasu ka.|Pouvez-vous me prendre en photo ?|P|Vous êtes seul devant un beau paysage.||はい、チーズ！=Souriez !
+景色[けしき]がきれいですね。|Keshiki ga kirei desu ne.|La vue est magnifique.|P|Vous arrivez au sommet avec un autre marcheur.||
+おみくじを引[ひ]きたいです。|Omikuji o hikitai desu.|Je voudrais tirer un omikuji.|P|Vous êtes au comptoir d'un sanctuaire.|Un omikuji est un papier qui prédit votre chance.|
+お土産[みやげ]を買[か]いたいです。|Omiyage o kaitai desu.|Je voudrais acheter des souvenirs.|P|Vous cherchez une boutique avant de reprendre le train.|On en rapporte aussi à ses collègues, souvent des gâteaux.|
+日帰[ひがえ]りで行[い]けますか。|Higaeri de ikemasu ka.|Peut-on faire l'aller-retour dans la journée ?|P|Vous demandez conseil pour visiter Nikkō depuis Tokyo.||
+タトゥーがあっても入[はい]れますか。|Tatū ga atte mo hairemasu ka.|Peut-on entrer avec un tatouage ?|P|Vous arrivez à l'accueil d'un onsen.|Beaucoup de bains refusent les tatouages : mieux vaut demander.|
+タオルをお湯[ゆ]に入[い]れないでください。|Taoru o oyu ni irenaide kudasai.|Ne mettez pas la serviette dans l'eau.|P|Un ami découvre l'onsen avec vous.|On la pose sur sa tête ou au bord du bain.|
+いいお湯[ゆ]ですね。|Ii oyu desu ne.|Ce bain est délicieux.|P|Vous partagez un bain en plein air avec un inconnu.||
+また来[き]たいです。|Mata kitai desu.|J'aimerais revenir.|P|On vous demande si le séjour vous a plu.||ぜひまた来[き]てください。=Revenez quand vous voulez.
+# リアクション|Réagir entre amis|reactions|驚|3
+へえ、そうなんだ。|Hē, sō nan da.|Ah bon, je ne savais pas.|F|Un ami vous apprend quelque chose.|Plus poli : そうなんですか.|
+うそ！|Uso!|C'est pas vrai !|F|On vous annonce une nouvelle incroyable.|Mot à mot : « mensonge ! », sans accuser personne.|本当[ほんとう]だよ。=Si, c'est vrai.
+冗談[じょうだん]でしょ？|Jōdan desho?|Tu plaisantes ?|F|Un ami dit qu'il a démissionné ce matin.||
+なんで？|Nande?|Pourquoi ?|F|Un ami annule votre sortie.|Plus poli : どうしてですか.|
+だよね。|Da yo ne.|On est d'accord.|F|Un ami dit exactement ce que vous pensiez.||
+めっちゃいいじゃん！|Metcha ii jan!|C'est super !|F|Un ami vous montre son nouvel appartement.|めっちゃ vient du dialecte d'Osaka et s'entend partout.|
+よかったね！|Yokatta ne!|Tant mieux pour toi !|F|Un ami a retrouvé son portefeuille.||
+どうしたの？|Dō shita no?|Qu'est-ce qu'il y a ?|F|Un ami fait une drôle de tête.||なんでもない。=Ce n'est rien.
+なんでもない。|Nandemo nai.|Ce n'est rien.|F|On vous demande ce que vous avez et vous ne voulez pas en parler.||
+しょうがないね。|Shōganai ne.|On n'y peut rien.|F|Le concert est annulé à cause de la pluie.||
+めんどくさい。|Mendokusai.|Quelle corvée.|F|Il faut remplir dix formulaires.|Entre amis seulement : devant un supérieur, c'est impoli.|
+任[まか]せて！|Makasete!|Laisse-moi faire !|F|Un ami n'arrive pas à réparer son vélo, et vous savez le faire.||
+ドンマイ！|Donmai!|Ce n'est pas grave !|F|Un coéquipier vient de rater un but.|De l'anglais « don't mind ». Se crie surtout dans le sport.|
+びっくりさせないでよ。|Bikkuri sasenaide yo.|Ne me fais pas peur comme ça.|F|Un ami surgit derrière vous.||ごめん、ごめん。=Pardon, pardon.
+もういいよ。|Mō ii yo.|Laisse tomber.|F|Vous en avez assez d'attendre une explication.|Le ton compte : dit doucement, il signifie « ça suffit, merci ».|
+# 恋[こい]|Amour et rendez-vous|amour|恋|3
+好[す]きです。付[つ]き合[あ]ってください。|Suki desu. Tsukiatte kudasai.|Je t'aime. Sors avec moi.|P|Vous avouez vos sentiments.|Une relation commence souvent par cette déclaration, le 告白[こくはく].|はい、よろしくお願[ねが]いします。=Oui, avec plaisir.
+付[つ]き合[あ]っている人[ひと]はいますか。|Tsukiatte iru hito wa imasu ka.|Êtes-vous en couple ?|P|Quelqu'un vous plaît et vous voulez en savoir plus.||いいえ、いません。=Non.
+デートしない？|Dēto shinai?|On sort tous les deux ?|F|Vous proposez un rendez-vous à quelqu'un qui vous plaît.||
+会[あ]いたい。|Aitai.|Tu me manques.|F|Vous écrivez à la personne que vous aimez, qui est loin.|Mot à mot : « je veux te voir ».|私[わたし]も。=Toi aussi.
+一目惚[ひとめぼ]れでした。|Hitomebore deshita.|Ça a été le coup de foudre.|P|On vous demande comment vous êtes tombé amoureux.||
+手[て]をつないでもいい？|Te o tsunaide mo ii?|Je peux te tenir la main ?|F|Vous marchez côte à côte au premier rendez-vous.||うん。=Oui.
+その服[ふく]、似合[にあ]ってるね。|Sono fuku, niatteru ne.|Cette tenue te va bien.|F|Votre rendez-vous arrive bien habillé.||ありがとう。=Merci.
+私[わたし]のこと、どう思[おも]ってる？|Watashi no koto, dō omotteru?|Qu'est-ce que tu penses de moi ?|F|Vous voulez savoir si vos sentiments sont partagés.||
+ごめん、好[す]きな人[ひと]がいるんだ。|Gomen, suki na hito ga iru n da.|Désolé, j'aime quelqu'un d'autre.|F|On vous avoue ses sentiments, et vous devez refuser.||
+友達[ともだち]でいよう。|Tomodachi de iyō.|Restons amis.|F|Vous refusez en douceur une déclaration.||
+仲直[なかなお]りしよう。|Nakanaori shiyō.|Faisons la paix.|F|Vous vous êtes disputés hier soir.||うん、ごめんね。=Oui, pardon.
+別[わか]れよう。|Wakareyō.|Séparons-nous.|F|Vous mettez fin à la relation.||
+ずっと一緒[いっしょ]にいたい。|Zutto issho ni itai.|Je veux rester toujours avec toi.|F|Vous parlez d'avenir avec la personne que vous aimez.||
+結婚[けっこん]してください。|Kekkon shite kudasai.|Épouse-moi.|P|Vous sortez une bague de votre poche.||はい、喜[よろこ]んで。=Oui, avec joie.
+末永[すえなが]くお幸[しあわ]せに。|Suenagaku oshiawase ni.|Tous mes vœux de bonheur.|T|Vous félicitez des mariés le jour de leurs noces.||
+# 面接[めんせつ]|Entretien d'embauche|entretien|接|3
+本日[ほんじつ]はよろしくお願[ねが]いいたします。|Honjitsu wa yoroshiku onegai itashimasu.|Merci de me recevoir aujourd'hui.|T|Vous entrez dans la salle et saluez les recruteurs.|本日[ほんじつ] est la version soutenue de 今日[きょう].|
+自己紹介[じこしょうかい]をお願[ねが]いします。|Jiko shōkai o onegai shimasu.|Présentez-vous, s'il vous plaît.|P|Vous recevez un candidat.|En candidat, c'est la première demande que vous entendrez.|
+情報学[じょうほうがく]を専攻[せんこう]しています。|Jōhōgaku o senkō shite imasu.|Je suis étudiant en informatique.|P|Le recruteur vous interroge sur vos études.|Remplacez par votre matière.|
+志望動機[しぼうどうき]を教[おし]えてください。|Shibō dōki o oshiete kudasai.|Pourquoi postulez-vous chez nous ?|P|Vous recevez un candidat et voulez connaître ses motivations.|En candidat, préparez toujours cette réponse.|
+御社[おんしゃ]の製品[せいひん]に興味[きょうみ]があります。|Onsha no seihin ni kyōmi ga arimasu.|Je m'intéresse aux produits de votre entreprise.|T|On vous demande pourquoi cette entreprise.|御社[おんしゃ] à l'oral, 貴社[きしゃ] à l'écrit.|
+日本[にほん]で働[はたら]きたいと思[おも]っています。|Nihon de hatarakitai to omotte imasu.|Je souhaite travailler au Japon.|P|On vous interroge sur vos projets.|と思[おも]っています adoucit la demande.|
+三年間[さんねんかん]の経験[けいけん]があります。|Sannenkan no keiken ga arimasu.|J'ai trois ans d'expérience.|P|On vous interroge sur votre parcours.||
+チームで働[はたら]くのが得意[とくい]です。|Chīmu de hataraku no ga tokui desu.|Je travaille bien en équipe.|P|On vous demande vos points forts.||
+長所[ちょうしょ]は粘[ねば]り強[づよ]いところです。|Chōsho wa nebarizuyoi tokoro desu.|Ma qualité, c'est la persévérance.|P|On vous demande votre principale qualité.|Le contraire, le défaut : 短所[たんしょ].|
+ビザを持[も]っています。|Biza o motte imasu.|J'ai un visa.|P|On vous demande si vous avez le droit de travailler au Japon.||
+いつから働[はたら]けますか。|Itsu kara hatarakemasu ka.|À partir de quand pouvez-vous travailler ?|P|Vous recevez un candidat qui vous plaît.||来月[らいげつ]から働[はたら]けます。=Dès le mois prochain.
+残業[ざんぎょう]はありますか。|Zangyō wa arimasu ka.|Y a-t-il des heures supplémentaires ?|P|Le recruteur vous demande si vous avez des questions.||
+一[ひと]つ質問[しつもん]してもよろしいですか。|Hitotsu shitsumon shite mo yoroshii desu ka.|Puis-je poser une question ?|T|L'entretien se termine et un point reste flou.||はい、どうぞ。=Oui, je vous en prie.
+結果[けっか]はいつわかりますか。|Kekka wa itsu wakarimasu ka.|Quand aurai-je la réponse ?|P|L'entretien est fini, vous voulez connaître la suite.||来週[らいしゅう]ご連絡[れんらく]します。=Nous vous contacterons la semaine prochaine.
+本日[ほんじつ]はお時間[じかん]をいただき、ありがとうございました。|Honjitsu wa ojikan o itadaki, arigatō gozaimashita.|Merci de m'avoir accordé de votre temps.|T|Vous quittez la salle d'entretien.||

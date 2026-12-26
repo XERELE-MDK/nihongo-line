@@ -7,6 +7,7 @@ import type { LineId, Part, StationInfo } from '../lib/types.ts';
 import { go, pl } from '../lib/util.ts';
 import { Badge, Bubble, Icon, Kippu, Noren, Scene, Seal } from '../ui/parts.tsx';
 import { Pile } from './Expressions.tsx';
+import { NextKana } from './Kanas.tsx';
 import { NextKanji } from './Kanjis.tsx';
 
 const BLURB: Record<LineId, string> = {
@@ -189,7 +190,7 @@ export function Home() {
               <Pile />
             </>
           )}
-          <NextKanji />
+          {S.level === 'K' ? <NextKana /> : <NextKanji />}
           {n > 0 && (
             <button
               className="flex w-full items-center gap-3.5 rounded-[18px] bg-[#33244F] px-4 py-2.5 text-lg leading-tight font-bold text-[#FFF3DC] shadow-[0_5px_0_#1C1230]"

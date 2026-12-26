@@ -1007,6 +1007,10 @@
     padding: 4px;
     color: var(--muted);
   }
+  /* Labels of very different lengths share the row by their own width. */
+  .seg.fit button {
+    flex: 1 1 auto;
+  }
   .seg [aria-checked='true'] {
     background: var(--surface);
     color: var(--ink);

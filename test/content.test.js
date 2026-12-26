@@ -7,7 +7,7 @@ const read = n => JSON.parse(readFileSync(new URL(`../public/data/${n}.json`, im
 const core = read('core'), exams = read('exams'), kanji = read('kanji'), audio = new Set(read('audio'));
 
 test('every N5-N3 word, sentence, phrase and dialogue has a voice file', () => {
-  const ids = [...core.words.filter(w => w[5] >= 3).map(w => w[6]), ...core.kana.map(k => k[2]), ...core.grammar.flatMap(g => g.e.map(e => e.a)), ...core.themes.flatMap(t => t.p.map(p => p.a)), ...Object.values(exams).flatMap(E => ['task', 'point', 'say', 'quick'].flatMap(k => E[k].map(q => q.a)))];
+  const ids = [...core.words.filter(w => w[5] >= 3).map(w => w[6]), ...core.kana.flatMap(k => [k[2], ...(k[4] ? [k[4][3]] : [])]), ...core.grammar.flatMap(g => g.e.map(e => e.a)), ...core.themes.flatMap(t => t.p.map(p => p.a)), ...Object.values(exams).flatMap(E => ['task', 'point', 'say', 'quick'].flatMap(k => E[k].map(q => q.a)))];
   const missing = ids.filter(a => !audio.has(a) || !existsSync(new URL(`../public/audio/${a}.mp3`, import.meta.url)));
   assert.equal(missing.length, 0, `${missing.length} missing`);
 });
@@ -42,11 +42,20 @@ test('mistakes leave the list after a practice success or a later review', () =>
   e(1); e(3, 6e5); assert.equal(m.size, 1); e(3, 864e5); assert.equal(m.size, 0);
   e(1); e(2, 864e5); assert.equal(m.size, 1); e(3, 6e4, 1); assert.equal(m.size, 0);
 });
-test('expressions: twenty themes of fifteen, each with its situation and its own card', () => {
+test('expressions: thirty-two themes of fifteen, each with its situation and its own card', () => {
   const ps = core.themes.flatMap(t => t.p), key = p => p.j.replace(/\[[^\]]+\]/g, '');
-  assert.equal(core.themes.length, 20); for (const t of core.themes) { assert.equal(t.p.length, 15, t.id); assert.ok([3, 4, 5].includes(t.l) && t.c.length === 1, t.id); }
+  assert.equal(core.themes.length, 32); for (const t of core.themes) { assert.equal(t.p.length, 15, t.id); assert.ok([3, 4, 5].includes(t.l) && t.c.length === 1, t.id); }
   assert.equal(new Set(ps.map(key)).size, ps.length);
   for (const p of ps) { assert.ok(p.r && p.f && p.sit && 'FPTN'.includes(p.pol), p.j); if (p.rep) assert.equal(p.rep.length, 2, p.j); }
+});
+test('kana: every sign is in one station, with its strokes, and katakana has all of hiragana plus the foreign sounds', () => {
+  const all = core.kana.map(k => k[0]), at = core.lines.K.flatMap(s => s.c), up = c => [...c].map(x => String.fromCharCode(x.charCodeAt(0) + 96)).join('');
+  assert.equal(new Set(all).size, all.length); assert.deepEqual([...at].sort((a, b) => a - b), all.map((_, i) => i));
+  for (const [c, ro, , s, x] of core.kana) { assert.ok(ro, c); assert.equal(s.length, c.length, c); assert.ok(s.every(p => p.length), c); if (x) assert.ok(x[0].includes(c) && x[1] && x[2], c); }
+  const kata = new Set(all.filter(c => c > '゠')), hira = all.filter(c => c < '゠');
+  assert.equal(hira.length, 104); assert.ok(hira.every(c => kata.has(up(c)))); assert.equal(kata.size, 123);
+  for (const c of ['ファ', 'ティ', 'ウィ', 'ジェ', 'デュ', 'ヴ', 'ギャ', 'ピョ']) assert.ok(kata.has(c), c);
+  assert.deepEqual(core.lines.K.slice(0, 24).map(s => s.c[0]), [0, 5, 10, 15, 20, 25, 30, 35, 43, 46, 56, 71, 89, 94, 99, 104, 109, 114, 119, 124, 132, 135, 145, 160]);
 });
 test('every kanji is in exactly one station, so the flashcard series cover them all once', () => {
   const core = JSON.parse(readFileSync(new URL('../public/data/core.json', import.meta.url), 'utf8')), kanji = JSON.parse(readFileSync(new URL('../public/data/kanji.json', import.meta.url), 'utf8'));

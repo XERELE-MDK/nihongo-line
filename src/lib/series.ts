@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react';
 import { D } from './data.ts';
 import { cards, done, S } from './store.ts';
-import type { Expr, KanjiDeck, KanjiInfo, LineId, RadicalDeck, Step, Theme } from './types.ts';
+import { hasAudio } from './audio.ts';
+import type { Expr, Kana, KanjiDeck, KanjiInfo, LineId, RadicalDeck, StationInfo, Step, Theme } from './types.ts';
 
 /** The three passes over a theme. Each one asks for the same expressions in a harder way. */
 export const STEPS: Record<Step, { seal: string; name: string; how: string; ask: string }> = {
@@ -93,4 +94,49 @@ export const radicalsDone = (d: RadicalDeck, s: Step) => done.has(radicalsKey(d,
 export function nextRadicals(): { d: RadicalDeck; step: Step } | undefined {
   const d = radicalDecks().find((x) => !ALL_STEPS.every((s) => radicalsDone(x, s)));
   return d && { d, step: ALL_STEPS.find((s) => !radicalsDone(d, s))! };
+}
+
+// ---------- kana
+export const KANA_STEPS: typeof STEPS = {
+  1: { seal: '読', name: 'Lire', how: 'Du signe vers le son', ask: 'Comment se lit ce kana ?' },
+  2: { seal: '聞', name: 'Écouter', how: 'La voix seule, sans le signe', ask: 'Écoutez, puis retrouvez le signe' },
+  3: { seal: '書', name: 'Écrire', how: 'Du son vers le tracé', ask: 'Écrivez-le de mémoire' },
+};
+export type Script = 'hiragana' | 'katakana';
+/** A series is a station of the kana line. */
+export const scriptOf = (d: StationInfo): Script => (d.jp === 'カタカナ' ? 'katakana' : 'hiragana');
+export const kanaDecks = (s: Script) => D.lines.K.filter((d) => scriptOf(d) === s);
+export const kanaDeck = (id: string) => D.lines.K.find((d) => d.id === id);
+export const kanaIn = (d: StationInfo): Kana[] => (d.c ?? []).map((i) => D.kana[i]);
+export const kanaKey = (d: StationInfo, s: Step) => `A-${d.id}/${s}`;
+export const kanaDone = (d: StationInfo, s: Step) => done.has(kanaKey(d, s));
+/** The next series of a syllabary, one already begun first. */
+export function nextKana(script: Script): { d: StationInfo; step: Step } | undefined {
+  const left = kanaDecks(script).filter((d) => !ALL_STEPS.every((s) => kanaDone(d, s))),
+    d = left.find((x) => ALL_STEPS.some((s) => kanaDone(x, s))) ?? left[0];
+  return d && { d, step: ALL_STEPS.find((s) => !kanaDone(d, s))! };
+}
+/** The same sound in the other syllabary. Foreign sounds only exist in katakana. */
+export const twin = (k: Kana): Kana | undefined => {
+  const move = k.c >= '゠' ? -96 : 96;
+  return D.byKey.get('a:' + [...k.c].map((c) => String.fromCharCode(c.charCodeAt(0) + move)).join('')) as
+    Kana | undefined;
+};
+const SMALL = /[ゃゅょぁぃぅぇぉャュョァィゥェォ]/;
+/** « (mon) épouse, femme » gives « épouse ». */
+export const firstMeaning = (fr: string) =>
+  fr
+    .replace(/\([^)]*\)/g, '')
+    .split(/[,;]/)[0]
+    .trim();
+/** The easiest word written with this kana, where it keeps its own sound. */
+export function wordWith(k: Kana): { jp: string; ro: string; fr: string; a: string } | undefined {
+  if (k.x) return { jp: k.x[0], ro: k.x[1], fr: k.x[2], a: k.x[3] };
+  const [w] = D.words
+    .filter((w) => {
+      const at = w.kana.indexOf(k.c);
+      return at >= 0 && !SMALL.test(w.kana[at + k.c.length] ?? '') && !w.en && hasAudio(w.a);
+    })
+    .sort((a, b) => b.l - a.l || a.kana.length - b.kana.length);
+  return w && { jp: w.kana, ro: w.ro, fr: firstMeaning(w.fr), a: w.a };
 }

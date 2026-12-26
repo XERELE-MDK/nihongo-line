@@ -35,6 +35,10 @@ def mix(x):
 with ThreadPoolExecutor(3) as p: list(p.map(mix,D['mix']))
 want={k for k in D['jobs'] if k not in parts}|{n for n,_ in D['mix']}
 have={p.stem for p in A.glob('*.mp3')}
+# build_content.py starts the job list afresh: without build_guide.py after it, the voices of the verbs and radicals look unused.
+said=''.join(p.read_text() for p in (ROOT/'public/data').glob('*.json') if p.name!='audio.json')
+lost=[k for k in have-want if k in said]
+assert not lost,f'{len(lost)} voices still used but not in the job list: run build_guide.py and build_expressions.py first'
 for k in have-want: (A/f'{k}.mp3').unlink()
 (ROOT/'public/data/audio.json').write_text(json.dumps(sorted(have&want)))
 print('fichiers',len(have&want),'manquants',len(want-have))

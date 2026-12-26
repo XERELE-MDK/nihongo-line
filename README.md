@@ -38,11 +38,11 @@ If the phone cannot reach the PC, check that both are on the same Wi-Fi. Many ca
 | Timed mock exam | yes | yes | no | no | no |
 | Recorded voices | yes | yes | yes | phone voice | phone voice |
 
-There is also a kana course. The JLPT publishes no official word lists, so levels are indicative. Exam questions are original and are not official papers. Some N3 to N1 entries have no French translation in JMdict; those show English.
+There is also a kana course: 104 hiragana and 123 katakana, including the sounds only foreign words use (ファ, ティ, ウィ, ヴ). The JLPT publishes no official word lists, so levels are indicative. Exam questions are original and are not official papers. Some N3 to N1 entries have no French translation in JMdict; those show English.
 
 ### Expressions
 
-The home page opens on the day's series: 300 everyday expressions in 20 situations (welcoming, thanking, at the hotel, on the phone, giving an opinion), 15 flashcards each. Every theme has three passes:
+The home page opens on the day's series: 480 everyday expressions in 32 situations (welcoming, thanking, family, the weather, at the konbini, at the doctor's, on the phone, a job interview), 15 flashcards each. Every theme has three passes:
 
 1. **Read**: from Japanese to the meaning.
 2. **Listen**: the voice alone.
@@ -52,9 +52,13 @@ Tap a card to turn it over, then slide it right if you knew it, left to see it a
 
 The expressions were written for this app and checked by script for readings and romaji. No native speaker has proofread them.
 
+### Kana flashcards
+
+Hiragana and katakana have their own cards, in 28 series. Each series has three passes: reading the sign, recognizing it by ear, then writing it. The back gives the same sound in the other syllabary and a word that uses it. Two short guides follow the series: the signs that look alike (シ and ツ, ソ and ン) and the spelling rules (ー, small ッ, small vowels).
+
 ### Kanji flashcards
 
-The Flashcards tab holds the expressions and all 2,211 kanji, N5 to N1, in series of twelve. Each series has three passes:
+The Flashcards tab also holds all 2,211 kanji, N5 to N1, in series of twelve. Each series has three passes:
 
 1. **Understand**: from the kanji to its meaning.
 2. **Read**: the kanji inside a word, without furigana.
@@ -124,7 +128,7 @@ The Android build needs the SDK (platform 36, build-tools) and a JDK, not Gradle
 
 ### Rebuilding the content
 
-For expressions, edit `content/src/expressions.txt`, then run `tools/build_expressions.py` and `tools/build_audio.py`. For the kanji structure and the verbs, edit `radicals.txt`, `verbs.txt`, `forms.txt` or `variants.txt` in the same folder, then run `tools/build_guide.py <raw-dir>` and `tools/build_audio.py`. For everything else, edit `content/src/*.txt`, then run `tools/build_content.py <raw-dir>`, `tools/build_audio.py` (needs `edge-tts` and `ffmpeg`) and `tools/build_fonts.sh`. The raw directory must contain `n1.csv` to `n5.csv` from open-anki-jlpt-decks, `kanji.json` from kanji-data, the KanjiVG XML, and the jmdict-simplified archives extracted to `x_jmdict-fre`, `x_jmdict-examples-eng` and `x_kanjidic2-all`.
+For expressions, edit `content/src/expressions.txt`, then run `tools/build_expressions.py` and `tools/build_audio.py`. For the kanji structure and the verbs, edit `radicals.txt`, `verbs.txt`, `forms.txt` or `variants.txt` in the same folder, then run `tools/build_guide.py <raw-dir>` and `tools/build_audio.py`. For everything else, edit `content/src/*.txt`, then run `tools/build_content.py <raw-dir>`, `tools/build_guide.py <raw-dir>`, `tools/build_audio.py` (needs `edge-tts` and `ffmpeg`) and `tools/build_fonts.sh`. The raw directory must contain `n1.csv` to `n5.csv` from open-anki-jlpt-decks, `kanji.json` from kanji-data, the KanjiVG XML, and the jmdict-simplified archives extracted to `x_jmdict-fre`, `x_jmdict-examples-eng` and `x_kanjidic2-all`.
 
 Voices are synthesized with Microsoft's online voices through `edge-tts`, an unofficial client. Check the terms before redistributing the audio files.
 

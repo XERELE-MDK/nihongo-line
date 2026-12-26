@@ -158,7 +158,7 @@ export function Pad() {
         viewBox="0 0 109 109"
         className="trace"
         role="img"
-        aria-label="Zone pour écrire le kanji"
+        aria-label="Zone pour écrire de mémoire"
         onPointerDown={(e) => {
           e.preventDefault();
           svg.current!.setPointerCapture(e.pointerId);

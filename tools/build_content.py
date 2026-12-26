@@ -133,14 +133,26 @@ for c in kanji: kanji[c]['w']=ex.get(c,[])
 HR=[('あ行','あいうえお'),('か行','かきくけこ'),('さ行','さしすせそ'),('た行','たちつてと'),('な行','なにぬねの'),('は行','はひふへほ'),('ま行','まみむめも'),('や行・ら行','やゆよらりるれろ'),('わ行・ん','わをん'),('濁音 1','がぎぐげござじずぜぞ'),('濁音 2','だぢづでどばびぶべぼぱぴぷぺぽ'),
  ('拗音',['きゃ','きゅ','きょ','しゃ','しゅ','しょ','ちゃ','ちゅ','ちょ','にゃ','にゅ','にょ','ひゃ','ひゅ','ひょ','りゃ','りゅ','りょ'])]
 FRK=['Les voyelles','La série K','La série S','La série T','La série N','La série H','La série M','Y et R','W et N','Sons voilés G et Z','Sons voilés D, B et P','Sons composés']
+# Words for the kana the vocabulary has no simple word for. Sounds that no everyday word uses have none.
+KW={w.split('=')[0]:w.split('=')[1:] for w in '''にゃ=こんにゃく=konnyaku, une gelée|びゃ=さんびゃく=trois cents|ぴゃ=ろっぴゃく=six cents|ヌ=ヌードル=nouilles|ゾ=ゾーン=zone|モ=メモ=note|ヤ=タイヤ=pneu|ダ=ダンス=danse|ピ=ピアノ=piano
+ニャ=ニャー=miaou|ニョ=ニョッキ=gnocchi|ヒュ=ヒューズ=fusible|リュ=リュック=sac à dos|リョ=マトリョーシカ=poupée russe|シュ=シュークリーム=chou à la crème
+ギュ=フィギュア=figurine|ギョ=ギョーザ=raviolis gyōza|ジュ=ジュース=jus, boisson sucrée|ジョ=ジョギング=jogging|ピョ=ピョンヤン=Pyongyang|ミャ=ミャンマー=Birmanie
+フェ=カフェ=café (le lieu)|トゥ=タトゥー=tatouage|ドゥ=ヒンドゥー=hindou|ウィ=ハロウィン=Halloween|ウェ=ウェブサイト=site web|ウォ=ウォーキング=marche à pied|シェ=シェフ=chef cuisinier|ジェ=ジェスチャー=geste|チェ=チェック=vérification|デュ=デュエット=duo
+ヴ=イヴ=veille de Noël|ヴァ=ヴァイオリン=violon|ヴィ=ヴィーガン=végan|ヴェ=ヴェール=voile'''.replace('\n','|').split('|')}
 kana=[]; KS=[]
+def station(script,jp,cs,fr):
+    ids=[]
+    for c in cs:
+        t=''.join(chr(ord(x)+96) for x in c) if script else c
+        ids.append(len(kana)); kana.append([t,romaji(c) if c!='を' else 'o (wo)',tts(t if jp[0]=='外' else c),[V[x] for x in t if x in V]])
+        if t in KW: x,m=KW[t]; assert t in x; kana[-1].append([x,romaji(x),m,tts(x)])
+    KS.append({'jp':('カタカナ' if script else 'ひらがな'),'kana':jp,'ro':'Katakana' if script else 'Hiragana','fr':fr,'c':ids})
 for script in (0,1):
-    for (jp,cs),fr in zip(HR,FRK):
-        ids=[]
-        for c in cs:
-            t=''.join(chr(ord(x)+96) for x in c) if script else c
-            ids.append(len(kana)); kana.append([t,romaji(c) if c!='を' else 'o (wo)',tts(c),[V[x] for x in t if x in V]])
-        KS.append({'jp':('カタカナ' if script else 'ひらがな'),'kana':jp,'ro':'Katakana' if script else 'Hiragana','fr':fr,'c':ids})
+    for (jp,cs),fr in zip(HR,FRK): station(script,jp,cs,fr)
+# Progress is stored by position: new stations only ever go after these.
+for script in (0,1): station(script,'拗音 2',[a+b for a in 'ぎじびぴみ' for b in 'ゃゅょ'],'Sons composés voilés et M')
+station(1,'外来音 1',['ふぁ','ふぃ','ふぇ','ふぉ','てぃ','でぃ','とぅ','どぅ'],'Sons étrangers F, T et D')
+station(1,'外来音 2',['うぃ','うぇ','うぉ','しぇ','じぇ','ちぇ','でゅ','ゔ','ゔぁ','ゔぃ','ゔぇ'],'Sons étrangers W, CH et V')
 # ---------- grammar
 def check(s,where):
     if KJ.search(RUBY.sub('',s)): warn.append((where,s))

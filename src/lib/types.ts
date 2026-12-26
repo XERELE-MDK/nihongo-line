@@ -21,6 +21,8 @@ export interface Kana {
   ro: string;
   a: string;
   s: string[][];
+  /** A chosen word where the vocabulary has none that suits: word, romaji, meaning, voice. */
+  x?: [string, string, string, string];
   key: string;
 }
 export interface GrammarExample {

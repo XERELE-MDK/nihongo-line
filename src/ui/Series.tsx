@@ -236,12 +236,13 @@ export function CardPile({ style, seal, title, done, step, cta, to, children }: 
     </section>
   );
 }
-/** The three kinds of flashcards share one tab. */
-export const Kinds = ({ at }: { at: 'expressions' | 'kanjis' | 'verbes' }) => (
-  <nav className="seg" aria-label="Type de cartes">
+/** The four kinds of flashcards share one tab. */
+export const Kinds = ({ at }: { at: 'expressions' | 'kana' | 'kanjis' | 'verbes' }) => (
+  <nav className="seg fit" aria-label="Type de cartes">
     {(
       [
         ['expressions', 'Expressions'],
+        ['kana', 'Kana'],
         ['kanjis', 'Kanji'],
         ['verbes', 'Verbes'],
       ] as const

@@ -16,7 +16,7 @@ import type {
 
 type Core = {
   words: [number, string, string, string, string, number, string, number?][];
-  kana: [string, string, string, string[][]][];
+  kana: [string, string, string, string[][], Kana['x']?][];
   grammar: Omit<Grammar, 'key'>[];
   lines: Record<LineId, Omit<StationInfo, 'id' | 'line' | 'i'>[]>;
   themes: (Omit<Theme, 'n' | 'p'> & {
@@ -68,7 +68,7 @@ export async function loadData() {
     en,
     key: `w:${jp}|${kana}`,
   }));
-  D.kana = core.kana.map(([c, ro, a, s]) => ({ c, ro, a, s, key: 'a:' + c }));
+  D.kana = core.kana.map(([c, ro, a, s, x]) => ({ c, ro, a, s, x, key: 'a:' + c }));
   D.grammar = core.grammar.map((g) => ({ ...g, key: 'g:' + g.id }));
   D.kanji = kanji;
   D.exams = exams;
