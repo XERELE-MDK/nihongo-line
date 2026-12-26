@@ -90,6 +90,29 @@ export interface Radical {
   v: string;
   fr: string;
   jp: string;
+  /** Shapes in use, the most frequent first: the shape, its name, the voice that says it. */
+  s: [shape: string, name: string, voice: string][];
+}
+/** One shape of a radical, as a card to remember. */
+export interface RadicalCard {
+  key: string;
+  n: number;
+  c: string;
+  fr: string;
+  name: string;
+  a: string;
+  /** Level of its easiest kanji. */
+  l: number;
+  /** Kanji that hold it, from N5 to N1, then the one it is drawn from, and its strokes. */
+  ks: KanjiInfo[];
+  from: string;
+  s: string[];
+  deck: RadicalDeck;
+}
+export interface RadicalDeck {
+  id: string;
+  n: number;
+  rs: RadicalCard[];
 }
 /** Shape, place, strokes ('0-3,7') and, when it has the same Chinese reading as the kanji, that reading. */
 export type KanjiPart = [el: string, place: string, strokes: string, sound: string];
@@ -130,7 +153,7 @@ export interface StationInfo {
   g?: string[];
 }
 /** Anything that can be reviewed. The first letter of its key tells which kind it is. */
-export type Item = Word | Kana | Grammar | KanjiInfo | Expr;
+export type Item = Word | Kana | Grammar | KanjiInfo | Expr | RadicalCard;
 
 /** One line of the journal. r: scheduled review, p: practice, s: part finished, x: exam, f: favourite. */
 export interface JournalEvent {

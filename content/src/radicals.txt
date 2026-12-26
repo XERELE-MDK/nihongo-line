@@ -6,16 +6,16 @@
 6|亅||crochet|はねぼう
 7|二||deux|に
 8|亠||couvercle|なべぶた
-9|人|亻|personne|にんべん
+9|人|亻|personne|にんべん|人=ひと 亻=にんべん
 10|儿||jambes|ひとあし
 11|入||entrer|いる
 12|八||huit, partager|はち
-13|冂||enceinte ouverte|どうがまえ
+13|冂||enceinte ouverte|けいがまえ, まきがまえ
 14|冖||couverture|わかんむり
 15|冫||glace|にすい
 16|几||petite table|つくえ
 17|凵||récipient ouvert|うけばこ
-18|刀|刂|couteau, sabre|りっとう
+18|刀|刂|couteau, sabre|りっとう|刀=かたな 刂=りっとう
 19|力||force|ちから
 20|勹||envelopper|つつみがまえ
 21|匕||cuillère|さじ
@@ -27,123 +27,123 @@
 27|厂||falaise|がんだれ
 28|厶||privé|む
 29|又||main droite, encore|また
-30|口||bouche|くちへん
+30|口||bouche|くち, くちへん
 31|囗||enclos|くにがまえ
-32|土||terre|つちへん
+32|土||terre|つち, つちへん
 33|士||lettré, guerrier|さむらい
 34|夂||pas en arrière|ふゆがしら
 35|夊||marche lente|すいにょう
 36|夕||soir|ゆうべ
 37|大||grand|だい
-38|女||femme|おんなへん
-39|子||enfant|こへん
+38|女||femme|おんな, おんなへん
+39|子||enfant|こ, こへん
 40|宀||toit|うかんむり
 41|寸||pouce, mesure|すん
-42|小|⺌|petit|しょう
-43|尢|尣|jambe tordue|だいのまげあし
+42|小|⺌|petit|しょう|小=しょう ⺌=しょうがしら
+43|尢|尣|jambe tordue|まげあし
 44|尸||corps étendu|しかばね
 45|屮||jeune pousse|てつ
-46|山||montagne|やまへん
-47|川|巛|rivière|かわ
-48|工||travail, outil|たくみへん
+46|山||montagne|やま, やまへん
+47|川|巛|rivière|かわ|川=かわ 巛=まがりかわ
+48|工||travail, outil|たくみ
 49|己|已巳|soi-même|おのれ
-50|巾||tissu|はばへん
+50|巾||tissu|はば, きんべん
 51|干||sec, bouclier|かん
 52|幺||fil fin|いとがしら
 53|广||bâtiment|まだれ
 54|廴||longue marche|えんにょう
 55|廾||deux mains|にじゅうあし
-56|弋||pieu|しきがまえ
-57|弓||arc|ゆみへん
+56|弋||flèche à corde, pieu|しきがまえ
+57|弓||arc|ゆみ, ゆみへん
 58|彐|彑⺕|groin, main|けいがしら
 59|彡||ornement, poils|さんづくり
 60|彳||pas, aller|ぎょうにんべん
-61|心|忄⺗|cœur, sentiment|りっしんべん
-62|戈||hallebarde|ほこづくり
-63|戸|戶|porte|とだれ
-64|手|扌|main|てへん
-65|支||branche, soutien|しにょう
+61|心|忄⺗|cœur, sentiment|りっしんべん|心=こころ 忄=りっしんべん ⺗=したごころ
+62|戈||hallebarde|ほこ, ほこづくり
+63|戸|戶|porte|と, とだれ
+64|手|扌|main|てへん|手=て 扌=てへん
+65|支||branche, soutien|し, えだにょう
 66|攴|攵|frapper, agir|ぼくづくり
-67|文||écriture|ぶん
+67|文||écriture|ぶん, ぶんにょう
 68|斗||louche, mesure|とます
-69|斤||hache|おのづくり
-70|方||direction|ほうへん
+69|斤||hache|おの, おのづくり
+70|方||direction, carré|ほう, ほうへん
 71|无|旡|absence|むにょう
-72|日||soleil, jour|ひへん
+72|日||soleil, jour|ひ, にちへん
 73|曰|日|dire|ひらび
-74|月||lune, mois|つきへん
-75|木||arbre, bois|きへん
+74|月||lune, mois|つき, つきへん
+75|木||arbre, bois|き, きへん
 76|欠||bouche ouverte, manquer|あくび
-77|止||s’arrêter|とめる
-78|歹|歺|mort, ossements|がつへん
+77|止||s’arrêter|とめる, とめへん
+78|歹|歺|mort, ossements|がつへん, かばねへん
 79|殳||frapper, arme|るまた
 80|毋|母|mère, interdiction|なかれ
-81|比||comparer|ひ
+81|比||comparer|ならびひ, くらべる
 82|毛||poil|け
 83|氏||clan|うじ
 84|气||vapeur|きがまえ
-85|水|氵氺|eau|さんずい
-86|火|灬|feu|れっか
+85|水|氵氺|eau|さんずい|水=みず 氵=さんずい 氺=したみず
+86|火|灬|feu|れっか|火=ひ,ひへん 灬=れっか
 87|爪|爫|griffe|つめかんむり
 88|父||père|ちち
 89|爻||croisement|こう
 90|爿|丬|planche, lit|しょうへん
-91|片||morceau|かたへん
+91|片||morceau|かた, かたへん
 92|牙||croc|きば
-93|牛|牜|bœuf|うしへん
-94|犬|犭|chien, animal|けものへん
+93|牛|牜|bœuf|うし, うしへん
+94|犬|犭⺨|chien, animal|けものへん|犬=いぬ ⺨=けものへん
 95|玄||sombre, profond|げん
-96|玉|王⺩|jade, bijou|たまへん
+96|玉|王⺩|jade, bijou|たま, おうへん|王=おうへん 玉=たま
 97|瓜||melon|うり
 98|瓦||tuile|かわら
 99|甘||doux, sucré|あまい
 100|生||vie, naître|うまれる
 101|用||utiliser|もちいる
-102|田||rizière|たへん
-103|疋|⺪|pied|ひきへん
+102|田||rizière|た, たへん
+103|疋|⺪|pied, pièce de tissu|ひき, ひきへん
 104|疒||maladie|やまいだれ
 105|癶||départ, pas|はつがしら
 106|白||blanc|しろ
 107|皮||peau|けがわ
 108|皿||assiette|さら
-109|目|罒|œil|めへん
-110|矛||lance|ほこへん
-111|矢||flèche|やへん
-112|石||pierre|いしへん
-113|示|礻|autel, sacré|しめすへん
+109|目|罒|œil|め, めへん
+110|矛||lance|ほこ, むのほこ
+111|矢||flèche|や, やへん
+112|石||pierre|いし, いしへん
+113|示|礻|autel, sacré|しめすへん|示=しめす 礻=しめすへん
 114|禸||trace d’animal|ぐうのあし
-115|禾||céréale|のぎへん
-116|穴||trou|あなかんむり
-117|立||debout|たつへん
-118|竹|⺮|bambou|たけかんむり
-119|米||riz|こめへん
-120|糸|糹|fil|いとへん
-121|缶||poterie|ほとぎへん
+115|禾||céréale|のぎ, のぎへん
+116|穴||trou|あな, あなかんむり
+117|立||debout|たつ, たつへん
+118|竹|⺮|bambou|たけ, たけかんむり
+119|米||riz|こめ, こめへん
+120|糸|糹|fil|いと, いとへん
+121|缶||poterie|ほとぎ
 122|网|罒⺲|filet|あみがしら
 123|羊|⺶⺷|mouton|ひつじ
 124|羽||plume, aile|はね
-125|老|耂|vieillesse|おいかんむり
-126|而||et, barbe|しこうして
-127|耒||charrue|すきへん
-128|耳||oreille|みみへん
+125|老|耂|vieillesse|おいかんむり|耂=おいかんむり 老=おい
+126|而||et, barbe|しかして
+127|耒||charrue|すきへん, らいすき
+128|耳||oreille|みみ, みみへん
 129|聿||pinceau|ふでづくり
-130|肉|月⺼|chair, corps|にくづき
+130|肉|月⺼|chair, corps|にくづき|肉=にく 月=にくづき
 131|臣||ministre|しん
 132|自||soi, nez|みずから
 133|至||arriver à|いたる
 134|臼||mortier|うす
 135|舌||langue|した
 136|舛||pas opposés|まいあし
-137|舟||bateau|ふねへん
-138|艮||s’arrêter net|こんづくり
+137|舟||bateau|ふね, ふねへん
+138|艮||s’arrêter net|ねづくり
 139|色||couleur|いろ
 140|艸|艹⺾|herbe, plante|くさかんむり
 141|虍||tigre|とらがしら
-142|虫||insecte|むしへん
+142|虫||insecte|むし, むしへん
 143|血||sang|ち
-144|行||aller, carrefour|ぎょうがまえ
-145|衣|衤|vêtement|ころもへん
-146|襾|西覀|couvrir|にし
+144|行||aller, carrefour|ぎょう, ぎょうがまえ
+145|衣|衤|vêtement|ころもへん|衣=ころも 衤=ころもへん
+146|襾|西覀|couvrir|おおいかんむり, にし|西=にし 覀=おおいかんむり
 147|見||voir|みる
 148|角||corne|つのへん
 149|言|訁|parole|ごんべん
@@ -151,52 +151,52 @@
 151|豆||haricot, vase|まめ
 152|豕||cochon|いのこ
 153|豸||fauve|むじなへん
-154|貝||coquillage, argent|かいへん
+154|貝||coquillage, argent|かい, かいへん
 155|赤||rouge|あか
 156|走||courir|そうにょう
-157|足|⻊|pied, jambe|あしへん
+157|足|⻊|pied, jambe|あし, あしへん
 158|身||corps|みへん
-159|車||véhicule, roue|くるまへん
+159|車||véhicule, roue|くるま, くるまへん
 160|辛||piquant, pénible|からい
-161|辰||dragon, signe du ciel|しんのたつ
+161|辰||dragon, signe du zodiaque|しんのたつ
 162|辵|辶⻌⻍|avancer, chemin|しんにょう
-163|邑|阝⻏|village, ville|おおざと
-164|酉||alcool, jarre|とりへん
-165|釆||trier|のごめへん
-166|里||village, distance|さとへん
-167|金|釒|métal, or|かねへん
+163|邑|阝⻏|village, ville|おおざと|⻏=おおざと 邑=むら
+164|酉||alcool, jarre|ひよみのとり, とりへん
+165|釆||trier|のごめ, のごめへん
+166|里||village, distance|さと, さとへん
+167|金|釒|métal, or|かね, かねへん
 168|長|镸|long|ながい
-169|門||portail|もんがまえ
+169|門||portail|もん, もんがまえ
 170|阜|阝⻖|colline|こざとへん
 171|隶||atteindre|れいづくり
 172|隹||oiseau à queue courte|ふるとり
-173|雨|⻗|pluie, météo|あめかんむり
+173|雨|⻗|pluie, météo|あめ, あめかんむり
 174|青|靑|bleu-vert|あお
 175|非||négation|あらず
 176|面||visage, surface|めん
-177|革||cuir|かわへん
+177|革||cuir|かわ, かわへん
 178|韋||cuir tanné|なめしがわ
 179|韭||poireau|にら
 180|音||son|おと
 181|頁||tête, page|おおがい
 182|風||vent|かぜ
 183|飛||voler|とぶ
-184|食|飠𩙿|manger, nourriture|しょくへん
+184|食|飠𩙿|manger, nourriture|しょくへん|食=しょく 飠=しょくへん
 185|首||tête, cou|くび
-186|香||parfum|かおり
-187|馬||cheval|うまへん
-188|骨||os|ほねへん
+186|香||parfum|においこう
+187|馬||cheval|うま, うまへん
+188|骨||os|ほね, ほねへん
 189|高|髙|haut|たかい
 190|髟||cheveux|かみがしら
 191|鬥||combat|とうがまえ
 192|鬯||vin sacré|ちょう
 193|鬲||chaudron|かなえ
 194|鬼||démon|きにょう
-195|魚||poisson|うおへん
+195|魚||poisson|うお, さかなへん
 196|鳥||oiseau|とりへん
 197|鹵||sel|ろ
 198|鹿||cerf|しか
-199|麥|麦|blé|ばくにょう
+199|麥|麦|blé|むぎ, むぎへん
 200|麻||chanvre|あさ
 201|黃|黄|jaune|き
 202|黍||millet|きび

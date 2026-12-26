@@ -1,7 +1,7 @@
-import { D, LV, RUBY } from './data.ts';
+import { D, LV, RUBY, strokesOf } from './data.ts';
 import { toRomaji } from './kana.ts';
 import { done } from './store.ts';
-import type { KanjiInfo, KanjiPart, LineId, Radical, VerbForm } from './types.ts';
+import type { KanjiInfo, KanjiPart, LineId, Radical, RadicalCard, VerbForm } from './types.ts';
 import { conjugate, type FormId, type Group, type Verb } from './verbs.ts';
 
 // ---------- kanji
@@ -31,24 +31,17 @@ export const radicals = () => (
 );
 /** Shapes a radical takes, each with the simplest kanji that shows it. The most frequent shape comes first. */
 export function shapes(n: number) {
-  const m = new Map<string, { c: string; n: number }>();
+  const m = new Map<string, { c: string; n: number; name: string }>();
   for (const k of withRadical(n)) {
     const s = D.guide.kanji[k.c][1];
     if (!s) continue;
     const x = m.get(s);
     if (x) x.n++;
-    else m.set(s, { c: k.c, n: 1 });
+    else m.set(s, { c: k.c, n: 1, name: byNumber.get(n)!.s.find(([y]) => y === s)?.[1] ?? '' });
   }
   return [...m.values()].sort((a, b) => b.n - a.n);
 }
-/** '0-2,7' as a list of stroke indexes. */
-export const strokesOf = (s: string) =>
-  s
-    ? s.split(',').flatMap((x) => {
-        const [a, b = a] = x.split('-').map(Number);
-        return Array.from({ length: b - a + 1 }, (_, i) => a + i);
-      })
-    : [];
+export { strokesOf };
 export const isRadical = (c: string, p: KanjiPart) => !!p[2] && p[2] === D.guide.kanji[c][2];
 /** What a part means, when it has a meaning of its own. 阝 is a hill on the left and a town on the right. */
 export function partMeaning(c: string, p: KanjiPart) {
@@ -68,6 +61,13 @@ export const PLACE: Record<string, string> = {
   tare: 'en haut et à gauche',
   nyo: 'à gauche et en bas',
   in: 'à l’intérieur',
+};
+/** Where the radical sits in a kanji, when it is one of its parts. */
+export const placeOf = (c: string) => D.guide.kanji[c][3].find((p) => isRadical(c, p))?.[1];
+/** Drawn like another radical: 月 is the moon or flesh, 阝 a hill or a town. Only a kanji tells them apart. */
+export const lookalike = (x: RadicalCard) => {
+  const drawn = (s: string) => s.replace(/[⻏⻖]/, '阝');
+  return D.radicals.some((y) => y.n !== x.n && drawn(y.c) === drawn(x.c));
 };
 /** Kanji that share a part and its reading. */
 export const soundFamily = (el: string, sound: string) =>

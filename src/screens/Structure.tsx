@@ -7,7 +7,7 @@ import { cards } from '../lib/store.ts';
 import type { KanjiInfo } from '../lib/types.ts';
 import { go, pl } from '../lib/util.ts';
 import { Painted, Piece } from '../ui/Build.tsx';
-import { Badge, Bar, Bubble, Icon, J, Seal } from '../ui/parts.tsx';
+import { Badge, Bar, Bubble, Icon, J, Seal, Voices } from '../ui/parts.tsx';
 
 const TILE = 'flex w-full flex-col items-center gap-0.5 rounded-2xl border-2 px-1 pt-2 pb-2';
 const meaning = (k: KanjiInfo) => k.fr.split(', ')[0];
@@ -39,7 +39,21 @@ export const GuideLink = () => (
         <Seal c="部" />
         <span>
           <b>Structure des kanji</b>
-          <small>Radicaux, places, lectures</small>
+          <small>Places, origines, lectures</small>
+        </span>
+        <Icon n="next" s={20} />
+      </button>
+    </li>
+    <li>
+      <button onClick={() => go('#/radicaux')}>
+        <Seal c="札" />
+        <span>
+          <b>Cartes des radicaux</b>
+          <small>
+            {D.radicals.some((r) => cards.has(r.key))
+              ? `${D.radicals.filter((r) => cards.has(r.key)).length} sur ${D.radicals.length} appris`
+              : `Les ${D.radicals.length} plus fréquents`}
+          </small>
         </span>
         <Icon n="next" s={20} />
       </button>
@@ -127,6 +141,10 @@ export function Structure() {
         L’indice de lecture n’est pas garanti : les sons ont changé avec les siècles. L’application ne le signale que
         lorsqu’il est encore exact.
       </p>
+      <p className="text-base text-muted">
+        Le radical est aussi la rubrique où un dictionnaire range le kanji. Il n’indique pas toujours le sens, et
+        certains dictionnaires en choisissent un autre.
+      </p>
 
       <h2>Où se place le radical</h2>
       <ul className="grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3">
@@ -195,6 +213,9 @@ export function Structure() {
       <p className="-mt-2 text-base text-muted">
         Classés selon le nombre de kanji de l’application qui les contiennent comme radical.
       </p>
+      <button className="cta" onClick={() => leave('structure', '#/radicaux')}>
+        Les apprendre en cartes
+      </button>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(98px,1fr))] gap-2">
         {(all ? rs : rs.slice(0, SHOWN)).map((r) => {
           const [s] = shapes(r.n);
@@ -241,7 +262,14 @@ export function RadicalPage({ n }: { n: number }) {
           {forms.map((s) => (
             <figure key={s.c} className="flex flex-col items-center gap-1">
               <Piece c={s.c} strokes={D.guide.kanji[s.c][2]} className="stroke-cta" s={forms.length > 2 ? 68 : 96} />
-              {forms.length > 1 && <figcaption className="text-[15px] text-muted">{s.n} kanji</figcaption>}
+              {forms.length > 1 && (
+                <figcaption className="text-[15px] leading-snug text-muted">
+                  <span className="block" lang="ja">
+                    {s.name}
+                  </span>
+                  {s.n} kanji
+                </figcaption>
+              )}
             </figure>
           ))}
           {!forms.length && (
@@ -251,9 +279,12 @@ export function RadicalPage({ n }: { n: number }) {
           )}
         </div>
         <p className="text-xl leading-tight font-bold">{r.fr}</p>
-        <p className="text-muted">
-          En japonais : <span lang="ja">{r.jp}</span>
-        </p>
+        {forms.length < 2 && (
+          <p className="text-muted">
+            En japonais : <span lang="ja">{r.s[0]?.[1] ?? r.jp}</span>
+          </p>
+        )}
+        {forms.length === 1 && <Voices a={r.s[0][2]} t={r.s[0][1]} />}
         {forms.length > 1 && (
           <p className="text-base leading-snug">
             C’est le même radical : sa forme change selon sa place dans le kanji.

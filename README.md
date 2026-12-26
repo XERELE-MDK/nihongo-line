@@ -66,6 +66,10 @@ About 460 rare N1 kanji have no example word, so the card asks for their reading
 
 **Kanji structure** explains how kanji are put together: the place of the radical, the four ways kanji were made, and the 194 radicals in use, ranked by how many of the app's kanji they appear in. Every kanji page shows its parts, with the radical in red. A part is marked in blue only when it still has the same Chinese reading as the kanji, which is the case for about 800 of them.
 
+**Radical cards** teach the 120 most shared radical shapes in 10 series of 12, from the most common to the rarest. Together they cover the radical of 92% of the app's kanji. Each series has three steps: the meaning, finding the radical inside a kanji, then writing it. Shapes of one radical have their own names, so 氵 is さんずい while 水 is みず. The cards then join the review schedule.
+
+Radical numbers and readings come from KANJIDIC2, shapes from KanjiVG. The Japanese names were compared with KANJIDIC2, Wikipedia and a Japanese reference list. The French meanings are the author's, compared with Wikipedia and the French Wiktionary. Dictionaries do not always agree on the radical of a kanji.
+
 ### Verbs
 
 The Verbs section covers 60 common verbs and 20 forms, from ます to the causative passive. It explains the three groups, transitive and intransitive pairs, respectful and humble verbs, and spoken contractions. Each form has its rule for each group, examples and a flashcard drill with one verb of every kind. Drills stay out of the review schedule.

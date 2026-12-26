@@ -7,10 +7,10 @@ import { Icon } from './Icon.tsx';
 
 const LINE = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
-/** A kanji drawn with its own strokes: radical in vermilion, the part that gives the reading in blue. */
-export function Painted({ c, className = '', only }: { c: string; className?: string; only?: 'radical' }) {
+/** A kanji drawn with its own strokes: radical in vermilion, the part that gives the reading in blue; `none` hides both. */
+export function Painted({ c, className = '', only }: { c: string; className?: string; only?: 'radical' | 'none' }) {
   const [, , rad, parts] = D.guide.kanji[c],
-    red = new Set(strokesOf(rad)),
+    red = new Set(only === 'none' ? [] : strokesOf(rad)),
     blue = new Set(only ? [] : parts.filter((p) => p[3]).flatMap((p) => strokesOf(p[2])));
   return (
     <svg viewBox="4 4 101 101" className={className} role="img" aria-label={c}>

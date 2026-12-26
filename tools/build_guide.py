@@ -15,9 +15,10 @@ def lines(f): return [l for l in (SRC/f).read_text().strip().split('\n') if l]
 def furigana(*xs):
     bare=[x for x in xs if KJ.search(RUBY.sub('',x))]; assert not bare,'kanji without furigana:\n'+'\n'.join(bare)
 # ---------- radicals
-rad={}; form={}
+rad={}; form={}; names={}
 for l in lines('radicals.txt'):
-    n,c,v,fr,jp=l.split('|'); rad[int(n)]={'n':int(n),'c':c,'v':v,'fr':fr,'jp':jp}
+    n,c,v,fr,jp,*own=l.split('|'); rad[int(n)]={'n':int(n),'c':c,'v':v,'fr':fr,'jp':jp}
+    names[int(n)]=dict(x.split('=') for x in own[0].split()) if own else {}   # a shape can have a name of its own
     for x in c+v: form.setdefault(x,set()).add(int(n))
 assert len(rad)==214
 KD={c['literal']:c for c in load(next(RAW.glob('x_kanjidic2-all/*.json')))['characters']}
@@ -56,6 +57,7 @@ for c,k in kanji.items():
     first=mine[:1]
     if first and first[0].get(K+'part'): first=[x for x in mine if x.get(K+'element')==first[0].get(K+'element')]
     rs=sorted({s for x in first for s in strokes(x)}); shape=first[0].get(K+'element') if first else ''
+    if n not in form.get(shape,()): shape=''   # KanjiVG names another part: 巨 is not a shape of 工
     if not rs: odd.append(c)
     ps=[]
     for (el,pos,_),ss in parts(g,c).items():
@@ -112,6 +114,8 @@ for l in lines('variants.txt'):
     x=l.split('|'); furigana(*x)
     box.append(x+[tts(x[0]),tts(x[2])] if box is pairs else x+[tts(x[2])] if box is oral else x)
 used={r for r in count}
+for n in used:   # each shape in use, the most frequent first, with its name and a voice
+    rad[n]['s']=[[x,nm:=names[n].get(x,rad[n]['jp']).replace(', ',',').replace(',','、'),tts(nm)] for x,_ in Counter(v[1] for v in info.values() if v[0]==n and v[1]).most_common()]
 guide={'rad':[rad[n] for n in sorted(used)],'kanji':info,'forms':forms,'verbs':verbs,'pairs':pairs,'polite':polite,'oral':oral}
 (DATA/'guide.json').write_text(json.dumps(guide,ensure_ascii=False,separators=(',',':'))); J.write_text(json.dumps(jobs,ensure_ascii=False))
 print('guide.json',(DATA/'guide.json').stat().st_size//1000,'ko, voix à créer',sum(not (ROOT/f'public/audio/{k}.mp3').exists() and k not in {a for _,s in jobs['mix'] for a,_ in s} for k in jobs['jobs']))

@@ -11,6 +11,7 @@ import { Deck, Lesson, Practice, Station } from './screens/Lesson.tsx';
 import { Profile, SignIn } from './screens/Profile.tsx';
 import { Cards, ReviewHome } from './screens/Review.tsx';
 import { Kanji, Search, Word } from './screens/Search.tsx';
+import { Radicals, RadicalSeries } from './screens/Radicals.tsx';
 import { RadicalPage, Structure } from './screens/Structure.tsx';
 import { Drill, FormPage, Topic, VerbPage, Verbs } from './screens/Verbs.tsx';
 
@@ -28,6 +29,8 @@ const SCREENS: Record<string, (b: string, c: string) => ReactNode> = {
   kanjis: (b = '', c) => <Kanjis key={b + c} id={b} all={c === 'tous'} />,
   'serie-kanji': (b, c) => <KanjiSeries key={b + c} id={b} step={c} />,
   structure: () => <Structure />,
+  radicaux: (b) => <Radicals key={b} id={b} />,
+  'serie-radicaux': (b, c) => <RadicalSeries key={b + c} id={b} step={c} />,
   radical: (b) => <RadicalPage key={b} n={+b} />,
   verbes: (b) => (b ? <Topic key={b} id={b} /> : <Verbs />),
   verbe: (b) => <VerbPage key={b} jp={b} />,

@@ -55,3 +55,13 @@ test('kanji structure: every kanji has a radical, and its parts share out all it
 test('romaji keeps long vowels and double consonants', () => {
   for (const [k, r] of [['いこう', 'ikō'], ['まって', 'matte'], ['はなして', 'hanashite'], ['べんきょう', 'benkyō'], ['つくる', 'tsukuru'], ['しんで', 'shinde'], ['まっち', 'matchi']]) assert.equal(toRomaji(k), r);
 });
+test('radicals: each shape in use has a name and a voice, and the 120 most shared cover most kanji', () => {
+  const count = new Map(); for (const [n, shape] of Object.values(guide.kanji)) if (shape) count.set(`${n}:${shape}`, (count.get(`${n}:${shape}`) ?? 0) + 1);
+  const listed = guide.rad.flatMap(r => r.s.map(([x, name, a]) => { assert.match(name, /^[ぁ-ん、]+$/, r.c); assert.ok(audio.has(a) && existsSync(new URL(`../public/audio/${a}.mp3`, import.meta.url)), name); return `${r.n}:${x}`; }));
+  assert.deepEqual(listed.sort(), [...count.keys()].sort());
+  const top = [...count.values()].sort((a, b) => b - a).slice(0, 120); assert.ok(top.at(-1) >= 3);
+  assert.ok(top.reduce((a, b) => a + b) / Object.keys(guide.kanji).length > .9);
+  const names = Object.fromEntries(guide.rad.flatMap(r => r.s.map(([x, name]) => [r.n + x, name])));
+  // One radical, one name for each of its shapes; one drawing, two radicals.
+  for (const [k, name] of [['85氵', 'さんずい'], ['85水', 'みず'], ['61忄', 'りっしんべん'], ['86灬', 'れっか'], ['130月', 'にくづき'], ['74月', 'つき、つきへん'], ['170⻖', 'こざとへん'], ['163⻏', 'おおざと'], ['94⺨', 'けものへん']]) assert.equal(names[k], name);
+});

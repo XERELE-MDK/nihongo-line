@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { D } from './data.ts';
 import { cards, done, S } from './store.ts';
-import type { Expr, KanjiDeck, KanjiInfo, LineId, Step, Theme } from './types.ts';
+import type { Expr, KanjiDeck, KanjiInfo, LineId, RadicalDeck, Step, Theme } from './types.ts';
 
 /** The three passes over a theme. Each one asks for the same expressions in a harder way. */
 export const STEPS: Record<Step, { seal: string; name: string; how: string; ask: string }> = {
@@ -77,4 +77,20 @@ export function nextDeck(l = kanjiLevel()): { d: KanjiDeck; step: Step } | undef
   const left = decksOf(l).filter((d) => !ALL_STEPS.every((s) => deckDone(d, s))),
     d = left.find((x) => ALL_STEPS.some((s) => deckDone(x, s))) ?? left[0];
   return d && { d, step: ALL_STEPS.find((s) => !deckDone(d, s))! };
+}
+
+// ---------- radicals
+export const RADICAL_STEPS: typeof STEPS = {
+  1: { seal: '意', name: 'Comprendre', how: 'Du radical vers le sens', ask: 'Que veut dire ce radical ?' },
+  2: { seal: '探', name: 'Repérer', how: 'Le radical caché dans un kanji', ask: 'Trouvez son radical' },
+  3: { seal: '書', name: 'Écrire', how: 'Du sens vers le tracé', ask: 'Écrivez-le de mémoire' },
+};
+export const radicalDecks = () => [...new Set(D.radicals.map((r) => r.deck))];
+export const radicalDeck = (id: string) => radicalDecks().find((d) => d.id === id);
+export const radicalsKey = (d: RadicalDeck, s: Step) => `R-${d.id}/${s}`;
+export const radicalsDone = (d: RadicalDeck, s: Step) => done.has(radicalsKey(d, s));
+/** The next series of radicals, in order of frequency. */
+export function nextRadicals(): { d: RadicalDeck; step: Step } | undefined {
+  const d = radicalDecks().find((x) => !ALL_STEPS.every((s) => radicalsDone(x, s)));
+  return d && { d, step: ALL_STEPS.find((s) => !radicalsDone(d, s))! };
 }

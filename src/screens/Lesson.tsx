@@ -1,11 +1,25 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { play, stopAudio } from '../lib/audio.ts';
-import { D, face, gloss, isExpr, isGrammar, isKana, isKanji, isWord, lineOf, PART, parts } from '../lib/data.ts';
+import {
+  D,
+  face,
+  gloss,
+  isExpr,
+  isGrammar,
+  isKana,
+  isKanji,
+  isRadicalCard,
+  isWord,
+  lineOf,
+  PART,
+  parts,
+} from '../lib/data.ts';
 import { answerKana, sameReading, toKana } from '../lib/kana.ts';
 import { askAny, plan, type LessonStep, type Question } from '../lib/lesson.ts';
 import { cards, done, favs, log, misses, practise, review, S, useStore } from '../lib/store.ts';
 import type { Expr, Grammar, Item, KanjiInfo, LineId, Part, StationInfo, Word } from '../lib/types.ts';
 import { go, pl, shuffle, toast } from '../lib/util.ts';
+import { Shape } from '../ui/RadicalFlash.tsx';
 import { Anatomy } from '../ui/Build.tsx';
 import {
   Badge,
@@ -42,11 +56,14 @@ export const WordRow = ({ w, children }: { w: Word; children?: ReactNode }) => (
     {children}
   </li>
 );
+/** Fonts lack many shapes of radicals: those are drawn. */
+const Written = ({ x }: { x: Item }) =>
+  isRadicalCard(x) ? <Shape x={x} s={34} /> : <b lang={isGrammar(x) ? 'fr' : 'ja'}>{face(x)}</b>;
 const ToRework = ({ xs }: { xs: Item[] }) => (
   <ul className="wl">
     {xs.map((x) => (
       <li key={x.key}>
-        <b lang="ja">{face(x)}</b> <small>{gloss(x)}</small>
+        <Written x={x} /> <small>{gloss(x)}</small>
       </li>
     ))}
   </ul>
@@ -303,6 +320,7 @@ const ASK = {
   kana: 'Quel est ce son ?',
   hear: 'Quel kana entendez-vous ?',
   kfr: 'Que veut dire ce kanji ?',
+  rfr: 'Que veut dire ce radical ?',
   cloze: 'Complétez la phrase',
 };
 /** The kana appear on the sign while romaji is typed, so the field itself stays untouched by the app. */
@@ -400,6 +418,11 @@ function Choose({ s, pick, onPick, line }: Answering & { s: Exclude<Question, { 
         </div>
       )}
       {(s.m === 'kana' || s.m === 'kfr') && <Sign line={line} jp={s.k.c} />}
+      {s.m === 'rfr' && (
+        <div className="panel mx-auto grid size-[168px] place-items-center">
+          <Shape x={s.r} s={124} className="stroke-ink" />
+        </div>
+      )}
       {s.m === 'cloze' && (
         <div className="sentence">
           <J t={s.e.j} blank={answered ? s.a : true} />
@@ -532,7 +555,15 @@ const itemsOf = (kind: string) =>
     .filter((x): x is Item => !!x);
 const SIZE = 20;
 const pageOf = (x: Item) =>
-  isExpr(x) ? `#/expression/${x.th.id}/${x.i + 1}` : isWord(x) ? '#/mot/' + x.id : isKanji(x) ? '#/kanji/' + x.c : null;
+  isExpr(x)
+    ? `#/expression/${x.th.id}/${x.i + 1}`
+    : isWord(x)
+      ? '#/mot/' + x.id
+      : isKanji(x)
+        ? '#/kanji/' + x.c
+        : isRadicalCard(x)
+          ? '#/radical/' + x.n
+          : null;
 const spoken = (x: Item): x is Word | Expr => isWord(x) || isExpr(x);
 
 export function Deck({ kind }: { kind: string }) {
@@ -564,7 +595,7 @@ export function Deck({ kind }: { kind: string }) {
                 <li key={x.key}>
                   {spoken(x) ? <Say a={x.a} t={x.kana} /> : isKana(x) && <Say a={x.a} t={x.c} />}
                   <button className="wline" disabled={!to} onClick={() => to && go(to)}>
-                    <b lang={isGrammar(x) ? 'fr' : 'ja'}>{face(x)}</b>
+                    <Written x={x} />
                     <span lang="ja">{spoken(x) && x.kana !== x.jp ? x.kana : ''}</span>
                     <small>{gloss(x)}</small>
                   </button>

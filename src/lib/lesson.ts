@@ -1,6 +1,17 @@
-import { D, isExpr, isGrammar, isKana, isKanji } from './data.ts';
+import { D, isExpr, isGrammar, isKana, isKanji, isRadicalCard } from './data.ts';
 import { S } from './store.ts';
-import type { Expr, Grammar, GrammarExample, Item, Kana, KanjiInfo, Part, StationInfo, Word } from './types.ts';
+import type {
+  Expr,
+  Grammar,
+  GrammarExample,
+  Item,
+  Kana,
+  KanjiInfo,
+  Part,
+  RadicalCard,
+  StationInfo,
+  Word,
+} from './types.ts';
 import { sample, shuffle } from './util.ts';
 
 type Options = { a: string; o: string[] };
@@ -10,6 +21,7 @@ export type Question = { t: 'q'; key: string } & (
   | ({ m: 'fr' | 'listen' | 'read'; w: Word | Expr } & Options)
   | ({ m: 'kana' | 'hear'; k: Kana } & Options)
   | ({ m: 'kfr'; k: KanjiInfo } & Options)
+  | ({ m: 'rfr'; r: RadicalCard } & Options)
   | ({ m: 'cloze'; e: GrammarExample } & Options)
 );
 export type LessonStep =
@@ -58,6 +70,11 @@ function askKanji(k: KanjiInfo): Question {
   );
   return { t: 'q', key: k.key, m: 'kfr', k, a: k.fr, o: shuffle([k.fr, ...sample([...pool], 3)]) };
 }
+function askRadical(r: RadicalCard): Question {
+  const mine = r.fr.split(', '),
+    pool = new Set(D.radicals.map((x) => x.fr).filter((f) => !f.split(', ').some((s) => mine.includes(s))));
+  return { t: 'q', key: r.key, m: 'rfr', r, a: r.fr, o: shuffle([r.fr, ...sample([...pool], 3)]) };
+}
 function askGrammar(g: Grammar, e: GrammarExample): Question {
   const a = e.j.match(/\*(.+?)\*/)![1];
   return { t: 'q', key: g.key, m: 'cloze', e, a, o: shuffle([a, ...e.d]) };
@@ -77,6 +94,7 @@ export function askAny(x: Item, n: number): Question {
   if (isExpr(x)) return askExpr(x, n);
   if (isKana(x)) return askKana(x, n % 2 === 1);
   if (isKanji(x)) return askKanji(x);
+  if (isRadicalCard(x)) return askRadical(x);
   if (isGrammar(x)) return askGrammar(x, sample(x.e, 1)[0]);
   const modes = wordModes(x);
   return askWord(x, modes.at(-1 - (n % modes.length))!);

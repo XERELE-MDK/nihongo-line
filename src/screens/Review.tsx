@@ -1,13 +1,14 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { canSay, play, stopAudio } from '../lib/audio.ts';
-import { D, isExpr, isGrammar, isKana, isKanji, isWord, lineOf } from '../lib/data.ts';
+import { D, isExpr, isGrammar, isKana, isKanji, isRadicalCard, isWord, lineOf } from '../lib/data.ts';
 import { dayOf, ivLabel, next } from '../lib/fsrs.ts';
-import { KANJI_STEPS, STEPS } from '../lib/series.ts';
+import { KANJI_STEPS, RADICAL_STEPS, STEPS } from '../lib/series.ts';
 import { cards, due, favs, misses, review, S, useStore } from '../lib/store.ts';
 import type { Step } from '../lib/types.ts';
 import { go, pl } from '../lib/util.ts';
 import { Flash, type FlashHandle } from '../ui/Flash.tsx';
 import { KanjiFlash, wordFor } from '../ui/KanjiFlash.tsx';
+import { RadicalFlash } from '../ui/RadicalFlash.tsx';
 import { Bubble, Fav, Icon, J, Kippu, RunBar, Say, Seal, Sign, Top } from '../ui/parts.tsx';
 import { Aids } from '../ui/Show.tsx';
 
@@ -141,9 +142,10 @@ export function Cards() {
   // An expression or a kanji turns up in a new form at each visit. A kanji has no voice of its own to listen to.
   const expr = x && isExpr(x) ? x : null,
     kanji = x && isKanji(x) ? x : null,
-    flash = expr ?? kanji,
+    rad = x && isRadicalCard(x) ? x : null,
+    flash = expr ?? kanji ?? rad,
     turn = (1 + (visits % 3)) as Step,
-    step: Step = kanji ? turn : S.cards === 'listen' ? 2 : S.cards === 'read' ? 1 : turn;
+    step: Step = kanji || rad ? turn : S.cards === 'listen' ? 2 : S.cards === 'read' ? 1 : turn;
   const listen = expr
     ? step === 2
     : !!x && isWord(x) && (S.cards === 'listen' || (S.cards === 'mix' && visits % 3 === 2));
@@ -154,7 +156,7 @@ export function Cards() {
       ? word && { a: word.a, t: word.kana }
       : isGrammar(x)
         ? { a: example!.a, t: example!.j }
-        : { a: x.a, t: isKana(x) ? x.c : x.kana };
+        : { a: x.a, t: isKana(x) ? x.c : isRadicalCard(x) ? x.name : x.kana };
   const hear = () => {
     if (voice && canSay(voice.a)) play(voice.a, voice.t);
   };
@@ -214,11 +216,17 @@ export function Cards() {
       {flash ? (
         <>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <h1 className="ask">{(kanji ? KANJI_STEPS : STEPS)[step].ask}</h1>
-            {(expr || step !== 3) && <Aids />}
+            <h1 className="ask">{(kanji ? KANJI_STEPS : rad ? RADICAL_STEPS : STEPS)[step].ask}</h1>
+            {(expr || (kanji && step !== 3)) && <Aids />}
           </div>
           <Fragment key={i}>
-            {expr ? <Flash x={expr} step={step} {...face} /> : <KanjiFlash x={kanji!} step={step} {...face} />}
+            {expr ? (
+              <Flash x={expr} step={step} {...face} />
+            ) : kanji ? (
+              <KanjiFlash x={kanji} step={step} {...face} />
+            ) : (
+              <RadicalFlash x={rad!} step={step} {...face} />
+            )}
           </Fragment>
         </>
       ) : (
