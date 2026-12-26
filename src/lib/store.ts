@@ -20,6 +20,8 @@ export interface Settings {
   token: string;
   user: string;
   cursor: number;
+  /** Number of the PC's journal. It changes when a backup is put back there. */
+  epoch: number;
   examDate: string;
   welcomed: boolean;
   lastSync: number;
@@ -38,6 +40,7 @@ const DEF: Settings = {
   token: '',
   user: '',
   cursor: 0,
+  epoch: 0,
   examDate: '',
   welcomed: false,
   lastSync: 0,
@@ -141,6 +144,8 @@ export const due = (now = Date.now()) =>
     .filter(([, c]) => isDue(c, now))
     .sort((a, b) => a[1].t + a[1].iv * 864e5 - (b[1].t + b[1].iv * 864e5))
     .map(([k]) => k);
+/** The PC no longer knows this device, which keeps its progress and the name of its profile. */
+export const cutOff = () => !S.token && !!S.user;
 export const pending = () => [...events.values()].filter((e) => e.u).length;
 export function streak() {
   let d = dayOf(Date.now()),
@@ -205,16 +210,31 @@ export const sync = () =>
   (running ??= doSync().finally(() => {
     running = null;
   }));
+/** The next sync sends the whole journal again. The PC ignores what it already has. */
+function resend() {
+  for (const e of events.values()) e.u = 1;
+  return put([...events.values()]);
+}
 async function doSync() {
   if (!S.token) return;
   for (let more = true; more;) {
     const token = S.token,
       out = [...events.values()].filter((e) => e.u).slice(0, 1000);
-    const r = await request<{ events: JournalEvent[]; cursor: number; more: boolean }>('/api/sync', {
+    const r = await request<{ events: JournalEvent[]; cursor: number; more: boolean; epoch?: number }>('/api/sync', {
       since: S.cursor,
       events: out.map(({ u: _, ...e }) => e),
+    }).catch((e) => {
+      // Unknown to the PC, for example since a backup was put back: the progress stays here until the next sign-in.
+      if (e instanceof Refused && e.status === 401 && S.token === token) set({ token: '' });
+      throw e;
     });
     if (S.token !== token) return;
+    if ((r.epoch ?? 0) !== S.epoch) {
+      // The PC went back to a backup: it may lack what this device sent, and its numbering started again.
+      await resend();
+      set({ epoch: r.epoch ?? 0, cursor: 0 });
+      continue;
+    }
     out.forEach((e) => {
       delete e.u;
     });
@@ -229,7 +249,7 @@ async function doSync() {
 /** Attach this device to a profile. What was studied before signing in is kept and sent. */
 export async function signIn(mode: 'register' | 'login', name: string, pin: string, server?: string) {
   const r = await request<{ token: string; name: string }>('/api/' + mode, { name, pin }, server ?? base());
-  for (const e of events.values()) e.u = 1;
+  await resend();
   set({ token: r.token, user: r.name, cursor: 0, ...(server ? { server } : {}) });
   await sync();
 }

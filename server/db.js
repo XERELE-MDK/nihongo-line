@@ -41,7 +41,8 @@ export function openDb(file) {
         db.exec('COMMIT');
       } catch (err) { db.exec('ROLLBACK'); throw err; }
       const rows = q.since.all(user, since);
-      return { events: rows.map(r => JSON.parse(r.body)), cursor: rows.length ? rows.at(-1).seq : since, more: rows.length === 5000 };
+      const epoch = db.prepare('PRAGMA user_version').get().user_version;   // changes when a backup is put back
+      return { epoch, events: rows.map(r => JSON.parse(r.body)), cursor: rows.length ? rows.at(-1).seq : since, more: rows.length === 5000 };
     },
     close: () => db.close(),
   };

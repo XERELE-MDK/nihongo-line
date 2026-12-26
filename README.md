@@ -119,7 +119,25 @@ Two buttons above the cards hide or show the furigana and the romaji. The choice
 - Lessons: "I already know this" skips the questions and schedules a check three days later. Readings are typed in romaji or kana, or picked from choices (Profile setting).
 - Mistakes and favourites have their own practice sessions, under Review. They leave the review schedule alone, except for cards that are already due.
 
-`data/` holds profiles, certificates and the APK signing key. Back it up: Android refuses an update signed with another key.
+### Backups
+
+`data/` holds the profiles, the certificates and the APK signing key; Android refuses an update signed with another key. The server copies this folder once a day while it runs, to `~/.local/share/nihongo-line/backups/<date>`, outside the project. It keeps the last 30 days and the first copy of each of the last 12 months. Each copy is checked before older ones are removed.
+
+List the copies:
+
+```bash
+npm run restore
+```
+
+To put one back, stop the server, then name the day:
+
+```bash
+npm run restore -- 2026-12-26
+```
+
+The data that was there is set aside in the backups folder. Devices then send their whole journal again, so what they studied since the backup comes back. A device linked after that backup must sign in again; it keeps its progress.
+
+`BACKUP_DIR` changes the place, for example to a USB drive. By default the copies are on the same computer, so they do not survive a dead disk. They hold private keys: do not share them. If `DATA_DIR` is set without `BACKUP_DIR`, no copy is made.
 
 Traffic between the phone app and the PC is plain HTTP on the local network. Use a profile code you use nowhere else.
 

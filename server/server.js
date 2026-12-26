@@ -5,6 +5,7 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, statSync } from 
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { backupDaily, places } from './backup.js';
 import { openDb, validEvent } from './db.js';
 import { certificates, lanAddresses } from './net.js';
 
@@ -113,7 +114,7 @@ export function createApp({ dbFile, port = 5858, tlsPort = 5859, ca = null }) {
 function main() {
   if (!existsSync(join(BUILT, 'index.html'))) { console.error('L’application n’est pas encore construite. Lancez d’abord : npm install && npm run build'); process.exit(1); }
   const port = Number(process.env.PORT ?? 5858), tlsPort = Number(process.env.TLS_PORT ?? port + 1);
-  const data = process.env.DATA_DIR ?? join(ROOT, 'data');
+  const { data, backups } = places();
   mkdirSync(data, { recursive: true, mode: 0o700 });
   let tls = null, ips = lanAddresses();
   try { tls = certificates(join(data, 'certs'), ips); } catch (e) { console.warn('HTTPS indisponible (openssl) :', e.message); }
@@ -133,6 +134,11 @@ function main() {
       try { const c = certificates(join(data, 'certs'), ips); s.setSecureContext({ key: c.key, cert: c.cert }); console.log('  Nouvelle adresse :', ips.join(', ') || 'aucune'); } catch (e) { console.warn(e.message); }
     }, 15000).unref();
   }
+  const save = () => {
+    try { const to = backupDaily(data, backups); if (to) console.log('  Sauvegarde du jour :', to); } catch (e) { console.warn('  Sauvegarde impossible :', e.message); }
+  };
+  if (backups) { save(); setInterval(save, 36e5).unref(); }   // each hour, so a new day or a failure is caught up
+  else console.log('  Sauvegarde coupée : DATA_DIR est défini sans BACKUP_DIR.');
   const udp = dgram.createSocket({ type: 'udp4', reuseAddr: true });
   udp.on('error', e => { console.warn('Détection automatique indisponible :', e.message); udp.close(); });
   udp.on('message', (m, from) => { if (m.toString() === 'nihongo-line?') udp.send(`nihongo-line!${port}`, from.port, from.address); });

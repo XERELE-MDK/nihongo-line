@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { D, LINE_NAME, LINES, PART, parts } from '../lib/data.ts';
 import { dayOf } from '../lib/fsrs.ts';
 import { nextSeries } from '../lib/series.ts';
-import { days as studied, done, due, pending, S, set, streak, useStore } from '../lib/store.ts';
+import { days as studied, done, due, pending, S, set, streak, useStore, cutOff } from '../lib/store.ts';
 import type { LineId, Part, StationInfo } from '../lib/types.ts';
 import { go, pl } from '../lib/util.ts';
 import { Badge, Bubble, Icon, Kippu, Noren, Scene, Seal } from '../ui/parts.tsx';
@@ -169,7 +169,7 @@ export function Home() {
           onClick={() => go('#/profil')}
         >
           <Icon n="me" />
-          {S.token && pending() > 0 && (
+          {(cutOff() || (S.token && pending() > 0)) && (
             <i className="absolute top-px right-px size-3 rounded-full border-2 border-surface bg-cta" />
           )}
         </button>

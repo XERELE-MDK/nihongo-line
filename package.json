@@ -1,6 +1,6 @@
 {
   "name": "nihongo-line",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "private": true,
   "description": "JLPT trainer served from your own PC, with offline phone clients and voice.",
   "type": "module",
@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server/server.js",
+    "restore": "node --disable-warning=ExperimentalWarning server/backup.js",
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

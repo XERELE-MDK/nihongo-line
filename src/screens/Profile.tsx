@@ -8,6 +8,7 @@ import {
   done,
   pending,
   Refused,
+  cutOff,
   request,
   S,
   set,
@@ -114,13 +115,14 @@ export function Profile() {
           </>
         ) : (
           <>
-            <h2>Relier cet appareil</h2>
+            <h2>{cutOff() ? 'Reconnectez cet appareil' : 'Relier cet appareil'}</h2>
             <p>
-              Un profil garde la même progression sur le PC et sur vos téléphones. Sans profil, tout reste sur cet
-              appareil.
+              {cutOff()
+                ? `Le PC ne reconnaît plus cet appareil. Votre progression est toujours ici. Reconnectez-vous au profil ${S.user}, ou créez-le de nouveau s’il n’existe plus : elle sera renvoyée au PC.`
+                : 'Un profil garde la même progression sur le PC et sur vos téléphones. Sans profil, tout reste sur cet appareil.'}
             </p>
             <button className="cta" onClick={() => go('#/connexion')}>
-              Relier à un profil
+              {cutOff() ? 'Se reconnecter' : 'Relier à un profil'}
             </button>
           </>
         )}
